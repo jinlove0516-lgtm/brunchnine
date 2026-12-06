@@ -6,7 +6,7 @@
 <body><iframe id="ph" src="../game/"></iframe>
 <script>
 (function(){
-  var ph = document.getElementById('ph'), base = '../_dev/game-lv.html';
+  var ph = document.getElementById('ph'), base = '../tmp-preview/game-lv.html';
   function go(){ var m=(location.hash||'').match(/lv=(\d)/); ph.src = base + (m ? '#lv=' + m[1] : ''); }
   go();
   window.addEventListener('hashchange', go);
