@@ -16,8 +16,8 @@
 | 파일 | 설명 |
 | --- | --- |
 | `index.html` | 본문 · SEO 메타태그 · Schema.org `Restaurant`/`WebSite`/`FAQPage` JSON-LD |
-| `styles.css` | 크림·테라코타·네이비 톤 반응형 스타일 + 2026 크리스마스 시즌 레이어(HOLIDAY 2026) |
-| `script.js` | 모바일 메뉴, 스크롤 등장 효과, **서울 시간 기준 영업중 표시**, 캐릭터 버전 전환, 눈 내림 |
+| `styles.css` | 크림·테라코타·네이비 톤 반응형 스타일 + 2026 크리스마스 시즌 레이어(HOLIDAY 2026) + `SCROLL POUR`(스크롤 드립 커피 장면) |
+| `script.js` | 모바일 메뉴, 그룹별 스크롤 등장 효과, **스크롤 드립 커피 스테이지 · 패럴랙스**(`requestAnimationFrame`), **서울 시간 기준 영업중 표시**, 캐릭터 버전 전환, 눈 내림 |
 | `robots.txt` | 전체 허용 + 사이트맵 위치 |
 | `sitemap.xml` | 색인용 사이트맵 |
 | `404.html` | 없는 주소 접근 시 홈으로 안내 |
@@ -47,6 +47,16 @@ git push
 - `exterior`, `interior`, `window`, `sofa`, `hall`, `window2` — 공간 갤러리
 - `nainee.webp` / `nainee-p.png` — 마스코트(투명 PNG). 다른 캐릭터로 바꿀 때 파일명 유지
 - `og-image.jpg` — 카카오톡·SNS 공유 썸네일(1200×630)
+
+## 스크롤 인터랙션 (`#pour`)
+
+`#menu` 바로 위의 어두운 구간(`section.pour` → `.pour-stage`)은 스크롤 진행률 `0~1`에 맞춰
+케틀이 기울고 커피 줄기가 떨어지며 유리잔 수위·크레마·라떼아트·김이 완성되는 구간입니다.
+
+- 진행률 계산·단계 문구 전환: `script.js` 의 `scrollMotion()` (`paint()` 안의 0.05 / 0.08 / 0.72 / 0.80 값으로 타이밍 조절)
+- 장면 길이: `styles.css` 의 `.pour{ height:250vh }` (모바일 225vh)
+- 점등/정지: `@media (prefers-reduced-motion: reduce)` 에서는 자동으로 완성된 한 잔(정지 상태)만 보입니다.
+- 패럴랙스 대상은 `scrollMotion()` 의 `PARALLAX` 배열(`[선택자, 깊이, 최대 px]`)에서 조절합니다.
 
 ## 메뉴 가격 수정
 

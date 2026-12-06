@@ -56,7 +56,7 @@
     else if (typeof window.gtag === 'function') window.gtag('event', 'character_download', payload);
   });
 
-  /* ---------- reveal on scroll ---------- */
+  /* ---------- reveal on scroll (같은 그룹 안에서 차례로) ---------- */
   var items = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
@@ -67,13 +67,167 @@
         }
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    items.forEach(function (el, i) {
-      el.style.transitionDelay = (Math.min(i % 4, 3) * 60) + 'ms';
+    items.forEach(function (el) {
+      var idx = 0;
+      var group = el.parentElement;
+      if (group) {
+        for (var i = 0; i < group.children.length; i++) {
+          if (group.children[i] === el) break;
+          if (group.children[i].classList && group.children[i].classList.contains('reveal')) idx++;
+        }
+      }
+      el.style.transitionDelay = (Math.min(idx, 5) * 70) + 'ms';
       io.observe(el);
     });
   } else {
     items.forEach(function (el) { el.classList.add('is-visible'); });
   }
+
+  /* ---------- scroll motion: 드립 커피 스테이지 + 패럴랙스 ---------- */
+  (function scrollMotion() {
+    var section = document.getElementById('pour');
+    var stage = document.getElementById('pourStage');
+    if (!section || !stage) return;
+
+    var reduceQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    var reduced = !!(reduceQ && reduceQ.matches);
+    var stepEls = Array.prototype.slice.call(stage.querySelectorAll('.pour-step'));
+    var stepLabel = document.getElementById('pourStepLabel');
+
+    /* [선택자, 깊이, 최대 이동px] — transform/opacity만 사용 */
+    var PARALLAX = [
+      ['.hero-slides', 0.055, 26],
+      ['.hero-badge', -0.03, 18],
+      ['.hero-mascot img', 0.06, 22],
+      ['.hero-glow', 0.12, 56],
+      ['.story-photo picture', 0.05, 24],
+      ['.mascot-card', -0.04, 18],
+      ['.menu-feature-photo picture', 0.04, 18],
+      ['.news-photo picture', 0.04, 18],
+      ['.g-item picture', 0.03, 12]
+    ];
+
+    var nodes = [];
+    var sectionTop = 0;
+    var span = 1;
+    var lastP = -1;
+    var lastY = -1;
+    var lastStep = -1;
+    var raf = 0;
+
+    function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
+    function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+    function smooth(t) { return t * t * (3 - 2 * t); }
+
+    function paint(p) {
+      if (Math.abs(p - lastP) < 0.0005) return;
+      lastP = p;
+
+      var pouring = 1 - clamp01((p - 0.72) / 0.09);
+      var stream = clamp01((p - 0.05) / 0.09) * pouring;
+      var level = smooth(clamp01((p - 0.08) / 0.72));
+      var art = clamp01((p - 0.80) / 0.14);
+      var steam = clamp01((p - 0.45) / 0.30);
+      var tilt = easeOut(clamp01((p - 0.02) / 0.24)) * (0.35 + 0.65 * pouring);
+
+      var s = stage.style;
+      s.setProperty('--p', p.toFixed(4));
+      s.setProperty('--stream', stream.toFixed(4));
+      s.setProperty('--level', level.toFixed(4));
+      s.setProperty('--art', art.toFixed(4));
+      s.setProperty('--steam', steam.toFixed(4));
+      s.setProperty('--tilt', tilt.toFixed(4));
+
+      var step = p < 0.42 ? 0 : (p < 0.78 ? 1 : 2);
+      if (step !== lastStep) {
+        lastStep = step;
+        for (var i = 0; i < stepEls.length; i++) {
+          var on = i === step;
+          stepEls[i].classList.toggle('is-active', on);
+          stepEls[i].classList.toggle('is-past', i < step);
+          if (on) stepEls[i].setAttribute('aria-current', 'step');
+          else stepEls[i].removeAttribute('aria-current');
+        }
+        if (stepLabel) stepLabel.textContent = 'STEP 0' + (step + 1);
+      }
+    }
+
+    function paintParallax(y) {
+      if (reduced || !nodes.length) return;
+      var mid = y + window.innerHeight / 2;
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        var d = (mid - n.center) * n.depth;
+        if (d > n.max) d = n.max;
+        else if (d < -n.max) d = -n.max;
+        n.el.style.setProperty('--py', d.toFixed(2) + 'px');
+      }
+    }
+
+    function frame() {
+      raf = 0;
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      if (y !== lastY) {
+        lastY = y;
+        paintParallax(y);
+      }
+      paint(clamp01((y - sectionTop) / span));
+    }
+
+    function measure() {
+      var top = window.pageYOffset || document.documentElement.scrollTop || 0;
+      sectionTop = section.getBoundingClientRect().top + top;
+      span = Math.max(1, section.offsetHeight - window.innerHeight);
+
+      nodes = [];
+      for (var c = 0; c < PARALLAX.length; c++) {
+        var list = document.querySelectorAll(PARALLAX[c][0]);
+        for (var i = 0; i < list.length; i++) {
+          var r = list[i].getBoundingClientRect();
+          nodes.push({
+            el: list[i],
+            center: r.top + top + r.height / 2,
+            depth: PARALLAX[c][1],
+            max: PARALLAX[c][2]
+          });
+        }
+      }
+
+      lastY = -1;
+      lastP = -1;
+      frame();
+    }
+
+    if (reduced) {
+      paint(1);
+    } else {
+      window.addEventListener('scroll', function () {
+        if (raf) return;
+        raf = window.requestAnimationFrame(frame);
+      }, { passive: true });
+
+      var rt;
+      window.addEventListener('resize', function () {
+        clearTimeout(rt);
+        rt = setTimeout(measure, 150);
+      });
+      window.addEventListener('load', measure);
+      setTimeout(measure, 400);
+      setTimeout(measure, 2200);
+    }
+
+    if (reduceQ && reduceQ.addEventListener) {
+      reduceQ.addEventListener('change', function () {
+        reduced = reduceQ.matches;
+        if (reduced) {
+          paint(1);
+        } else {
+          lastY = -1;
+          measure();
+        }
+      });
+    }
+  })();
 
   /* ---------- hero slider (크렘 브륄레 화보 ↔ 프렌치토스트 테이블) ---------- */
   (function heroSlider() {
