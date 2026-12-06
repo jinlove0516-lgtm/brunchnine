@@ -1,4 +1,6 @@
-# 브런치나인 마곡점 · 공식 홈페이지
+# 브런치나인 마곡점 홈페이지
+
+**배포 주소: https://jinlove0516-lgtm.github.io/brunchnine/** (GitHub Pages, Public 저장소 `jinlove0516-lgtm/brunchnine`)
 
 서울 강서구 마곡역 도보 5분, 브런치카페 **브런치나인 마곡점(브런치9)** 의 고객용 공식 홈페이지입니다.
 정적 사이트(HTML/CSS/JS)로, GitHub Pages에서 무료로 호스팅됩니다.
@@ -18,16 +20,27 @@
 | `robots.txt` | 전체 허용 + 사이트맵 위치 |
 | `sitemap.xml` | 색인용 사이트맵 |
 | `404.html` | 없는 주소 접근 시 홈으로 안내 |
+| `deploy.sh` | (최초 1회용) 저장소 연결·푸시 스크립트 |
 | `assets/` | 매장·음식 실사진(webp/jpg), 마스코트 나인이, OG 이미지, 파비콘 |
 
-## 이미지 교체 방법
+## 수정하고 반영하는 방법
+
+파일을 고친 뒤 아래처럼 올리면 1~2분 안에 사이트에 반영됩니다.
+
+```bash
+git add -A
+git commit -m "메뉴 가격 수정"
+git push
+```
+
+## 이미지 교체
 
 `assets/` 안의 파일 이름만 같게 바꿔 넣으면 페이지 수정 없이 교체됩니다.
 
-- `hero.webp` / `hero.jpg` — 첫 화면 세로 사진(비율 4:5)
-- `toast.webp` / `toast.jpg` — 스토리 섹션 사진(4:5)
-- `platter.webp` / `platter.jpg` — 대표 메뉴 사진(1:1 크롭)
-- `exterior`, `interior`, `window`, `sofa`, `booth`, `window2` — 공간 갤러리
+- `hero.webp` / `hero.jpg` — 첫 화면 세로 사진(4:5)
+- `toast.webp` / `toast.jpg` — 스토리 섹션(4:5)
+- `platter.webp` / `platter.jpg` — 대표 메뉴(1:1 크롭)
+- `exterior`, `interior`, `window`, `sofa`, `hall`, `window2` — 공간 갤러리
 - `nainee.webp` / `nainee-p.png` — 마스코트(투명 PNG). 다른 캐릭터로 바꿀 때 파일명 유지
 - `og-image.jpg` — 카카오톡·SNS 공유 썸네일(1200×630)
 
@@ -37,9 +50,7 @@
 `menu-price` 값, 그리고 JSON-LD `hasMenu` 의 `price` 를 함께 고쳐 주세요.
 (구글·네이버·AI 검색이 읽는 값은 JSON-LD 쪽입니다.)
 
-## 배포
+## 도메인
 
-GitHub `@jinlove0516-lgtm` 의 `brunchnine` 저장소 → Settings → Pages → Branch `main / (root)`.
-배포 주소: https://jinlove0516-lgtm.github.io/brunchnine/
-
-도메인을 붙일 경우 `CNAME` 파일을 추가하고 저장소 Settings → Pages → Custom domain 에서 설정합니다.
+`brunchnine.co.kr` 같은 도메인을 붙이려면 저장소 Settings → Pages → Custom domain 에서 설정하고
+`CNAME` 파일을 추가합니다.
