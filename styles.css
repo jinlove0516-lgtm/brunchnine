@@ -1574,7 +1574,7 @@ section[id]{ scroll-margin-top:calc(var(--header-h) + 12px); }
   border:1px solid var(--holly-line);
 }
 .news-icon svg{ width:26px; height:26px; }
-.news-icon img{ width:32px; height:auto; display:block; }
+.news-icon img{ width:36px; height:auto; display:block; }
 .news-icon-award{
   background:#FFFDF8;
   color:#8A6A1E;
