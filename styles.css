@@ -418,7 +418,7 @@ section[id]{ scroll-margin-top:calc(var(--header-h) + 12px); }
 .trust-num .star{ font-size:.5em; color:var(--gold); vertical-align:.28em; margin-left:2px; }
 .trust-ribbon{
   display:inline-block; width:.8em; line-height:0;
-  margin-left:.12em; vertical-align:.06em;
+  margin-left:.12em; vertical-align:0;
 }
 .trust-ribbon img{ width:100%; height:auto; display:block; }
 .trust-label{
@@ -869,7 +869,7 @@ section[id]{ scroll-margin-top:calc(var(--header-h) + 12px); }
   .hero-cta .btn{ flex:1 1 auto; }
   .hero-meta{ gap:8px 18px; font-size:.8rem; }
   .hero-badge{ width:92px; right:-1%; }
-  .trust-ribbon{ width:29px; margin-left:.06em; vertical-align:.1em; }
+  .trust-ribbon{ width:29px; margin-left:.06em; vertical-align:-.02em; }
   .hero-mascot{ right:-4%; bottom:-8%; width:96px; }
   .price-list.two-col{ grid-template-columns:1fr; }
   .mascot-card{ width:112px; padding:10px 8px 8px; }
