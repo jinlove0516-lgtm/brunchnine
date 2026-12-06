@@ -355,7 +355,7 @@ section[id]{ scroll-margin-top:calc(var(--header-h) + 12px); }
   color:#14356F;
   background:
     linear-gradient(180deg,#FFFFFF 0%,#F6F9FF 100%) padding-box,
-    linear-gradient(150deg,#3B7DF0 0%,#1D5FD6 38%,#0D3B94 78%,#0A2F7B 100%) border-box;
+    linear-gradient(150deg,#1D5FD6 0%,#1247AE 46%,#0D3B94 100%) border-box;
   border:clamp(4px,.34vw,6px) solid transparent;
   box-shadow:
     0 22px 44px -18px rgba(13,59,148,.65),
@@ -370,13 +370,13 @@ section[id]{ scroll-margin-top:calc(var(--header-h) + 12px); }
 .badge-ribbon svg{ width:100%; height:auto; display:block; filter:drop-shadow(0 2px 2px rgba(9,35,95,.28)); }
 .badge-top{
   font-family:var(--display);
-  font-size:clamp(.44rem,1.55vw,.58rem);
+  font-size:clamp(.47rem,1.55vw,.58rem);
   font-weight:600; letter-spacing:.13em;
   line-height:1.1; color:#0D3B94;
   white-space:nowrap;
 }
 .badge-bottom{
-  font-size:clamp(7px,1.85vw,9.8px);
+  font-size:clamp(8px,1.85vw,9.8px);
   font-weight:500; letter-spacing:-.02em;
   line-height:1.35; color:#14356F;
   white-space:nowrap;
