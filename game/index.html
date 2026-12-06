@@ -264,8 +264,16 @@
   .jackpot .jp-who{
     flex:0 0 auto; font-size:10px; color:var(--ink-2);
     background:rgba(255,255,255,.45); padding:2px 7px; border-radius:20px;
+    white-space:nowrap;
   }
-  @media (prefers-color-scheme: dark){ .jackpot .jp-who{background:rgba(255,255,255,.08);} }
+  .jackpot .jp-who.on{
+    color:#2F6B3F; background:rgba(47,107,63,.15); font-weight:800;
+    box-shadow:inset 0 0 0 1px rgba(47,107,63,.24);
+  }
+  @media (prefers-color-scheme: dark){
+    .jackpot .jp-who{background:rgba(255,255,255,.08);}
+    .jackpot .jp-who.on{color:#9BD8AE; background:rgba(155,216,174,.14);}
+  }
 
   .tiny-note{margin:6px 0 0; font-size:10px; line-height:1.5; color:var(--ink-2); opacity:.9;}
 
@@ -330,6 +338,30 @@
     background:linear-gradient(to top, rgba(255,249,240,.97) 50%, rgba(255,249,240,0));
   }
   .board.cols4 .plate{font-size:8.5px; padding:7px 0 3px;}
+
+  /* LV.5 · 20장(10쌍) 4열×5행 */
+  .board.p20{gap:6px; margin:0 4px;}
+  .board.p20 .card{aspect-ratio:1/1.04; border-radius:10px;}
+  .board.p20 .card-inner, .board.p20 .face{border-radius:10px;}
+  .board.p20 .back .seal{width:44%; max-width:42px;}
+  .board.p20 .back .bt{font-size:7px; bottom:3px; letter-spacing:.1em;}
+  .board.p20 .plate{font-size:8px; padding:6px 0 2px;}
+  .board.p20 .front .art{font-size:26px;}
+  .board.p20 .card.matched .front::after{width:16px; height:16px; font-size:9px; top:3px; right:3px;}
+
+  /* 아이콘 카드(캐릭터 외 구별 카드) */
+  .front .art{
+    position:absolute; inset:0; display:grid; place-items:center;
+    font-size:clamp(28px, 9vw, 46px); line-height:1;
+    transform:translateY(-9%);
+    filter:drop-shadow(0 3px 4px rgba(96,62,34,.20));
+  }
+  .front.icon{background:linear-gradient(160deg,#FFFDF6,#FBEAD3);}
+  .front.icon::before{
+    content:''; position:absolute; left:50%; top:40%; width:76%; aspect-ratio:1/1;
+    transform:translate(-50%,-50%); border-radius:50%;
+    background:radial-gradient(circle, rgba(255,255,255,.92), rgba(255,255,255,0) 70%);
+  }
   .card.matched .front{box-shadow:inset 0 0 0 2.5px #C9A050, 0 6px 16px rgba(201,160,80,.35);}
   .card.matched .front::after{
     content:'♥'; position:absolute; top:4px; right:5px;
@@ -448,6 +480,10 @@
     font-variant-numeric:tabular-nums; min-height:15px;
   }
   .scratch-progress.done{color:var(--terra-2); font-weight:700;}
+  .ticket-rule{
+    margin:7px 0 0; text-align:center; font-size:10px; line-height:1.45;
+    color:var(--ink-2); letter-spacing:-.01em;
+  }
 
   .ticket-actions{display:flex; gap:8px; padding:10px 14px 14px;}
   .ticket-actions.use-row{padding-top:0;}
@@ -625,7 +661,7 @@
   <section class="screen in-anim" id="screenMatch">
     <div class="topbar">
       <div class="lvlbar">
-        <div class="dots" id="dots"><i class="on now"></i><i></i><i></i></div>
+        <div class="dots" id="dots"><i class="on now"></i><i></i><i></i><i></i><i></i></div>
         <span class="lvlname" id="lvlName">LV.1 워밍업<em>3쌍</em></span>
         <span class="multchip" id="multChip">최대 500원</span>
       </div>
@@ -646,8 +682,8 @@
 
     <div class="jackpot">
       <span class="jp-badge">👑</span>
-      <span class="jp-txt">매장 이벤트 · 오늘의 잭팟 <b>30,000P</b></span>
-      <span class="jp-who">오늘 0명</span>
+      <span class="jp-txt">매장 이벤트 · 오늘의 행운 <b>최대 10% 할인!</b></span>
+      <span class="jp-who on">도전 가능!</span>
     </div>
 
     <div class="hearts" id="hearts" aria-hidden="true"></div>
@@ -658,7 +694,7 @@
 
     <footer class="foot">
       <p class="brand-line">브런치나인 · 브런치9</p>
-      <p class="tiny-note">당일 매장 결제 시 직원에게 이 화면을 보여주세요! (즉시 사용 가능)<br>※ 테이블당 1일 1매 사용 가능 (중복 사용 불가)<br>카카오 채널 친구추가 시 더 많은 혜택!</p>
+      <p class="tiny-note">당일 매장 결제 시 직원에게 이 화면을 보여주세요! (즉시 사용 가능)<br>※ 세트 메뉴 제외 (중복 할인 불가) · 테이블당 1일 1매 사용<br>카카오 채널 친구추가 시 더 많은 혜택!</p>
       <p style="margin:6px 0 0"><a href="prompt:브런치9 행운의 짝맞추기 게임에서 바꾸고 싶은 게 있어요:">게임 아이디어 보내기</a></p>
     </footer>
   </section>
@@ -688,7 +724,7 @@
             <p class="p-note" id="prizeNote">카운터에서 이 화면을 보여주세요</p>
             <p class="p-code">발급 코드 <b id="codeText">B9-0000-0000</b></p>
             <p class="p-time" id="issueTime">—</p>
-            <p class="p-rule" id="ruleLine">※ 테이블당 1일 1매 사용 가능 (중복 사용 불가)</p>
+            <p class="p-rule" id="ruleLine">※ 세트 메뉴 제외 (중복 할인 불가) · 테이블당 1일 1매 사용</p>
           </div>
           <canvas id="scratch" aria-label="긁는 복권"></canvas>
           <div class="stamp" id="usedStamp" aria-hidden="true">
@@ -700,6 +736,7 @@
         </div>
 
         <p class="scratch-progress" id="scratchProgress">은박을 문질러 보세요 · 0%</p>
+        <p class="ticket-rule">※ 세트 메뉴 제외 (중복 할인 불가) · 테이블당 1일 1매 사용</p>
       </div>
 
       <div class="perf"></div>
@@ -731,8 +768,8 @@
 
     <footer class="foot">
       <p class="brand-line">브런치나인 · 브런치9</p>
-      <p style="margin:6px 0 0" id="oddsLine">LV.1 · 꽝 53% · 100원 27% · 200원 10% · 300원 5% · 500원 2% · 캔음료 3%</p>
-      <p class="tiny-note">당일 매장 결제 시 직원에게 이 화면을 보여주세요! (즉시 사용 가능)<br>※ 테이블당 1일 1매 사용 가능 (중복 사용 불가)<br>카카오 채널 친구추가 시 더 많은 혜택! · 본 이벤트는 매장 사정에 따라 예고 없이 변경·종료될 수 있습니다.</p>
+      <p style="margin:6px 0 0" id="oddsLine">LV.1 · 꽝 55% · 100원 25% · 200원 10% · 300원 6% · 500원 4%</p>
+      <p class="tiny-note">당일 매장 결제 시 직원에게 이 화면을 보여주세요! (즉시 사용 가능)<br>※ 세트 메뉴 제외 (중복 할인 불가) · 테이블당 1일 1매 사용<br>카카오 채널 친구추가 시 더 많은 혜택! · 본 이벤트는 매장 사정에 따라 예고 없이 변경·종료될 수 있습니다.</p>
     </footer>
   </section>
 </div>
@@ -745,11 +782,11 @@
     <p class="meta" id="choiceMeta">시도 7회 · 22초</p>
     <button class="opt take" id="takeBtn">
       <span class="opt-top" id="takeTop">🎟️ 지금 복권 긁기 (최대 500원)</span>
-      <span class="opt-sub" id="takeSub">꽝 35% · 1,000원 35% · 2,000원 20% · 아메리카노 10%</span>
+      <span class="opt-sub" id="takeSub">꽝 55% · 100원 25% · 200원 10% · 300원 6% · 500원 4%</span>
     </button>
     <button class="opt risk" id="riskBtn">
-      <span class="opt-top" id="riskTop">🔥 안 긁고 LV.2 도전! <b>최대 2,000원</b></span>
-      <span class="opt-sub" id="riskSub">제한 45초 · 못 맞추면 지금 복권도 사라져요</span>
+      <span class="opt-top" id="riskTop">🔥 안 긁고 LV.2 도전! <b>최대 500원</b></span>
+      <span class="opt-sub" id="riskSub">제한 30초 · 못 맞추면 지금 복권도 사라져요</span>
     </button>
     <p class="choice-note">한 번 올리면 되돌릴 수 없어요</p>
   </div>
@@ -771,7 +808,7 @@
     <p class="k">TIME OVER · 꽝</p>
     <h2 id="failTitle">시간 초과!</h2>
     <p class="meta" id="failMeta">아쉽지만 이번 판은 여기까지예요.</p>
-    <p class="limit-note" id="failNote">레벨 2 제한 시간 45초를 넘겨서, 지금까지 모은 복권도 함께 사라졌어요.</p>
+    <p class="limit-note" id="failNote">레벨 2 제한 시간 30초를 넘기면, 지금까지 모은 복권도 함께 사라져요.</p>
     <button class="btn primary" id="failAgain">처음부터 다시 도전</button>
   </div>
 </div>
@@ -794,15 +831,27 @@
     {id:'niney',        name:'나인이'}
   ];
 
+  /* 캐릭터 6종 외에 6·8·10쌍을 채울 구별 카드(아이콘) */
+  var ICONS = [
+    {id:'icon-ribbon',    name:'블루리본', emoji:'🎀'},
+    {id:'icon-croissant', name:'크루아상', emoji:'🥐'},
+    {id:'icon-coffee',    name:'아메리카노', emoji:'☕'},
+    {id:'icon-cake',      name:'케이크',   emoji:'🍰'}
+  ];
+
+  /* LV.1~LV.5 · 3쌍 → 10쌍 */
   var LEVELS = {
-    1:{pairs:3, cols:3, limit:0,  name:'LV.1 워밍업',    max:'최대 500원',    next:2},
-    2:{pairs:6, cols:3, limit:45, name:'LV.2 도전',      max:'최대 1,000원',  next:3},
-    3:{pairs:8, cols:4, limit:60, name:'LV.3 최종 도전', max:'최대 10% 할인', next:0}
+    1:{pairs:3,  cols:3, limit:0,  name:'LV.1 워밍업',  max:'최대 500원',    next:2},
+    2:{pairs:4,  cols:4, limit:30, name:'LV.2 스피드',  max:'최대 500원',    next:3},
+    3:{pairs:6,  cols:4, limit:45, name:'LV.3 챌린지',  max:'최대 5% 할인',  next:4},
+    4:{pairs:8,  cols:4, limit:55, name:'LV.4 고수',    max:'최대 7% 할인',  next:5},
+    5:{pairs:10, cols:4, limit:65, name:'LV.5 마스터',  max:'최대 10% 할인', next:0}
   };
+  var FINAL_LV = 5;
 
-  var JACKPOT = '30,000P';
+  var JACKPOT = '최대 10% 할인';
 
-  var DISCOUNT_NOTE = '당일 매장 결제 시 직원에게 보여주세요 · 즉시 사용 가능';
+  var DISCOUNT_NOTE = '당일 매장 결제 시 사용 · 세트 메뉴 제외 · 테이블당 1일 1매';
   var COUPON_NOTE = DISCOUNT_NOTE;
   var CAN_NOTE = '콜라·사이다·쿨피스·탄산수 190~230ml 중 택 1 · 당일 매장 수령';
 
@@ -810,36 +859,66 @@
     return {key:'d' + n, label:n.toLocaleString('ko-KR') + '원 즉시 할인', note:DISCOUNT_NOTE,
             badge:n.toLocaleString('ko-KR') + '원', kind:'coupon', short:n.toLocaleString('ko-KR') + '원 즉시 할인'};
   }
+  function pct(n){
+    return {key:'p' + n, label:n + '% 할인권', note:COUPON_NOTE,
+            badge:n + '%', kind:'coupon', short:n + '% 할인'};
+  }
+  var NONE = function(note){ return {key:'none', w:0, label:'아쉽지만 다음 기회에! 😊', note:note, badge:'꽝', kind:'none', short:'꽝'}; };
+  var CAN = function(w){ return {key:'can', w:w, label:'미니 캔음료 1개', note:CAN_NOTE, badge:'🥤', kind:'free', short:'미니 캔음료'}; };
 
   var POOLS = {
     1:[
-      {key:'none', w:53, label:'아쉽지만 다음 기회에! 😊', note:'오늘은 운이 조금 아쉬웠어요. 내일 한 번 더 도전해 보세요!', badge:'꽝', kind:'none', short:'꽝'},
-      assign(discount(100), 27),
+      assign(NONE('오늘은 운이 조금 아쉬웠어요. 내일 한 번 더 도전해 보세요!'), 55),
+      assign(discount(100), 25),
       assign(discount(200), 10),
-      assign(discount(300), 5),
-      assign(discount(500), 2),
-      {key:'can', w:3, label:'미니 캔음료 1개', note:CAN_NOTE, badge:'🥤', kind:'free', short:'미니 캔음료'}
+      assign(discount(300), 6),
+      assign(discount(500), 4)
     ],
     2:[
-      {key:'none', w:40, label:'아쉽지만 다음 기회에! 😊', note:'한 단계 더 왔는데 아쉬워요. 다음 판에 다시!', badge:'꽝', kind:'none', short:'꽝'},
-      assign(discount(100), 26),
+      assign(NONE('한 단계 더 왔는데 아쉬워요. 다음 판에 다시!'), 45),
+      assign(discount(100), 22),
       assign(discount(200), 14),
-      assign(discount(300), 7),
-      assign(discount(500), 5),
-      assign(discount(1000), 2),
-      {key:'can', w:5, label:'미니 캔음료 1개', note:CAN_NOTE, badge:'🥤', kind:'free', short:'미니 캔음료'},
-      {key:'d5', w:1, label:'5% 할인권', note:COUPON_NOTE, badge:'5%', kind:'coupon', short:'5% 할인'}
+      assign(discount(300), 9),
+      assign(discount(500), 6),
+      assign(CAN(), 4)
     ],
     3:[
-      {key:'none', w:32, label:'아쉽지만 다음 기회에! 😊', note:'마지막까지 왔는데 아쉬워요. 다음 판에 다시 도전!', badge:'꽝', kind:'none', short:'꽝'},
-      assign(discount(100), 23),
-      assign(discount(200), 14),
-      assign(discount(300), 10),
-      assign(discount(500), 8),
-      assign(discount(1000), 4),
-      {key:'can', w:6, label:'미니 캔음료 1개', note:CAN_NOTE, badge:'🥤', kind:'free', short:'미니 캔음료'},
-      {key:'d5', w:2.5, label:'5% 할인권', note:COUPON_NOTE, badge:'5%', kind:'coupon', short:'5% 할인'},
-      {key:'d10', w:0.5, label:'10% 할인권', note:COUPON_NOTE, badge:'10%', kind:'coupon', short:'10% 할인'}
+      assign(NONE('세 단계까지 왔는데 아쉬워요. 다음 판에 다시 도전!'), 38),
+      assign(discount(200), 20),
+      assign(discount(300), 14),
+      assign(discount(500), 10),
+      assign(discount(700), 5),
+      assign(CAN(), 6),
+      assign(pct(2), 4),
+      assign(pct(3), 2),
+      assign(pct(5), 1)
+    ],
+    4:[
+      assign(NONE('고수 단계까지 왔는데 아쉬워요. 다음 판에 다시 도전!'), 32),
+      assign(discount(200), 18),
+      assign(discount(300), 14),
+      assign(discount(500), 12),
+      assign(discount(700), 6),
+      assign(discount(800), 4),
+      assign(CAN(), 6),
+      assign(pct(2), 3.5),
+      assign(pct(3), 2.5),
+      assign(pct(5), 1.5),
+      assign(pct(7), 0.5)
+    ],
+    5:[
+      assign(NONE('마스터까지 왔는데 아쉬워요. 다음 판에 다시 도전!'), 26),
+      assign(discount(200), 16),
+      assign(discount(300), 14),
+      assign(discount(500), 12),
+      assign(discount(800), 8),
+      assign(discount(1000), 6),
+      assign(CAN(), 7),
+      assign(pct(2), 4),
+      assign(pct(3), 3),
+      assign(pct(5), 2),
+      assign(pct(7), 1.5),
+      assign(pct(10), 0.5)
     ]
   };
 
@@ -936,20 +1015,16 @@
   }
 
   /* ══════════ 레벨 구성 ══════════ */
+  /* 각 레벨마다 모두 구별되는 카드 쌍으로 구성 (같은 그림 2쌍 금지) */
   function deckFor(lv){
+    var pairs = LEVELS[lv].pairs;
     var picks;
-    if(lv === 1){
-      picks = shuffleArr(CHARS.slice()).slice(0, 3);
-      return shuffleArr(picks.concat(picks));
+    if(pairs <= CHARS.length){
+      picks = shuffleArr(CHARS.slice()).slice(0, pairs);
+    } else {
+      picks = CHARS.concat(shuffleArr(ICONS.slice()).slice(0, pairs - CHARS.length));
     }
-    if(lv === 2){
-      picks = CHARS.slice();
-      return shuffleArr(picks.concat(picks));
-    }
-    // LV.3: 8쌍 = 6종 + 무작위 2종 한 쌍 더 (같은 캐릭터 2쌍)
-    picks = CHARS.slice();
-    var extra = shuffleArr(CHARS.slice()).slice(0, 2);
-    return shuffleArr(picks.concat(extra).concat(picks.concat(extra)));
+    return shuffleArr(picks.concat(picks));
   }
 
   function renderHearts(n){
@@ -974,7 +1049,7 @@
     // 헤더
     $('lvlName').innerHTML = cfg.name + '<em>' + cfg.pairs + '쌍</em>';
     $('multChip').textContent = cfg.max;
-    $('multChip').className = 'multchip' + (lv === 3 ? ' lv3' : '');
+    $('multChip').className = 'multchip' + (lv === FINAL_LV ? ' lv3' : '');
     for(var i = 0; i < dots.length; i++){
       dots[i].className = (i < lv ? 'on' : '') + (i === lv - 1 ? ' now' : '');
     }
@@ -998,7 +1073,8 @@
     if(hs && hs[0]) hs[0].style.transform = '';
 
     // 보드
-    board.className = 'board' + (cfg.cols === 4 ? ' cols4' : '') + (lv === 1 ? ' lv1' : '');
+    board.className = 'board' + (cfg.cols === 4 ? ' cols4' : '') + (lv === 1 ? ' lv1' : '')
+      + (cfg.pairs >= 10 ? ' p20' : '');
     board.innerHTML = '';
     deckFor(lv).forEach(function(c){
       var btn = document.createElement('button');
@@ -1009,11 +1085,13 @@
       btn.innerHTML =
         '<span class="card-inner">' +
           '<span class="face back">' + SEAL + XMAS_DECOR + NY_DECOR + '<span class="bt">BRUNCH 9</span></span>' +
-          '<span class="face front">' +
-            '<picture>' +
-              '<source srcset="img/' + c.id + '.webp" type="image/webp">' +
-              '<img src="img/' + c.id + '.png" alt="' + c.name + '" draggable="false">' +
-            '</picture>' +
+          '<span class="face front' + (c.emoji ? ' icon' : '') + '">' +
+            (c.emoji
+              ? '<span class="art" aria-hidden="true">' + c.emoji + '</span>'
+              : '<picture>' +
+                  '<source srcset="img/' + c.id + '.webp" type="image/webp">' +
+                  '<img src="img/' + c.id + '.png" alt="' + c.name + '" draggable="false">' +
+                '</picture>') +
             '<span class="plate">' + c.name + '</span>' +
             '<span class="deco x d-holly">' + HOLLY + '</span>' +
             '<span class="deco n d-bow">' + BOW + '</span>' +
@@ -1139,7 +1217,7 @@
     tone(784, .2, 'sine', .06, .28);
     confetti(level * 60 + 60);
 
-    if(level < 3){ showChoice(sec); }
+    if(level < FINAL_LV){ showChoice(sec); }
     else { jackpotWin(sec); }
   }
 
@@ -1155,7 +1233,8 @@
     $('choiceMeta').textContent = '시도 ' + tries + '회 · ' + fmt(sec * 1000) + ' 걸렸어요';
     $('takeTop').textContent = '🎟️ 지금 복권 긁기 (' + cfgNow.max + ')';
     $('takeSub').textContent = poolSummary(level);
-    $('riskTop').innerHTML = (next === LEVELS[3] ? '👑 ' : '🔥 ') + '안 긁고 ' + next.name + '! <b>' + next.max + '</b>';    $('riskSub').textContent = '제한 ' + next.limit + '초 · ' + next.pairs + '쌍 · 못 맞추면 지금 복권도 사라져요';
+    $('riskTop').innerHTML = (cfgNow.next === FINAL_LV ? '👑 ' : '🔥 ') + '안 긁고 ' + next.name + '! <b>' + next.max + '</b>';
+    $('riskSub').textContent = '제한 ' + next.limit + '초 · ' + next.pairs + '쌍 · 못 맞추면 지금 복권도 사라져요';
     $('choiceModal').hidden = false;
   }
 
@@ -1176,10 +1255,10 @@
   });
 
   function jackpotWin(sec){
-    $('celebrateTitle').innerHTML = '최종 도전 성공!<br>복권이 열렸어요 👑';
-    $('celebrateMeta').textContent = '시도 ' + tries + '회 · ' + fmt(sec * 1000) + ' · 8쌍 완성';
+    $('celebrateTitle').innerHTML = 'LV.5 마스터 달성!<br>최종 복권이 열렸어요 👑';
+    $('celebrateMeta').textContent = '시도 ' + tries + '회 · ' + fmt(sec * 1000) + ' · ' + LEVELS[FINAL_LV].pairs + '쌍 완성';
     $('celebrate').hidden = false;
-    openTicket(3, true);
+    openTicket(FINAL_LV, true);
     setTimeout(function(){ if(!$('celebrate').hidden) goTicket(); }, 3000);
   }
   $('celebrateGo').addEventListener('click', goTicket);
@@ -1232,7 +1311,7 @@
     var cfg = LEVELS[lv];
     $('ticketNo').textContent = String(ticketNo).padStart(4, '0');
     $('ticketTier').textContent = 'LV.' + lv + ' · ' + cfg.max;
-    $('ticketTitle').textContent = lv === 3 ? '최종 복권 긁기!' : '행운의 복권 긁기!';
+    $('ticketTitle').textContent = lv === FINAL_LV ? '최종 복권 긁기!' : '행운의 복권 긁기!';
     $('ticketRecord').textContent = 'LV.' + lv + ' · 시도 ' + tries + '회 · ' + fmt(Math.min(elapsedMs, cfg.limit ? cfg.limit * 1000 : elapsedMs)) + ' 완성';
 
     $('prizeBadge').textContent = prize.badge;
@@ -1454,7 +1533,7 @@
     $('failTitle').textContent = '시간 초과!';
     $('failMeta').textContent = 'LV.' + level + ' · ' + cfg.limit + '초 안에 ' + cfg.pairs + '쌍을 다 맞추지 못했어요.';
     $('failNote').textContent = (level > 1 ? '이번 판에서 모은 복권까지 모두 사라졌어요. ' : '')
-      + '다음엔 ' + (level === 3 ? '레벨 2 복권을 먼저 챙기거나' : '조금 더 천천히') + ' 다시 도전해 보세요.';
+      + '다음엔 ' + (level === FINAL_LV ? '한 단계 아래 복권을 먼저 챙기거나' : '조금 더 천천히') + ' 다시 도전해 보세요.';
     $('failModal').hidden = false;
     saveFail();
   }
