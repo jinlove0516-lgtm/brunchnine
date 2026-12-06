@@ -72,7 +72,7 @@
     var prev = slider.querySelector('.hero-arrow-prev');
     var next = slider.querySelector('.hero-arrow-next');
     var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-    var DELAY = 5200;
+    var DELAY = 5000;
     var index = 0;
     var timer = null;
     var paused = false;
