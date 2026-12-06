@@ -383,7 +383,7 @@ section[id]{ scroll-margin-top:calc(var(--header-h) + 12px); }
 }
 .badge-bottom b{
   font-family:var(--display);
-  font-size:1.28em; font-weight:600;
+  font-size:1.45em; font-weight:600;
   letter-spacing:.01em; color:#0D3B94;
 }
 
