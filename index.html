@@ -43,7 +43,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/hero.webp" type="image/webp">
-<link rel="stylesheet" href="styles.css?v=20261206d">
+<link rel="stylesheet" href="styles.css?v=20261206e">
 
 <!-- Schema.org : Restaurant -->
 <script type="application/ld+json">
@@ -209,6 +209,17 @@
 <body>
 <a class="skip" href="#main">본문으로 바로가기</a>
 
+<!-- 블루리본 서베이 리본 엠블럼 (공용 SVG 심볼) -->
+<svg class="br-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="brRibbon" viewBox="0 0 64 64">
+    <path fill="currentColor" d="M31.4 26.2 C26.6 14.6 18.6 6.6 11.4 8.0 C3.6 9.6 3.4 21.6 12.4 27.4 C19.6 32.0 28 30.6 31.4 27.8 Z"/>
+    <path fill="currentColor" d="M32.6 26.2 C37.4 14.6 45.4 6.6 52.6 8.0 C60.4 9.6 60.6 21.6 51.6 27.4 C44.4 32.0 36 30.6 32.6 27.8 Z"/>
+    <path fill="currentColor" opacity=".82" d="M28.0 28.8 L19.2 54.2 L23.0 50.3 L23.6 55.8 L32.4 30.4 Z"/>
+    <path fill="currentColor" opacity=".82" d="M31.6 30.4 L40.4 55.8 L41.0 50.3 L44.8 54.2 L36.0 28.8 Z"/>
+    <circle cx="32" cy="28.2" r="4.4" fill="currentColor"/>
+  </symbol>
+</svg>
+
 <div class="holiday-strip">
   <div class="wrap holiday-strip-inner">
     <span class="hs-label">2026 WINTER · CHRISTMAS SEASON</span>
@@ -284,7 +295,8 @@
             <img src="assets/hero.jpg" width="1000" height="1333" alt="브런치나인의 프렌치 토스트 플래터와 커피, 메뉴북" fetchpriority="high">
           </picture>
         </figure>
-        <div class="hero-badge">
+        <div class="hero-badge" role="img" aria-label="블루리본 서베이 서울 2027 선정">
+          <span class="badge-ribbon" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#brRibbon"/></svg></span>
           <span class="badge-top">BLUE RIBBON</span>
           <span class="badge-year">2027</span>
           <span class="badge-bottom">SEOUL</span>
@@ -298,8 +310,8 @@
 
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <span>MERRY CHRISTMAS</span><i>✦</i><span>2026 WINTER SEASON</span><i>✦</i><span>ALL DAY BRUNCH</span><i>✦</i><span>HANDMADE SAUCE</span><i>✦</i><span>MAKGOK STATION</span><i>✦</i><span>FRENCH TOAST</span><i>✦</i><span>GNOCCHI</span><i>✦</i><span>PASTA</span><i>✦</i>
-        <span>MERRY CHRISTMAS</span><i>✦</i><span>2026 WINTER SEASON</span><i>✦</i><span>ALL DAY BRUNCH</span><i>✦</i><span>HANDMADE SAUCE</span><i>✦</i><span>MAKGOK STATION</span><i>✦</i><span>FRENCH TOAST</span><i>✦</i><span>GNOCCHI</span><i>✦</i><span>PASTA</span><i>✦</i>
+        <span>MERRY CHRISTMAS</span><i>✦</i><span>2026 WINTER SEASON</span><i>✦</i><span>ALL DAY BRUNCH</span><i>✦</i><span>HANDMADE SAUCE</span><i>✦</i><span>MAGOK STATION</span><i>✦</i><span>FRENCH TOAST</span><i>✦</i><span>GNOCCHI</span><i>✦</i><span>PASTA</span><i>✦</i>
+        <span>MERRY CHRISTMAS</span><i>✦</i><span>2026 WINTER SEASON</span><i>✦</i><span>ALL DAY BRUNCH</span><i>✦</i><span>HANDMADE SAUCE</span><i>✦</i><span>MAGOK STATION</span><i>✦</i><span>FRENCH TOAST</span><i>✦</i><span>GNOCCHI</span><i>✦</i><span>PASTA</span><i>✦</i>
       </div>
     </div>
   </section>
@@ -308,7 +320,7 @@
   <section class="trust" aria-label="브런치나인 특징">
     <div class="wrap trust-grid">
       <div class="trust-item reveal">
-        <span class="trust-num">2027</span>
+        <span class="trust-num">2027<span class="trust-ribbon" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#brRibbon"/></svg></span></span>
         <span class="trust-label">블루리본 서베이<br>서울 선정</span>
       </div>
       <div class="trust-item reveal">
