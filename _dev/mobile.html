@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<title>mobile preview</title>
+<style>html,body{margin:0;padding:0;background:#dfd8cf;}
+#ph{display:block;width:390px;height:844px;border:0;margin:0 auto;background:#fff;}</style></head>
+<body><iframe id="ph" src="../game/"></iframe>
+<script>
+(function(){
+  var ph = document.getElementById('ph'), base = '../_dev/game-lv.html';
+  function go(){ var m=(location.hash||'').match(/lv=(\d)/); ph.src = base + (m ? '#lv=' + m[1] : ''); }
+  go();
+  window.addEventListener('hashchange', go);
+})();
+</script></body></html>
