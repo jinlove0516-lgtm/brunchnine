@@ -47,13 +47,13 @@
   document.addEventListener('click', function (e) {
     var link = e.target && e.target.closest ? e.target.closest('a[data-download-item]') : null;
     if (!link) return;
-    if (typeof window.gtag === 'function') {
-      window.gtag('event', 'character_download', {
-        item: link.getAttribute('data-download-item'),
-        file: link.getAttribute('href'),
-        file_type: link.getAttribute('download') || undefined
-      });
-    }
+    var payload = {
+      item: link.getAttribute('data-download-item'),
+      file: link.getAttribute('href'),
+      file_type: link.getAttribute('download') || undefined
+    };
+    if (typeof window.b9track === 'function') window.b9track('character_download', payload);
+    else if (typeof window.gtag === 'function') window.gtag('event', 'character_download', payload);
   });
 
   /* ---------- reveal on scroll ---------- */
