@@ -75,7 +75,7 @@
     var DELAY = 5000;
     var index = 0;
     var timer = null;
-    var paused = false;
+    var hold = { hover: false, focus: false, touch: false };
 
     if (!slides.length) return;
 
@@ -96,7 +96,7 @@
 
     function start() {
       stop();
-      if (paused) return;
+      if (hold.hover || hold.focus || hold.touch) return;
       if (reduce && reduce.matches) return;
       timer = setInterval(function () { go(index + 1); }, DELAY);
     }
@@ -111,12 +111,12 @@
     }
 
     /* 마우스 오버 · 키보드 포커스 · 탭 비활성 시 멈춤 */
-    slider.addEventListener('mouseenter', function () { paused = true; stop(); });
-    slider.addEventListener('mouseleave', function () { paused = false; start(); });
-    slider.addEventListener('focusin', function () { paused = true; stop(); });
+    slider.addEventListener('mouseenter', function () { hold.hover = true; stop(); });
+    slider.addEventListener('mouseleave', function () { hold.hover = false; start(); });
+    slider.addEventListener('focusin', function () { hold.focus = true; stop(); });
     slider.addEventListener('focusout', function (e) {
       if (slider.contains(e.relatedTarget)) return;
-      paused = false;
+      hold.focus = false;
       start();
     });
     document.addEventListener('visibilitychange', function () {
@@ -130,7 +130,7 @@
     var touchX = null;
     slider.addEventListener('touchstart', function (e) {
       touchX = e.touches[0].clientX;
-      paused = true; stop();
+      hold.touch = true; stop();
     }, { passive: true });
     slider.addEventListener('touchend', function (e) {
       if (touchX !== null) {
@@ -138,7 +138,7 @@
         if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
       }
       touchX = null;
-      paused = false; start();
+      hold.touch = false; start();
     }, { passive: true });
 
     go(0);
