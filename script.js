@@ -137,9 +137,52 @@
     var fadeTimer = null;
     var on = false;
     var KEY = 'b9-bgm';
+    var gainCtx = null;
+    var gainNode = null;
 
-    audio.volume = 0;
     audio.loop = true;
+
+    /* iOS 사파리는 audio.volume 변경을 무시하고 항상 1로 재생한다.
+       음량을 바꿀 수 없는 기기에서는 Web Audio 게인으로 낮춘다. */
+    function volumeSettable() {
+      var before = audio.volume;
+      audio.volume = 0.5;
+      var ok = Math.abs(audio.volume - 0.5) < 0.05;
+      audio.volume = before;
+      return ok;
+    }
+
+    var useGain = !volumeSettable();
+
+    function initGain() {
+      if (gainCtx && gainNode) return true;
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      try {
+        gainCtx = new AC();
+        gainNode = gainCtx.createGain();
+        gainNode.gain.value = 0;
+        gainCtx.createMediaElementSource(audio).connect(gainNode);
+        gainNode.connect(gainCtx.destination);
+        audio.volume = 1;
+        return true;
+      } catch (e) {
+        gainCtx = null;
+        gainNode = null;
+        return false;
+      }
+    }
+
+    /* 재생 직전 음량을 0에서 시작 */
+    function quietStart() {
+      if (!useGain) { audio.volume = 0; return; }
+      if (!initGain()) { useGain = false; audio.volume = 0; return; }
+      if (gainCtx.state === 'suspended' && gainCtx.resume) gainCtx.resume();
+      gainNode.gain.cancelScheduledValues(gainCtx.currentTime);
+      gainNode.gain.setValueAtTime(0, gainCtx.currentTime);
+    }
+
+    if (!useGain) audio.volume = 0;
 
     function paint(state) {
       btn.classList.toggle('is-on', state);
@@ -158,6 +201,14 @@
 
     function fadeTo(target, done) {
       stopFade();
+      if (useGain && gainNode) {
+        var t = gainCtx.currentTime;
+        gainNode.gain.cancelScheduledValues(t);
+        gainNode.gain.setValueAtTime(gainNode.gain.value, t);
+        gainNode.gain.linearRampToValueAtTime(target, t + FADE_MS / 1000);
+        if (done) window.setTimeout(done, FADE_MS + 80);
+        return;
+      }
       var step = 40;
       var diff = target - audio.volume;
       var ticks = Math.max(1, Math.round(FADE_MS / step));
@@ -180,12 +231,11 @@
       }
     }
 
-
     function turnOn() {
       on = true;
       paint(true);
       remember(true);
-      audio.volume = 0;
+      quietStart();
       var p = audio.play();
       if (p && typeof p.then === 'function') {
         p.then(function () {
@@ -221,7 +271,7 @@
     var saved = null;
     try { saved = sessionStorage.getItem(KEY); } catch (e) {}
     if (saved === 'on') {
-      audio.volume = 0;
+      quietStart();
       var resume = audio.play();
       if (resume && typeof resume.then === 'function') {
         resume.then(function () {
