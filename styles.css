@@ -1322,3 +1322,286 @@ section[id]{ scroll-margin-top:calc(var(--header-h) + 12px); }
 @media print{
   #snowfall, .game-visual, .holiday-strip{ display:none; }
 }
+
+/* =========================================================
+   새소식 · NEWS
+   (크림 · 포레스트그린 · 테라코타)
+   ========================================================= */
+
+.news{ background:var(--cream-deep); position:relative; overflow:hidden; }
+.news::before{
+  content:""; position:absolute; top:-18%; right:-12%;
+  width:min(620px,64vw); aspect-ratio:1; pointer-events:none;
+  background:radial-gradient(circle, rgba(30,77,59,.09), transparent 66%);
+}
+.news .wrap{ position:relative; }
+
+/* ---------- 대표 카드 ---------- */
+
+.news-lead{
+  position:relative;
+  display:grid;
+  grid-template-columns:1.06fr .94fr;
+  gap:clamp(26px,4vw,56px);
+  align-items:center;
+  padding:clamp(26px,4vw,52px);
+  border-radius:var(--r-lg);
+  border:1px solid rgba(199,154,63,.4);
+  color:#F4ECDC;
+  background:
+    radial-gradient(80% 120% at 92% 4%, rgba(199,154,63,.2), transparent 58%),
+    radial-gradient(72% 100% at 0% 100%, rgba(166,38,38,.22), transparent 64%),
+    linear-gradient(150deg, #1E4D3B 0%, #183F31 62%, #14352A 100%);
+  box-shadow:0 40px 72px -46px rgba(20,53,42,.9);
+  overflow:hidden;
+  margin-bottom:clamp(18px,2.6vw,28px);
+}
+.news-lead::before{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.16) 1px, transparent 1px);
+  background-size:26px 26px;
+  opacity:.4;
+  -webkit-mask-image:linear-gradient(118deg, #000 0%, transparent 66%);
+  mask-image:linear-gradient(118deg, #000 0%, transparent 66%);
+}
+.news-lead-copy{ position:relative; z-index:1; }
+
+.news-badge{
+  display:inline-flex; align-items:center; gap:9px;
+  font-family:var(--display);
+  font-size:.68rem; font-weight:600; letter-spacing:.18em;
+  color:#F3DFAE;
+  padding:8px 15px;
+  border-radius:100px;
+  border:1px dashed rgba(231,206,154,.55);
+  background:rgba(199,154,63,.12);
+  margin-bottom:20px;
+}
+.news-badge-dot{
+  width:6px; height:6px; border-radius:50%; flex:none;
+  background:var(--xmas-soft);
+  box-shadow:0 0 0 4px rgba(196,60,53,.18);
+  animation:newsPulse 2.6s ease-in-out infinite;
+}
+@keyframes newsPulse{
+  0%,100%{ box-shadow:0 0 0 4px rgba(196,60,53,.18); }
+  50%{ box-shadow:0 0 0 7px rgba(196,60,53,.04); }
+}
+
+.news-lead-title{
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:clamp(1.5rem,2.9vw,2.35rem);
+  line-height:1.42;
+  letter-spacing:-.035em;
+  color:#FCF7EC;
+  margin-bottom:18px;
+}
+.news-lead-title em{ color:#EBD29E; }
+
+.news-lead-text{
+  font-size:.95rem; line-height:1.95;
+  color:rgba(251,246,236,.8);
+  max-width:34em;
+  margin-bottom:22px;
+}
+
+.news-lead-facts{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
+.news-lead-facts li{
+  display:flex; align-items:baseline; gap:8px;
+  padding:9px 14px;
+  border-radius:12px;
+  border:1px solid rgba(199,154,63,.34);
+  background:rgba(255,255,255,.05);
+}
+.news-lead-facts span{
+  font-family:var(--display);
+  font-size:.54rem; letter-spacing:.18em;
+  color:rgba(243,223,174,.72);
+}
+.news-lead-facts strong{
+  font-size:.86rem; font-weight:600;
+  letter-spacing:-.01em; color:#F6E3B8;
+}
+
+.news-lead-note{
+  font-size:.74rem; line-height:1.7;
+  color:rgba(251,246,236,.55);
+}
+
+/* ---------- 대표 카드 비주얼 ---------- */
+
+.news-lead-visual{
+  position:relative; z-index:1;
+  display:grid; place-items:center;
+  width:100%;
+  padding:8px 8px 12px;
+}
+.news-photo{
+  position:relative;
+  width:min(100%,330px);
+  aspect-ratio:4/5;
+  margin:0;
+  border-radius:180px 180px 20px 20px;
+  overflow:hidden;
+  background:#14352A;
+  box-shadow:0 30px 50px -26px rgba(0,0,0,.8), 0 0 0 1px rgba(199,154,63,.42);
+}
+.news-photo img{ width:100%; height:100%; object-fit:cover; }
+.news-photo::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(180deg, rgba(20,53,42,.1), rgba(20,53,42,.42));
+}
+
+.news-clock{
+  position:absolute; right:2%; bottom:0;
+  width:clamp(124px,15vw,168px); aspect-ratio:1;
+  border-radius:50%;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:1px; text-align:center;
+  color:var(--holly-deep);
+  background:radial-gradient(circle at 32% 22%, #FFF8E9, #F7ECD6 62%, #EFE0C2);
+  border:1px solid rgba(199,154,63,.55);
+  box-shadow:0 20px 34px -18px rgba(0,0,0,.65), inset 0 0 0 5px rgba(255,255,255,.55);
+  transform:rotate(6deg);
+}
+.news-clock::before{
+  content:""; position:absolute; inset:8px; border-radius:50%;
+  border:1px dashed rgba(30,77,59,.3);
+}
+.news-clock-top{
+  font-family:var(--display);
+  font-size:.5rem; font-weight:600; letter-spacing:.18em;
+  color:#8A6A1E;
+}
+.news-clock-time{
+  font-family:var(--display);
+  font-size:clamp(1.5rem,2.4vw,2rem); font-weight:600;
+  line-height:1.05; letter-spacing:.01em;
+}
+.news-clock-time span{ color:var(--terra); margin:0 1px; }
+.news-clock-bottom{ font-size:.56rem; color:var(--holly); letter-spacing:.02em; }
+
+.news-stamp{
+  position:absolute; top:2px; left:0;
+  display:grid; place-items:center; text-align:center;
+  width:clamp(70px,9vw,92px); aspect-ratio:1;
+  border-radius:50%;
+  background:var(--cream);
+  border:2px dashed var(--terra);
+  color:var(--terra-deep);
+  font-family:var(--display); font-weight:600;
+  font-size:clamp(.5rem,.95vw,.62rem);
+  letter-spacing:.14em; line-height:1.35;
+  transform:rotate(-11deg);
+  box-shadow:0 10px 20px -12px rgba(0,0,0,.5);
+}
+
+.news-mascot{
+  position:absolute; left:-1%; bottom:-1%;
+  width:clamp(74px,8vw,104px);
+  filter:drop-shadow(0 14px 20px rgba(0,0,0,.45));
+  animation:float 7s ease-in-out infinite;
+}
+.news-mascot img{ width:100%; }
+
+/* ---------- 최근 소식 카드 ---------- */
+
+.news-list{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(12px,2vw,20px);
+}
+.news-card{
+  display:flex; align-items:flex-start;
+  gap:clamp(14px,1.8vw,20px);
+  padding:clamp(20px,2.6vw,28px);
+  background:var(--paper);
+  border:1px solid var(--line-soft);
+  border-radius:var(--r-md);
+  box-shadow:var(--shadow-sm);
+  transition:box-shadow .4s, border-color .4s, transform .4s;
+}
+.news-card:hover{
+  box-shadow:var(--shadow-md);
+  border-color:rgba(199,154,63,.5);
+  transform:translateY(-3px);
+}
+.news-icon{
+  flex:none;
+  width:48px; height:48px;
+  display:grid; place-items:center;
+  border-radius:50%;
+  background:rgba(30,77,59,.08);
+  color:var(--holly);
+  border:1px solid var(--holly-line);
+}
+.news-icon svg{ width:26px; height:26px; }
+.news-icon-award{
+  background:rgba(199,154,63,.14);
+  color:#8A6A1E;
+  border-color:rgba(199,154,63,.32);
+}
+.news-icon-game{
+  background:rgba(192,102,74,.1);
+  color:var(--terra-deep);
+  border-color:rgba(192,102,74,.26);
+}
+.news-card-tag{
+  font-family:var(--display);
+  font-size:.6rem; font-weight:600; letter-spacing:.2em;
+  color:var(--terra);
+  margin-bottom:6px;
+}
+.news-card h3{
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:clamp(1.02rem,1.5vw,1.16rem);
+  line-height:1.5;
+  letter-spacing:-.03em;
+  color:var(--navy);
+  margin-bottom:6px;
+}
+.news-card-text{
+  font-size:.85rem; line-height:1.8;
+  color:var(--muted);
+}
+.news-card .link-arrow{ margin-top:14px; font-size:.82rem; }
+
+/* ---------- 새소식 반응형 ---------- */
+
+@media (max-width:1024px){
+  .news-lead{ grid-template-columns:1fr; }
+  .news-lead-copy{ order:1; }
+  .news-lead-visual{ order:2; max-width:420px; margin:0 auto; }
+}
+@media (max-width:860px){
+  .news-list{ grid-template-columns:1fr; }
+}
+@media (max-width:680px){
+  .news-lead{ padding:24px 20px 30px; border-radius:var(--r-md); }
+  .news-badge{ font-size:.6rem; letter-spacing:.13em; padding:7px 12px; margin-bottom:16px; }
+  .news-lead-title{ font-size:1.42rem; line-height:1.45; }
+  .news-lead-text{ font-size:.9rem; }
+  .news-lead-facts li{ padding:8px 12px; }
+  .news-lead-note{ font-size:.7rem; }
+  .news-photo{ width:min(100%,290px); }
+  .news-clock{ width:120px; right:0; }
+  .news-mascot{ width:76px; }
+  .news-card{ padding:18px 16px; gap:12px; border-radius:var(--r-md); }
+  .news-icon{ width:42px; height:42px; }
+  .news-icon svg{ width:22px; height:22px; }
+  .news-card-text{ font-size:.82rem; }
+}
+@media (max-width:420px){
+  .news-lead-title{ font-size:1.3rem; }
+  .news-clock{ width:108px; }
+  .news-stamp{ width:64px; }
+}
+
+/* 내비게이션 8개 항목 — 중간 폭에서 겹치지 않도록 */
+@media (max-width:990px) and (min-width:861px){
+  .nav{ gap:10px; }
+  .nav a{ font-size:.8rem; }
+  .header-actions .btn-primary{ display:none; }
+}

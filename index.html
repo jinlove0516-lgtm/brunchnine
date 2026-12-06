@@ -43,7 +43,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/hero.webp" type="image/webp">
-<link rel="stylesheet" href="styles.css?v=20261206i">
+<link rel="stylesheet" href="styles.css?v=20261206j">
 
 <!-- Schema.org : Restaurant -->
 <script type="application/ld+json">
@@ -243,6 +243,7 @@
       <a href="#friends">프렌즈</a>
       <a href="#menu">메뉴</a>
       <a href="#space">공간</a>
+      <a href="#news">새소식</a>
       <a class="nav-game" href="#game"><span aria-hidden="true">🎄</span>게임</a>
       <a href="#visit">매장 안내</a>
       <a href="#faq">자주 묻는 질문</a>
@@ -635,6 +636,81 @@
     </div>
   </section>
 
+  <!-- NEWS -->
+  <section class="news section" id="news" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow reveal"><span class="eyebrow-dot"></span>WHAT'S NEW</p>
+          <h2 class="section-title reveal" id="newsTitle">새소식</h2>
+        </div>
+        <p class="section-desc reveal">
+          브런치나인의 새로운 메뉴와 이벤트, 반가운 소식을<br>
+          가장 먼저 전해 드립니다.
+        </p>
+      </div>
+
+      <article class="news-lead reveal" aria-labelledby="newsLeadTitle">
+        <div class="news-lead-copy">
+          <p class="news-badge"><span class="news-badge-dot" aria-hidden="true"></span>COMING SOON · 오후 한정 신메뉴</p>
+          <h3 class="news-lead-title" id="newsLeadTitle">화요일 제외 매일 14:00~17:00,<br><em>오후 한정 신메뉴</em> 오픈 준비 중!</h3>
+          <p class="news-lead-text">
+            브런치나인의 색다른 오후를 위해 화요일을 제외한 매일 오후 2시~5시 한정 메뉴를
+            준비하고 있습니다. 곧 새로운 메뉴로 인사드릴 예정이니 기대해 주세요.
+          </p>
+          <ul class="news-lead-facts">
+            <li><span>EVERY DAY</span><strong>14:00 – 17:00</strong></li>
+            <li><span>CLOSED DAY</span><strong>화요일 제외</strong></li>
+          </ul>
+          <p class="news-lead-note">오픈 날짜가 정해지는 대로 이곳 새소식에서 가장 먼저 알려 드립니다.</p>
+        </div>
+
+        <div class="news-lead-visual">
+          <figure class="news-photo">
+            <picture>
+              <source srcset="assets/window.webp" type="image/webp">
+              <img src="assets/window.jpg" width="1100" height="1467" alt="창가 테이블에 놓인 브런치 플래터와 음료 두 잔" loading="lazy">
+            </picture>
+          </figure>
+          <div class="news-clock" role="img" aria-label="매일 오후 2시부터 5시까지, 화요일 제외">
+            <span class="news-clock-top">AFTERNOON ONLY</span>
+            <span class="news-clock-time">14<span>–</span>17</span>
+            <span class="news-clock-bottom">매일 · 화요일 제외</span>
+          </div>
+          <span class="news-stamp" aria-hidden="true">COMING<br>SOON</span>
+          <picture class="news-mascot">
+            <source srcset="assets/nainee.webp" type="image/webp">
+            <img src="assets/nainee-p.png" width="436" height="900" alt="" loading="lazy">
+          </picture>
+        </div>
+      </article>
+
+      <ul class="news-list">
+        <li class="news-card reveal">
+          <span class="news-icon news-icon-award" aria-hidden="true">
+            <svg viewBox="0 0 64 64" focusable="false"><use href="#brRibbon"/></svg>
+          </span>
+          <div class="news-card-body">
+            <p class="news-card-tag">AWARD · 2027</p>
+            <h3>2027 블루리본 서베이 서울 선정</h3>
+            <p class="news-card-text">브런치나인이 2027 블루리본 서베이에 선정되었습니다.</p>
+          </div>
+        </li>
+        <li class="news-card reveal">
+          <span class="news-icon news-icon-game" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5V7a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v1.5a3.5 3.5 0 0 0 0 7V17a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1.5a3.5 3.5 0 0 0 0-7Z"/><path d="M14.5 6v12" stroke-dasharray="2 2.6"/></svg>
+          </span>
+          <div class="news-card-body">
+            <p class="news-card-tag">EVENT · 2026 WINTER</p>
+            <h3>3.1 시즌 &amp; 럭키 매치 게임 오픈</h3>
+            <p class="news-card-text">리뉴얼 메뉴와 함께 웹에서 즐기는 럭키 매치 즉시 할인 이벤트를 오픈했습니다.</p>
+            <a class="link-arrow" href="./game/">게임 하러 가기</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
   <!-- VISIT -->
   <section class="visit section" id="visit">
     <div class="wrap">
@@ -815,6 +891,7 @@
       <a href="#story">브랜드 스토리</a>
       <a href="#friends">프렌즈</a>
       <a href="#menu">메뉴</a>
+      <a href="#news">새소식</a>
       <a href="#visit">매장 안내</a>
       <a href="./game/">🎄 럭키 매치 게임</a>
       <a href="https://map.naver.com/p/entry/place/1603750363" target="_blank" rel="noopener">네이버 플레이스</a>
@@ -828,6 +905,6 @@
 
 <canvas id="snowfall" aria-hidden="true"></canvas>
 
-<script src="script.js?v=20261206d" defer></script>
+<script src="script.js?v=20261206e" defer></script>
 </body>
 </html>
