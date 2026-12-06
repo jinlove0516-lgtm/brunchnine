@@ -62,6 +62,89 @@
     items.forEach(function (el) { el.classList.add('is-visible'); });
   }
 
+  /* ---------- hero slider (크렘 브륄레 화보 ↔ 프렌치토스트 테이블) ---------- */
+  (function heroSlider() {
+    var slider = document.getElementById('heroSlider');
+    if (!slider) return;
+
+    var slides = slider.querySelectorAll('.hero-slide');
+    var dots = slider.querySelectorAll('.hero-dots button');
+    var prev = slider.querySelector('.hero-arrow-prev');
+    var next = slider.querySelector('.hero-arrow-next');
+    var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    var DELAY = 5200;
+    var index = 0;
+    var timer = null;
+    var paused = false;
+
+    if (!slides.length) return;
+
+    function go(i) {
+      index = (i + slides.length) % slides.length;
+      for (var s = 0; s < slides.length; s++) {
+        slides[s].classList.toggle('is-active', s === index);
+      }
+      for (var d = 0; d < dots.length; d++) {
+        dots[d].classList.toggle('is-active', d === index);
+        dots[d].setAttribute('aria-selected', d === index ? 'true' : 'false');
+      }
+    }
+
+    function stop() {
+      if (timer) { clearInterval(timer); timer = null; }
+    }
+
+    function start() {
+      stop();
+      if (paused) return;
+      if (reduce && reduce.matches) return;
+      timer = setInterval(function () { go(index + 1); }, DELAY);
+    }
+
+    if (prev) prev.addEventListener('click', function () { go(index - 1); start(); });
+    if (next) next.addEventListener('click', function () { go(index + 1); start(); });
+
+    for (var i = 0; i < dots.length; i++) {
+      (function (n) {
+        dots[n].addEventListener('click', function () { go(n); start(); });
+      })(i);
+    }
+
+    /* 마우스 오버 · 키보드 포커스 · 탭 비활성 시 멈춤 */
+    slider.addEventListener('mouseenter', function () { paused = true; stop(); });
+    slider.addEventListener('mouseleave', function () { paused = false; start(); });
+    slider.addEventListener('focusin', function () { paused = true; stop(); });
+    slider.addEventListener('focusout', function (e) {
+      if (slider.contains(e.relatedTarget)) return;
+      paused = false;
+      start();
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stop(); else start();
+    });
+    if (reduce && reduce.addEventListener) {
+      reduce.addEventListener('change', function () { start(); });
+    }
+
+    /* 모바일 스와이프 */
+    var touchX = null;
+    slider.addEventListener('touchstart', function (e) {
+      touchX = e.touches[0].clientX;
+      paused = true; stop();
+    }, { passive: true });
+    slider.addEventListener('touchend', function (e) {
+      if (touchX !== null) {
+        var dx = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
+      }
+      touchX = null;
+      paused = false; start();
+    }, { passive: true });
+
+    go(0);
+    start();
+  })();
+
   /* ---------- today hours (Asia/Seoul) ---------- */
   var HOURS = {
     0: [600, 1260], // Sunday    10:00 - 21:00

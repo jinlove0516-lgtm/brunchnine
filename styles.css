@@ -336,11 +336,64 @@ section[id]{ scroll-margin-top:calc(var(--header-h) + 12px); }
   box-shadow:var(--shadow-lg);
   background:var(--cream-deep);
 }
-.hero-photo img{ width:100%; height:100%; object-fit:cover; }
+.hero-photo img{ width:100%; height:100%; object-fit:cover; display:block; }
 .hero-photo::after{
   content:""; position:absolute; inset:0;
   background:linear-gradient(180deg, rgba(51,41,31,.06), rgba(51,41,31,0) 45%);
   pointer-events:none;
+  z-index:2;
+}
+
+/* 히어로 슬라이드 · 크렘 브륄레 화보 ↔ 프렌치토스트 테이블 */
+.hero-slider{ touch-action:pan-y; }
+.hero-slides{ position:absolute; inset:0; }
+.hero-slide{
+  position:absolute; inset:0; margin:0;
+  opacity:0; transition:opacity .9s ease;
+}
+.hero-slide.is-active{ opacity:1; }
+
+.hero-arrow{
+  position:absolute; top:50%; z-index:3;
+  transform:translateY(-50%);
+  width:44px; height:44px; padding:0;
+  display:grid; place-items:center;
+  border:0; border-radius:50%;
+  background:rgba(255,255,255,.82);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  box-shadow:0 6px 16px rgba(51,41,31,.20);
+  color:#5C4C3E; cursor:pointer;
+  transition:background .2s ease, transform .2s ease;
+}
+.hero-arrow:hover{ background:#fff; }
+.hero-arrow:focus-visible{ outline:2px solid var(--terra); outline-offset:2px; }
+.hero-arrow-prev{ left:14px; }
+.hero-arrow-next{ right:14px; }
+.hero-arrow svg{
+  width:18px; height:18px;
+  fill:none; stroke:currentColor; stroke-width:1.7;
+  stroke-linecap:round; stroke-linejoin:round;
+}
+
+.hero-dots{
+  position:absolute; left:50%; bottom:14px; z-index:3;
+  transform:translateX(-50%);
+  display:flex; align-items:center; gap:9px;
+  padding:7px 11px; border-radius:999px;
+  background:rgba(28,22,17,.55);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+}
+.hero-dots button{
+  width:8px; height:8px; padding:0;
+  border:1.5px solid rgba(255,255,255,.85); border-radius:50%;
+  background:transparent; cursor:pointer;
+  transition:background .2s ease, border-color .2s ease;
+}
+.hero-dots button.is-active{ background:#fff; border-color:#fff; }
+.hero-dots button:focus-visible{ outline:2px solid #fff; outline-offset:3px; }
+
+@media (prefers-reduced-motion: reduce){
+  .hero-slide{ transition:none; }
 }
 
 /* 실제 블루리본 서베이 2027 수록 마크 (투명 PNG, assets/blueribbon-2027.png) */
@@ -867,6 +920,11 @@ section[id]{ scroll-margin-top:calc(var(--header-h) + 12px); }
 @media (max-width: 520px){
   body{ font-size:15.5px; }
   .hero-photo{ aspect-ratio:4/5; border-radius:150px 150px 20px 20px; }
+  .hero-arrow{ width:38px; height:38px; }
+  .hero-arrow svg{ width:16px; height:16px; }
+  .hero-arrow-prev{ left:10px; }
+  .hero-arrow-next{ right:10px; }
+  .hero-dots{ bottom:12px; gap:8px; padding:6px 10px; }
   .hero-cta .btn{ flex:1 1 auto; }
   .hero-meta{ gap:8px 18px; font-size:.8rem; }
   .hero-badge{ width:92px; right:-1%; }
