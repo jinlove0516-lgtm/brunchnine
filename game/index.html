@@ -154,6 +154,7 @@
   .head{display:flex; align-items:center; gap:11px; padding:18px 2px 10px;}
   body.playing .head{display:none;}
   body.playing .jackpot{display:none;}
+  body.playing .teaser{display:none;}
   body.playing .topbar{padding-top:10px;}
   .mark{width:42px;height:42px;flex:0 0 auto; filter:drop-shadow(0 4px 8px rgba(180,90,50,.28));}
   .head-txt{min-width:0; flex:1;}
@@ -274,6 +275,27 @@
     .jackpot .jp-who{background:rgba(255,255,255,.08);}
     .jackpot .jp-who.on{color:#9BD8AE; background:rgba(155,216,174,.14);}
   }
+
+  /* ── 2탄 예고 배지 ── */
+  .teaser{
+    display:flex; align-items:center; gap:8px;
+    margin:0 6px 9px; padding:6px 10px 6px 7px;
+    border-radius:12px; color:var(--ink);
+    background:linear-gradient(100deg, rgba(217,107,67,.07), rgba(201,160,80,.11));
+    box-shadow:inset 0 0 0 1px rgba(217,107,67,.26);
+  }
+  .teaser .t-ico{
+    flex:0 0 auto; width:25px; height:25px; border-radius:50%;
+    display:grid; place-items:center; font-size:13px; line-height:1;
+    background:var(--paper); box-shadow:inset 0 0 0 1px rgba(217,107,67,.16);
+  }
+  .teaser .t-txt{flex:1; min-width:0; font-size:10.5px; line-height:1.35; font-weight:700; letter-spacing:-.01em;}
+  .teaser .t-chip{
+    display:inline-block; vertical-align:1px; margin-right:5px; padding:1px 6px 2px; border-radius:20px;
+    font-family:var(--font-title); font-size:8px; letter-spacing:.09em; color:#FFF6EC; background:var(--terra);
+  }
+  .teaser .t-txt b{font-family:var(--font-title); font-weight:400; font-size:12px; color:var(--terra-2);}
+  .teaser .t-sub{display:block; margin-top:1px; font-size:9.5px; font-weight:600; color:var(--ink-2); letter-spacing:-.01em;}
 
   .tiny-note{margin:6px 0 0; font-size:10px; line-height:1.5; color:var(--ink-2); opacity:.9;}
 
@@ -687,6 +709,14 @@
       <span class="jp-badge">👑</span>
       <span class="jp-txt">매장 이벤트 · 오늘의 행운 <b>최대 10% 할인!</b></span>
       <span class="jp-who on">도전 가능!</span>
+    </div>
+
+    <div class="teaser" role="note" aria-label="2탄 게임 출시 예정 안내">
+      <span class="t-ico" aria-hidden="true">🔍</span>
+      <span class="t-txt">
+        <span class="t-chip">COMING SOON</span>2탄 <b>〈브런치나인 틀린그림찾기〉</b> 출시 예정!
+        <span class="t-sub">매장·메뉴 사진 속 다른 곳 5곳 찾기 · 곧 이 화면에서 만나요</span>
+      </span>
     </div>
 
     <div class="hearts" id="hearts" aria-hidden="true"></div>
