@@ -31,7 +31,7 @@
 <meta property="og:image" content="https://brunch9.kr/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="브런치나인 프렌치 토스트 플래터">
+<meta property="og:image:alt" content="브런치나인 공식 로고와 시그니처 브런치 플래터">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="place:location:latitude" content="37.5586746">
@@ -53,7 +53,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/hero-creme.webp" type="image/webp">
-<link rel="stylesheet" href="styles.css?v=20261207a">
+<link rel="stylesheet" href="styles.css?v=20261207b">
 
 <!-- Schema.org : Restaurant -->
 <script type="application/ld+json">
@@ -220,17 +220,6 @@
 <body>
 <a class="skip" href="#main">본문으로 바로가기</a>
 
-<!-- 블루리본 서베이 리본 엠블럼 (공용 SVG 심볼) -->
-<svg class="br-sprite" aria-hidden="true" focusable="false" width="0" height="0">
-  <symbol id="brRibbon" viewBox="0 0 64 64">
-    <path fill="currentColor" d="M31.2 26.0 C26.2 14.2 18.2 6.2 11.0 7.6 C3.2 9.2 3.0 21.4 12.2 27.4 C19.6 32.2 28 30.6 31.2 27.8 Z"/>
-    <path fill="currentColor" d="M32.8 26.0 C37.8 14.2 45.8 6.2 53.0 7.6 C60.8 9.2 61.0 21.4 51.8 27.4 C44.4 32.2 36 30.6 32.8 27.8 Z"/>
-    <path fill="currentColor" d="M27.3 27.3 L16.1 55.7 L21.4 51.9 L22.7 58.3 L33.9 29.9 Z"/>
-    <path fill="currentColor" d="M30.1 29.9 L41.3 58.3 L42.6 51.9 L47.9 55.7 L36.7 27.3 Z"/>
-    <circle cx="32" cy="27.6" r="4.4" fill="currentColor"/>
-  </symbol>
-</svg>
-
 <div class="holiday-strip">
   <div class="wrap holiday-strip-inner">
     <span class="hs-label">2026 WINTER · CHRISTMAS SEASON</span>
@@ -242,7 +231,12 @@
 <header class="site-header" id="top">
   <div class="wrap header-inner">
     <a class="brand" href="#top" aria-label="브런치나인 홈">
-      <span class="brand-mark">9</span>
+      <span class="brand-mark">
+        <picture>
+          <source srcset="assets/logo-symbol-teal.webp" type="image/webp">
+          <img src="assets/logo-symbol-teal.png" width="42" height="42" alt="브런치나인 로고" decoding="async">
+        </picture>
+      </span>
       <span class="brand-text">
         <span class="brand-en">BRUNCH<em>9</em></span>
         <span class="brand-ko">브런치나인</span>
@@ -439,6 +433,12 @@
         </p>
         <p class="quote reveal">“정성이 맛을 앞설 순 없으니까요.”</p>
         <p class="quote-by reveal">— 브런치나인</p>
+        <p class="story-sign reveal">
+          <picture>
+            <source srcset="assets/logo-symbol-teal.webp" type="image/webp">
+            <img src="assets/logo-symbol-teal.png" width="60" height="60" alt="브런치나인 공식 로고" loading="lazy" decoding="async">
+          </picture>
+        </p>
       </div>
 
       <div class="story-visual reveal">
@@ -937,7 +937,7 @@
       <ul class="news-list">
         <li class="news-card reveal">
           <span class="news-icon news-icon-award" aria-hidden="true">
-            <svg viewBox="0 0 64 64" focusable="false"><use href="#brRibbon"/></svg>
+            <img src="assets/blueribbon-bow.png" width="119" height="83" alt="" loading="lazy" decoding="async">
           </span>
           <div class="news-card-body">
             <p class="news-card-tag">AWARD · 2027</p>
@@ -1141,7 +1141,10 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <div class="footer-brand">
-      <p class="footer-logo">BRUNCH<em>9</em></p>
+      <picture class="footer-logo">
+        <source srcset="assets/logo-full-white.webp" type="image/webp">
+        <img src="assets/logo-full-white.png" width="168" height="146" alt="브런치나인" loading="lazy" decoding="async">
+      </picture>
       <p class="footer-tag">소스 하나까지 직접 만드는 마곡의 브런치 레스토랑.</p>
     </div>
     <div class="footer-info">

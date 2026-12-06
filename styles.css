@@ -205,17 +205,12 @@ section[id]{ scroll-margin-top:calc(var(--header-h) + 12px); }
 
 .brand{ display:flex; align-items:center; gap:11px; }
 .brand-mark{
-  width:36px; height:36px; flex:none;
-  display:grid; place-items:center;
-  border-radius:50%;
-  background:var(--navy);
-  color:var(--cream);
-  font-family:var(--display);
-  font-size:1.22rem; font-weight:600;
-  letter-spacing:0;
-  line-height:1;
-  padding-bottom:2px;
+  width:42px; height:42px; flex:none;
+  display:block;
+  margin-left:-4px;
 }
+.brand-mark picture{ display:block; width:100%; height:100%; }
+.brand-mark img{ width:100%; height:100%; object-fit:contain; display:block; }
 .brand-text{ display:flex; flex-direction:column; line-height:1.05; }
 .brand-en{
   font-family:var(--display);
@@ -498,6 +493,9 @@ section[id]{ scroll-margin-top:calc(var(--header-h) + 12px); }
   padding-left:22px;
   border-left:2px solid var(--terra-soft);
 }
+.story-sign{ margin-top:18px; }
+.story-sign img{ width:58px; height:58px; opacity:.92; display:block; }
+
 .quote-by{ font-size:.82rem; color:var(--muted); padding-left:24px; margin-top:-6px !important; }
 
 .story-visual{
@@ -832,13 +830,8 @@ section[id]{ scroll-margin-top:calc(var(--header-h) + 12px); }
   padding-bottom:36px;
   border-bottom:1px solid rgba(251,246,236,.12);
 }
-.footer-logo{
-  font-family:var(--display);
-  font-size:1.6rem; font-weight:600; letter-spacing:.14em;
-  color:#FBF6EC;
-  margin-bottom:10px;
-}
-.footer-logo em{ color:var(--terra-soft); }
+.footer-logo{ display:block; margin-bottom:14px; }
+.footer-logo img{ width:clamp(132px,15vw,164px); height:auto; display:block; }
 .footer-tag{ font-size:.82rem; line-height:1.8; max-width:24em; }
 .footer-info p{ font-size:.8rem; line-height:1.9; letter-spacing:0; }
 .footer-info strong{ color:#FBF6EC; font-weight:500; }
@@ -1581,8 +1574,9 @@ section[id]{ scroll-margin-top:calc(var(--header-h) + 12px); }
   border:1px solid var(--holly-line);
 }
 .news-icon svg{ width:26px; height:26px; }
+.news-icon img{ width:32px; height:auto; display:block; }
 .news-icon-award{
-  background:rgba(199,154,63,.14);
+  background:#FFFDF8;
   color:#8A6A1E;
   border-color:rgba(199,154,63,.32);
 }
