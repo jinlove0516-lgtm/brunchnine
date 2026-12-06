@@ -1083,14 +1083,14 @@ section[id]{ scroll-margin-top:calc(var(--header-h) + 12px); }
 .game-actions{ display:flex; flex-wrap:wrap; gap:10px; }
 
 .btn-gold{
-  background:linear-gradient(142deg,#E3C085,#B8862F);
-  color:#153024;
-  font-weight:600;
-  box-shadow:0 16px 30px -18px rgba(199,154,63,1), inset 0 1px 0 rgba(255,255,255,.32);
+  background:linear-gradient(142deg,#F2DFB4,#D9AE5C);
+  color:#12301F;
+  font-weight:700;
+  box-shadow:0 16px 30px -18px rgba(199,154,63,1), inset 0 1px 0 rgba(255,255,255,.45);
 }
 .btn-gold:hover{
-  background:linear-gradient(142deg,#EFD399,#C4922F);
-  color:#0F2A1E;
+  background:linear-gradient(142deg,#F8E9C6,#E3BB6C);
+  color:#0D2718;
   transform:translateY(-2px);
 }
 .btn-ghost-light{
