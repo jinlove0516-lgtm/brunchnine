@@ -22,7 +22,8 @@
 | `sitemap.xml` | 색인용 사이트맵 |
 | `404.html` | 없는 주소 접근 시 홈으로 안내 |
 | `deploy.sh` | (최초 1회용) 저장소 연결·푸시 스크립트 |
-| `assets/` | 매장·음식 실사진(webp/jpg), 마스코트 나인이, OG 이미지, 파비콘 |
+| `assets/` | 매장·음식 실사진(webp/jpg), 마스코트 나인이, 공식 로고, OG 이미지, 파비콘 |
+| `assets/logo-*.png` | 공식 로고 (2026-12-07 반영) — `logo-symbol-teal/white` 심볼, `logo-full-teal/white` 심볼+BRUNCH9+브런치나인, `-sm`은 UI용 경량본 |
 | `assets/characters/` | 브런치나인 프렌즈 4종(기본 + 크리스마스 에디션) 웹용 webp/jpg |
 | `game/` | 럭키 매치 게임(짝맞추기 + 즉시 할인 복권), `/game/` 으로 서비스 |
 
