@@ -53,7 +53,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/hero-creme.webp" type="image/webp">
-<link rel="stylesheet" href="styles.css?v=20261206z">
+<link rel="stylesheet" href="styles.css?v=20261206aa">
 
 <!-- Schema.org : Restaurant -->
 <script type="application/ld+json">
@@ -392,9 +392,18 @@
             <li><b>최대 10%</b> 즉시 할인</li>
             <li><b>※ 세트 메뉴 제외</b> (중복 할인 불가) · 테이블당 1일 1매</li>
           </ul>
-          <div class="game-actions">
-            <a class="btn btn-xmas" href="./game/" data-ga="game_click" data-ga-label="게임 섹션 · 게임 시작하기">게임 시작하기</a>
-            <a class="btn btn-ghost-light" href="#friends">캐릭터 구경하기</a>
+          <div class="game-cta-row">
+            <div class="game-actions">
+              <a class="btn btn-xmas" href="./game/" data-ga="game_click" data-ga-label="게임 섹션 · 게임 시작하기">게임 시작하기</a>
+              <a class="btn btn-ghost-light" href="#friends">캐릭터 구경하기</a>
+            </div>
+            <figure class="point-here" aria-hidden="true">
+              <span class="point-bubble">여기 보세요!</span>
+              <picture>
+                <source srcset="assets/char-point-here.webp" type="image/webp">
+                <img src="assets/char-point-here.png" width="560" height="714" alt="" loading="lazy">
+              </picture>
+            </figure>
           </div>
           <p class="game-note">모바일 화면에 맞춰 만들었습니다 · 설치 없이 바로 플레이</p>
         </div>
@@ -534,6 +543,112 @@
         </li>
       </ul>
 
+      <!-- 3D FIGURES -->
+      <div class="friends-3d reveal">
+        <div class="friends-3d-head">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span>3D FIGURE · 2026 WINTER</p>
+            <h3 class="friends-3d-title">친구들이 3D 피규어로 찾아왔어요</h3>
+          </div>
+          <p class="friends-3d-desc">클레이처럼 말랑한 3D 피규어 컷과 손을 흔드는 움직이는 컷.<br>마음에 드는 친구는 아래에서 그대로 저장해 가세요.</p>
+        </div>
+        <ul class="fig-grid">
+          <li class="fig-card fig-card--still">
+            <figure class="fig-photo">
+              <picture>
+                <source srcset="assets/characters/berry-toast-3d.webp" type="image/webp">
+                <img src="assets/characters/berry-toast-3d.jpg" width="900" height="900" alt="3D 클레이 피규어로 다시 태어난 베리토스트, 산타 모자와 요정 날개" loading="lazy">
+              </picture>
+              <span class="fig-chip">FIGURE 01</span>
+            </figure>
+            <p class="fig-label"><b>베리토스트 3D</b><span>BERRY TOAST · 3D</span></p>
+          </li>
+          <li class="fig-card fig-card--video">
+            <figure class="fig-photo">
+              <video src="assets/characters/berry-toast-3d-wave.mp4" poster="assets/characters/berry-toast-3d-wave.jpg" autoplay muted loop playsinline preload="metadata" aria-label="손을 흔들며 윙크하는 베리토스트 3D 애니메이션"></video>
+              <span class="fig-chip fig-chip--live"><i aria-hidden="true"></i>MOTION</span>
+            </figure>
+            <p class="fig-label"><b>손 흔드는 베리토스트</b><span>LIVE LOOP · 4SEC</span></p>
+          </li>
+          <li class="fig-card fig-card--still">
+            <figure class="fig-photo">
+              <picture>
+                <source srcset="assets/characters/family-3d.webp" type="image/webp">
+                <img src="assets/characters/family-3d.jpg" width="900" height="900" alt="트리와 선물 상자 앞에 모인 브런치나인 프렌즈 3인방 3D 피규어" loading="lazy">
+              </picture>
+              <span class="fig-chip">FIGURE 02</span>
+            </figure>
+            <p class="fig-label"><b>프렌즈 패밀리 3D</b><span>THE FAMILY · 3D</span></p>
+          </li>
+        </ul>
+      </div>
+
+      <!-- FREE DOWNLOAD -->
+      <div class="downloads reveal" id="downloads" aria-labelledby="downloadsTitle">
+        <div class="downloads-head">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>🎁 프렌즈 무료 다운로드</p>
+          <h3 class="downloads-title" id="downloadsTitle">마음에 드는 친구, 그대로 저장하세요</h3>
+          <p class="downloads-desc">휴대폰 배경화면, 단톡방 이모티콘, 매장 홍보물까지 자유롭게 쓰세요.<br>출처(브런치나인 마곡점)만 남겨 주시면 됩니다.</p>
+        </div>
+        <ul class="download-grid">
+          <li class="dl-card">
+            <figure class="dl-thumb">
+              <picture>
+                <source srcset="assets/characters/berry-toast-3d.webp" type="image/webp">
+                <img src="assets/characters/berry-toast-3d.jpg" width="300" height="300" alt="" loading="lazy">
+              </picture>
+            </figure>
+            <div class="dl-body">
+              <p class="dl-tag">PNG · 1024×1024</p>
+              <h4>베리토스트 3D 피규어</h4>
+              <p class="dl-desc">크리스마스 에디션 전신 컷</p>
+              <a class="dl-btn" href="assets/downloads/brunch9-berry-toast-3d.png" download="brunch9-berry-toast-3d.png" data-download-item="berry-toast-3d">PNG 저장</a>
+            </div>
+          </li>
+          <li class="dl-card">
+            <figure class="dl-thumb">
+              <picture>
+                <source srcset="assets/characters/family-3d.webp" type="image/webp">
+                <img src="assets/characters/family-3d.jpg" width="300" height="300" alt="" loading="lazy">
+              </picture>
+            </figure>
+            <div class="dl-body">
+              <p class="dl-tag">PNG · 1024×1024</p>
+              <h4>크리스마스 프렌즈 단체 3D</h4>
+              <p class="dl-desc">셋이 모인 3D 피규어 컷</p>
+              <a class="dl-btn" href="assets/downloads/brunch9-family-3d.png" download="brunch9-family-3d.png" data-download-item="family-3d">PNG 저장</a>
+            </div>
+          </li>
+          <li class="dl-card">
+            <figure class="dl-thumb dl-thumb--gif">
+              <img src="assets/characters/berry-toast-3d-wave.jpg" width="300" height="169" alt="" loading="lazy">
+              <span class="dl-badge">GIF</span>
+            </figure>
+            <div class="dl-body">
+              <p class="dl-tag">GIF · 480×270</p>
+              <h4>움직이는 베리토스트 3D 짤</h4>
+              <p class="dl-desc">단톡방에 바로 붙이는 인사 짤</p>
+              <a class="dl-btn" href="assets/downloads/brunch9-berry-toast-wave.gif" download="brunch9-berry-toast-wave.gif" data-download-item="berry-toast-gif">GIF 저장</a>
+            </div>
+          </li>
+          <li class="dl-card">
+            <figure class="dl-thumb">
+              <picture>
+                <source srcset="assets/characters/family-group-xmas.webp" type="image/webp">
+                <img src="assets/characters/family-group-xmas.jpg" width="300" height="300" alt="" loading="lazy">
+              </picture>
+            </figure>
+            <div class="dl-body">
+              <p class="dl-tag">PNG · 1000×1000</p>
+              <h4>2D 프렌즈 단체</h4>
+              <p class="dl-desc">원작 일러스트 크리스마스 단체 컷</p>
+              <a class="dl-btn" href="assets/downloads/brunch9-friends-2d.png" download="brunch9-friends-2d.png" data-download-item="friends-2d">PNG 저장</a>
+            </div>
+          </li>
+        </ul>
+        <p class="downloads-note">상업적 사용도 괜찮습니다 · 원본 캐릭터는 브런치나인 마곡점의 자산입니다</p>
+      </div>
+
       <p class="friends-note reveal">게임에서 이 친구들을 짝지어 보세요. <a href="#game">럭키 매치 게임 하러 가기 →</a></p>
     </div>
   </section>
@@ -553,12 +668,20 @@
       </div>
 
       <div class="menu-feature reveal">
-        <figure class="menu-feature-photo">
-          <picture>
-            <source srcset="assets/platter.webp" type="image/webp">
-            <img src="assets/platter.jpg" width="1200" height="1600" alt="프렌치토스트와 소시지, 샐러드, 딥소스가 담긴 브런치나인 플래터" loading="lazy">
-          </picture>
-        </figure>
+        <div class="menu-photo-wrap">
+          <figure class="menu-feature-photo">
+            <picture>
+              <source srcset="assets/platter.webp" type="image/webp">
+              <img src="assets/platter.jpg" width="1200" height="1600" alt="프렌치토스트와 소시지, 샐러드, 딥소스가 담긴 브런치나인 플래터" loading="lazy">
+            </picture>
+          </figure>
+          <span class="mini-char mini-char--menu" aria-hidden="true">
+            <picture>
+              <source srcset="assets/char-point-here.webp" type="image/webp">
+              <img src="assets/char-point-here.png" width="560" height="714" alt="" loading="lazy">
+            </picture>
+          </span>
+        </div>
         <div class="menu-feature-body">
           <p class="menu-tag">BRUNCH PLATTER</p>
           <h3>시그니처 프렌치토스트</h3>
@@ -732,6 +855,12 @@
             <h3>2027 블루리본 서베이 서울 선정</h3>
             <p class="news-card-text">브런치나인이 2027 블루리본 서베이에 선정되었습니다.</p>
           </div>
+          <span class="mini-char mini-char--news" aria-hidden="true">
+            <picture>
+              <source srcset="assets/char-point-here.webp" type="image/webp">
+              <img src="assets/char-point-here.png" width="560" height="714" alt="" loading="lazy">
+            </picture>
+          </span>
         </li>
         <li class="news-card reveal">
           <span class="news-icon news-icon-game" aria-hidden="true">
@@ -822,7 +951,15 @@
               loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
           </div>
           <div class="map-card">
-            <p class="map-card-title">브런치나인</p>
+            <div class="map-card-head">
+              <p class="map-card-title">브런치나인</p>
+              <span class="mini-char mini-char--visit" aria-hidden="true">
+                <picture>
+                  <source srcset="assets/char-point-here.webp" type="image/webp">
+                  <img src="assets/char-point-here.png" width="560" height="714" alt="" loading="lazy">
+                </picture>
+              </span>
+            </div>
             <p>서울 강서구 공항대로 212<br>문영퀸즈파크 11차 1층 126호</p>
             <div class="map-btns">
               <a class="btn btn-primary" href="https://booking.naver.com/booking/6/bizes/840887" target="_blank" rel="noopener">네이버 예약</a>
@@ -954,6 +1091,6 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
 
-<script src="script.js?v=20261206m" defer></script>
+<script src="script.js?v=20261206n" defer></script>
 </body>
 </html>

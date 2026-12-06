@@ -43,6 +43,19 @@
     });
   }
 
+  /* ---------- 프렌즈 무료 다운로드 (GA4) ---------- */
+  document.addEventListener('click', function (e) {
+    var link = e.target && e.target.closest ? e.target.closest('a[data-download-item]') : null;
+    if (!link) return;
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'character_download', {
+        item: link.getAttribute('data-download-item'),
+        file: link.getAttribute('href'),
+        file_type: link.getAttribute('download') || undefined
+      });
+    }
+  });
+
   /* ---------- reveal on scroll ---------- */
   var items = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
