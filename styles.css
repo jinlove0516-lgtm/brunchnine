@@ -769,7 +769,7 @@ section[id]{ scroll-margin-top:calc(var(--header-h) + 12px); }
 .site-footer{
   background:var(--navy);
   color:rgba(251,246,236,.72);
-  /* 우측 하단 플로팅 컨트롤(BGM·맨 위로)이 마지막 문구를 가리지 않도록 자리 확보 */
+  /* 우측 하단 맨 위로 · 좌측 하단 BGM 버튼이 마지막 문구를 가리지 않도록 자리 확보 */
   padding:clamp(48px,6vw,72px) 0 calc(32px + 104px);
 }
 .footer-inner{
@@ -890,7 +890,7 @@ section[id]{ scroll-margin-top:calc(var(--header-h) + 12px); }
 }
 
 @media print{
-  .site-header,.marquee,.hero-mascot,.channel-links,.map-frame,.hero-cta,.floating-actions{ display:none; }
+  .site-header,.marquee,.hero-mascot,.channel-links,.map-frame,.hero-cta,.floating-actions,.to-top{ display:none; }
   body{ background:#fff; }
 }
 
@@ -1593,20 +1593,21 @@ section[id]{ scroll-margin-top:calc(var(--header-h) + 12px); }
 }
 
 /* =========================================================
-   플로팅 컨트롤 — 카페 BGM · 맨 위로
-   (우측 하단, 눈 내림 캔버스 위 / 서로 겹치지 않게 세로 배치)
+   플로팅 컨트롤 — 카페 BGM(좌측 하단) · 맨 위로(우측 하단)
+   (BGM 은 히어로 우측 상단 블루리본 2027 마크를 가리지 않도록
+    왼쪽 하단에 두고, 맨 위로는 스크롤 시에만 뜨는 우측 하단에 둔다)
    ========================================================= */
 
 .floating-actions{
   position:fixed; z-index:70;
   transition:opacity .3s, visibility .3s;
-  right:clamp(14px,2.2vw,26px);
+  left:clamp(14px,2.2vw,26px);
   bottom:calc(clamp(14px,2.2vw,24px) + env(safe-area-inset-bottom, 0px));
-  display:flex; flex-direction:column; align-items:flex-end; gap:10px;
   pointer-events:none;
 }
 /* 모바일 메뉴가 열려 있을 때는 플로팅 컨트롤을 숨긴다 */
-body.nav-open .floating-actions{ opacity:0; visibility:hidden; }
+body.nav-open .floating-actions,
+body.nav-open .to-top{ opacity:0; visibility:hidden; }
 
 .bgm-toggle{
   pointer-events:auto;
@@ -1642,6 +1643,9 @@ body.nav-open .floating-actions{ opacity:0; visibility:hidden; }
 
 .to-top{
   pointer-events:none;
+  position:fixed; z-index:70;
+  right:clamp(14px,2.2vw,26px);
+  bottom:calc(clamp(14px,2.2vw,24px) + env(safe-area-inset-bottom, 0px));
   width:44px; height:44px; display:grid; place-items:center;
   border-radius:50%;
   border:1px solid rgba(51,41,31,.14);
@@ -1658,7 +1662,6 @@ body.nav-open .floating-actions{ opacity:0; visibility:hidden; }
 .to-top:focus-visible{ outline:2px solid var(--royal); outline-offset:3px; }
 
 @media (max-width:680px){
-  .floating-actions{ gap:9px; }
   .bgm-toggle{ height:42px; padding:0 14px 0 12px; font-size:.7rem; letter-spacing:.13em; }
   .to-top{ width:42px; height:42px; }
 }
