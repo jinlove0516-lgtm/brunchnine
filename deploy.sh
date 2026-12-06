@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 브런치나인 홈페이지 → GitHub Pages 배포 상태 점검 / 재배포
-# 사이트: https://jinlove0516-lgtm.github.io/brunchnine/
+# 사이트: https://brunch9.kr/ (GitHub Pages + CNAME)
 #
 # GitHub Pages는 이미 켜져 있습니다(Source: Deploy from a branch → main / root).
 # 그래서 이 스크립트는 ① 저장소 연결 확인 ② 푸시 ③ 배포 상태 확인만 합니다.
@@ -10,7 +10,7 @@ cd "$(dirname "$0")"
 
 OWNER="jinlove0516-lgtm"
 REPO="${1:-brunchnine}"
-URL="https://$OWNER.github.io/$REPO/"
+URL="https://brunch9.kr/"
 
 if ! gh repo view "$OWNER/$REPO" >/dev/null 2>&1; then
   cat <<MSG

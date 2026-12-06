@@ -1,6 +1,7 @@
 # 브런치나인 홈페이지
 
-**배포 주소: https://jinlove0516-lgtm.github.io/brunchnine/** (GitHub Pages, Public 저장소 `jinlove0516-lgtm/brunchnine`)
+**배포 주소: https://brunch9.kr/** (커스텀 도메인, GitHub Pages · Public 저장소 `jinlove0516-lgtm/brunchnine`)
+게임: **https://brunch9.kr/game/** · GitHub Pages 기본 주소: https://jinlove0516-lgtm.github.io/brunchnine/
 
 서울 강서구 마곡역 도보 5분, 브런치카페 **브런치나인(브런치9)** 의 고객용 공식 홈페이지입니다.
 정적 사이트(HTML/CSS/JS)로, GitHub Pages에서 무료로 호스팅됩니다.
@@ -15,13 +16,15 @@
 | 파일 | 설명 |
 | --- | --- |
 | `index.html` | 본문 · SEO 메타태그 · Schema.org `Restaurant`/`WebSite`/`FAQPage` JSON-LD |
-| `styles.css` | 크림·테라코타·네이비 톤 반응형 스타일 |
-| `script.js` | 모바일 메뉴, 스크롤 등장 효과, **서울 시간 기준 영업중 표시** |
+| `styles.css` | 크림·테라코타·네이비 톤 반응형 스타일 + 2026 크리스마스 시즌 레이어(HOLIDAY 2026) |
+| `script.js` | 모바일 메뉴, 스크롤 등장 효과, **서울 시간 기준 영업중 표시**, 캐릭터 버전 전환, 눈 내림 |
 | `robots.txt` | 전체 허용 + 사이트맵 위치 |
 | `sitemap.xml` | 색인용 사이트맵 |
 | `404.html` | 없는 주소 접근 시 홈으로 안내 |
 | `deploy.sh` | (최초 1회용) 저장소 연결·푸시 스크립트 |
 | `assets/` | 매장·음식 실사진(webp/jpg), 마스코트 나인이, OG 이미지, 파비콘 |
+| `assets/characters/` | 브런치나인 프렌즈 4종(기본 + 크리스마스 에디션) 웹용 webp/jpg |
+| `game/` | 럭키 매치 게임(짝맞추기 + 즉시 할인 복권), `/game/` 으로 서비스 |
 
 ## 수정하고 반영하는 방법
 
