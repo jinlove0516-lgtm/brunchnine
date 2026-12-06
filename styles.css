@@ -889,7 +889,7 @@ section[id]{ scroll-margin-top:calc(var(--header-h) + 12px); }
 }
 
 @media print{
-  .site-header,.marquee,.hero-mascot,.channel-links,.map-frame,.hero-cta{ display:none; }
+  .site-header,.marquee,.hero-mascot,.channel-links,.map-frame,.hero-cta,.floating-actions{ display:none; }
   body{ background:#fff; }
 }
 
@@ -906,8 +906,15 @@ section[id]{ scroll-margin-top:calc(var(--header-h) + 12px); }
   --holly-line: rgba(30,77,59,.16);
   --xmas:       #A62626;
   --xmas-soft:  #C43C35;
+  --royal:      #1D5FD6;
   --gold-soft:  #E7CE9A;
 }
+
+/* 히어로 상단 두 줄 — 크리스마스 레드 · 블루리본 로열블루 */
+.hero .hero-season{ color:var(--xmas); }
+.hero .hero-season::before{ color:var(--xmas); }
+.hero .eyebrow.hero-award{ color:var(--royal); }
+.hero .eyebrow.hero-award .eyebrow-dot{ background:var(--royal); }
 
 /* ---------- 상단 시즌 스트립 ---------- */
 
@@ -1582,4 +1589,76 @@ section[id]{ scroll-margin-top:calc(var(--header-h) + 12px); }
   .nav{ gap:10px; }
   .nav a{ font-size:.8rem; }
   .header-actions .btn-primary{ display:none; }
+}
+
+/* =========================================================
+   플로팅 컨트롤 — 카페 BGM · 맨 위로
+   (우측 하단, 눈 내림 캔버스 위 / 서로 겹치지 않게 세로 배치)
+   ========================================================= */
+
+.floating-actions{
+  position:fixed; z-index:70;
+  right:clamp(14px,2.2vw,26px);
+  bottom:calc(clamp(14px,2.2vw,24px) + env(safe-area-inset-bottom, 0px));
+  display:flex; flex-direction:column; align-items:flex-end; gap:10px;
+  pointer-events:none;
+}
+
+.bgm-toggle{
+  pointer-events:auto;
+  display:inline-flex; align-items:center; gap:9px;
+  height:44px; padding:0 16px 0 14px;
+  border-radius:999px;
+  border:1px solid rgba(30,77,59,.18);
+  background:rgba(255,253,248,.93);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  box-shadow:0 10px 26px -14px rgba(51,41,31,.5), 0 2px 6px rgba(51,41,31,.08);
+  color:var(--ink);
+  font-family:var(--display);
+  font-size:.74rem; font-weight:600; letter-spacing:.16em; line-height:1;
+  cursor:pointer;
+  transition:border-color .3s, box-shadow .3s, color .3s, transform .3s;
+}
+.bgm-toggle:hover{ border-color:rgba(166,38,38,.45); transform:translateY(-1px); }
+.bgm-toggle:focus-visible{ outline:2px solid var(--royal); outline-offset:3px; }
+.bgm-txt b{ color:var(--muted); font-weight:600; margin-left:2px; transition:color .3s; }
+
+.bgm-note{ display:inline-flex; align-items:center; justify-content:center; width:15px; height:15px; color:var(--muted); transition:color .3s, transform .3s; }
+.bgm-note svg{ display:block; }
+
+.bgm-toggle.is-on{ border-color:rgba(166,38,38,.38); color:var(--xmas); }
+.bgm-toggle.is-on .bgm-txt b{ color:var(--xmas); }
+.bgm-toggle.is-on .bgm-note{ color:var(--xmas); animation:bgmNote 2.2s ease-in-out infinite; }
+
+@keyframes bgmNote{
+  0%,100%{ transform:translateY(0) rotate(0deg); }
+  30%    { transform:translateY(-2px) rotate(-6deg); }
+  60%    { transform:translateY(0) rotate(0deg); }
+}
+
+.to-top{
+  pointer-events:none;
+  width:44px; height:44px; display:grid; place-items:center;
+  border-radius:50%;
+  border:1px solid rgba(51,41,31,.14);
+  background:rgba(255,253,248,.93);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  box-shadow:0 10px 26px -14px rgba(51,41,31,.45), 0 2px 6px rgba(51,41,31,.07);
+  color:var(--navy); font-size:1rem; line-height:1; cursor:pointer;
+  opacity:0; transform:translateY(8px);
+  transition:opacity .3s, transform .3s, border-color .3s, color .3s;
+}
+.to-top.show{ opacity:1; transform:none; pointer-events:auto; }
+.to-top:hover{ border-color:rgba(199,154,63,.6); color:var(--xmas); }
+.to-top:focus-visible{ outline:2px solid var(--royal); outline-offset:3px; }
+
+@media (max-width:680px){
+  .floating-actions{ gap:9px; }
+  .bgm-toggle{ height:42px; padding:0 14px 0 12px; font-size:.7rem; letter-spacing:.13em; }
+  .to-top{ width:42px; height:42px; }
+}
+
+@media (prefers-reduced-motion:reduce){
+  .bgm-toggle.is-on .bgm-note{ animation:none; }
+  .bgm-toggle:hover{ transform:none; }
 }

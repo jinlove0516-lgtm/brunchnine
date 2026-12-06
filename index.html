@@ -53,7 +53,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/hero.webp" type="image/webp">
-<link rel="stylesheet" href="styles.css?v=20261206s">
+<link rel="stylesheet" href="styles.css?v=20261206t">
 
 <!-- Schema.org : Restaurant -->
 <script type="application/ld+json">
@@ -281,7 +281,7 @@
     <div class="wrap hero-inner">
       <div class="hero-copy">
         <p class="hero-season reveal">2026 WINTER · CHRISTMAS SEASON</p>
-        <p class="eyebrow reveal"><span class="eyebrow-dot"></span>블루리본 서베이 서울 2027 선정</p>
+        <p class="eyebrow hero-award reveal"><span class="eyebrow-dot"></span>블루리본 서베이 서울 2027 선정</p>
         <h1 class="reveal">마곡의 아침을,<br><em>한 접시</em> 가득.</h1>
         <p class="lead reveal">
           두툼한 프렌치토스트부터 쫀득한 뇨끼, 감칠맛 나는 파스타까지.
@@ -910,6 +910,18 @@
 
 <canvas id="snowfall" aria-hidden="true"></canvas>
 
-<script src="script.js?v=20261206e" defer></script>
+<!-- 카페 BGM 플레이어 · 맨 위로 -->
+<audio id="bgmAudio" src="assets/bgm-cafe-xmas.mp3" loop preload="none" playsinline></audio>
+<div class="floating-actions">
+  <button class="bgm-toggle" id="bgmToggle" type="button" aria-pressed="false" aria-label="카페 BGM 켜기">
+    <span class="bgm-note" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg></span>
+    <span class="bgm-txt">BGM <b>OFF</b></span>
+  </button>
+  <button class="to-top" id="toTop" type="button" aria-label="맨 위로">
+    <span aria-hidden="true">↑</span>
+  </button>
+</div>
+
+<script src="script.js?v=20261206f" defer></script>
 </body>
 </html>
