@@ -17,11 +17,13 @@
   if (toggle && nav) {
     var closeNav = function () {
       nav.classList.remove('open');
+      document.body.classList.remove('nav-open');
       toggle.setAttribute('aria-expanded', 'false');
       toggle.setAttribute('aria-label', '메뉴 열기');
     };
     toggle.addEventListener('click', function () {
       var open = nav.classList.toggle('open');
+      document.body.classList.toggle('nav-open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       toggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
     });
