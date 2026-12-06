@@ -17,4 +17,4 @@ Allow: /
 User-agent: Yeti
 Allow: /
 
-Sitemap: https://jinlove0516-lgtm.github.io/brunchnine/sitemap.xml
+Sitemap: https://brunch9.kr/sitemap.xml

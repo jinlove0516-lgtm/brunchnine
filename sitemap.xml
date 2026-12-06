@@ -2,21 +2,35 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://jinlove0516-lgtm.github.io/brunchnine/</loc>
+    <loc>https://brunch9.kr/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://jinlove0516-lgtm.github.io/brunchnine/assets/og-image.jpg</image:loc>
+      <image:loc>https://brunch9.kr/assets/og-image.jpg</image:loc>
       <image:title>브런치나인 — 프렌치 토스트 플래터</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://jinlove0516-lgtm.github.io/brunchnine/assets/exterior.jpg</image:loc>
+      <image:loc>https://brunch9.kr/assets/exterior.jpg</image:loc>
       <image:title>브런치나인 외관</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://jinlove0516-lgtm.github.io/brunchnine/assets/interior.jpg</image:loc>
+      <image:loc>https://brunch9.kr/assets/interior.jpg</image:loc>
       <image:title>브런치나인 내부</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://brunch9.kr/assets/characters/family-group-xmas.jpg</image:loc>
+      <image:title>브런치나인 마스코트 패밀리 — 크리스마스 에디션</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://brunch9.kr/game/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://brunch9.kr/assets/characters/family-group-xmas.jpg</image:loc>
+      <image:title>브런치나인 럭키 매치 게임 — 크리스마스 에디션</image:title>
     </image:image>
   </url>
 </urlset>

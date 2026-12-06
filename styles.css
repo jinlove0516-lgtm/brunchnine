@@ -887,3 +887,425 @@ section[id]{ scroll-margin-top:calc(var(--header-h) + 12px); }
   .site-header,.marquee,.hero-mascot,.channel-links,.map-frame,.hero-cta{ display:none; }
   body{ background:#fff; }
 }
+
+/* =========================================================
+   HOLIDAY 2026 · CHRISTMAS SEASON
+   (겨울 시즌 레이어 — 브랜드의 크림·테라코타·네이비는 그대로,
+    홀리데이 레드 · 딥 포레스트 그린 · 골드를 포인트로만)
+   ========================================================= */
+
+:root{
+  --holly:      #1E4D3B;
+  --holly-deep: #14352A;
+  --holly-mid:  #265C46;
+  --holly-line: rgba(30,77,59,.16);
+  --xmas:       #A62626;
+  --xmas-soft:  #C43C35;
+  --gold-soft:  #E7CE9A;
+}
+
+/* ---------- 상단 시즌 스트립 ---------- */
+
+.holiday-strip{
+  position:relative;
+  background:linear-gradient(90deg, var(--holly-deep) 0%, var(--holly) 52%, var(--holly-mid) 100%);
+  border-bottom:1px solid rgba(199,154,63,.42);
+  color:#EFE3C8;
+}
+.holiday-strip-inner{
+  display:flex; align-items:center; justify-content:center;
+  gap:8px 16px; flex-wrap:wrap;
+  min-height:40px;
+  padding-top:8px; padding-bottom:8px;
+  text-align:center;
+}
+.hs-label{
+  display:inline-flex; align-items:center; gap:9px;
+  font-family:var(--display);
+  font-size:.7rem; font-weight:600;
+  letter-spacing:.24em;
+  color:var(--gold);
+}
+.hs-label::before{
+  content:"✦"; font-size:.9em; color:var(--gold-soft); letter-spacing:0;
+}
+.hs-text{
+  font-size:.76rem; color:rgba(239,227,200,.78);
+  letter-spacing:-.01em;
+}
+.hs-sep{ width:1px; height:12px; background:rgba(199,154,63,.45); }
+.hs-link{
+  display:inline-flex; align-items:center; gap:5px;
+  font-size:.72rem; color:#F3DFAE;
+  border-bottom:1px solid rgba(199,154,63,.6);
+  padding-bottom:1px;
+  transition:color .25s, border-color .25s;
+}
+.hs-link::after{ content:"→"; transition:transform .25s; }
+.hs-link:hover{ color:#fff; border-color:#fff; }
+.hs-link:hover::after{ transform:translateX(3px); }
+
+/* ---------- 헤더 ---------- */
+
+.site-header.scrolled{ border-bottom-color:rgba(199,154,63,.42); }
+
+.nav a.nav-game{
+  display:inline-flex; align-items:center; gap:5px;
+  color:var(--holly); font-weight:500;
+}
+.nav a.nav-game::after{ background:var(--gold); }
+.nav a.nav-game span{ font-size:.86em; line-height:1; }
+
+/* ---------- 히어로 ---------- */
+
+.hero::before{
+  content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(48% 38% at 4% 2%, rgba(30,77,59,.075), transparent 70%),
+    radial-gradient(44% 34% at 98% 94%, rgba(166,38,38,.055), transparent 72%);
+}
+.hero-inner{ z-index:1; }
+
+.hero-season{
+  display:inline-flex; align-items:center; gap:9px;
+  font-family:var(--display);
+  font-size:.72rem; font-weight:600;
+  letter-spacing:.26em;
+  color:var(--holly);
+  margin-bottom:13px;
+}
+.hero-season::before{
+  content:"✦"; color:var(--gold); font-size:.95em; letter-spacing:0;
+}
+
+.hero-ornament{
+  position:absolute;
+  top:-14px; left:-20px;
+  width:clamp(70px,8.4vw,98px);
+  height:auto;
+  z-index:3;
+  transform:rotate(-10deg);
+  filter:drop-shadow(0 12px 18px rgba(20,53,42,.2));
+  pointer-events:none;
+  animation:hollySway 7s ease-in-out infinite;
+}
+@keyframes hollySway{
+  0%,100%{ transform:rotate(-10deg) translateY(0); }
+  50%{ transform:rotate(-6deg) translateY(-5px); }
+}
+
+.hero-badge{ box-shadow:0 18px 40px -18px rgba(30,47,77,.8); }
+.hero-badge::before{
+  content:""; position:absolute; inset:-8px;
+  border-radius:50%;
+  border:1px dashed rgba(199,154,63,.55);
+}
+
+.hero-glow{
+  background:radial-gradient(circle at 50% 50%, rgba(232,198,182,.5), rgba(232,198,182,0) 62%);
+}
+
+/* ---------- 마퀴 ---------- */
+
+.marquee{
+  background:linear-gradient(90deg, var(--holly-deep), var(--holly) 48%, var(--holly-mid));
+  color:#F4E8CE;
+  border-top:1px solid rgba(199,154,63,.3);
+  border-bottom:1px solid rgba(199,154,63,.3);
+}
+.marquee-track i{ color:var(--gold); opacity:.9; }
+.marquee-track span:nth-child(7n+1){ color:#F6E3B8; }
+
+/* ---------- 게임 배너 ---------- */
+
+.game-cta{ background:var(--cream); padding:clamp(4px,1.6vw,20px) 0 clamp(40px,5.4vw,76px); }
+
+.game-panel{
+  position:relative; overflow:hidden;
+  display:grid;
+  grid-template-columns:1.12fr .88fr;
+  gap:clamp(22px,3.6vw,52px);
+  align-items:center;
+  padding:clamp(26px,4.2vw,54px) clamp(22px,4vw,54px);
+  border-radius:var(--r-lg);
+  border:1px solid rgba(199,154,63,.36);
+  color:#F4ECDC;
+  background:
+    radial-gradient(78% 118% at 90% 0%, rgba(199,154,63,.2), transparent 60%),
+    radial-gradient(70% 96% at 2% 102%, rgba(166,38,38,.3), transparent 66%),
+    linear-gradient(152deg, #1E4D3B 0%, #163B2D 68%, #14352A 100%);
+  box-shadow:0 42px 74px -48px rgba(20,53,42,.95);
+}
+.game-panel::before{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.17) 1px, transparent 1px);
+  background-size:26px 26px;
+  opacity:.45;
+  -webkit-mask-image:linear-gradient(118deg, #000 0%, transparent 68%);
+  mask-image:linear-gradient(118deg, #000 0%, transparent 68%);
+}
+
+.game-copy{ position:relative; z-index:1; }
+.eyebrow.eyebrow-light{ color:var(--gold-soft); margin-bottom:14px; }
+.eyebrow-light .eyebrow-dot{ background:var(--gold); }
+
+.game-title{
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:clamp(1.42rem,2.9vw,2.3rem);
+  line-height:1.42;
+  letter-spacing:-.035em;
+  color:#FCF7EC;
+  margin-bottom:15px;
+}
+.game-title span{ color:#EBD29E; }
+.game-lead{
+  font-size:.94rem; line-height:1.92;
+  color:rgba(251,246,236,.8);
+  max-width:34em;
+  margin-bottom:20px;
+}
+.game-points{
+  display:flex; flex-wrap:wrap;
+  gap:8px 8px;
+  margin-bottom:24px;
+}
+.game-points li{
+  font-size:.78rem;
+  color:rgba(251,246,236,.86);
+  padding:7px 13px;
+  border-radius:100px;
+  border:1px solid rgba(199,154,63,.4);
+  background:rgba(255,255,255,.05);
+  line-height:1.4;
+}
+.game-points b{ color:#F3DFAE; font-weight:600; }
+
+.game-actions{ display:flex; flex-wrap:wrap; gap:10px; }
+
+.btn-gold{
+  background:linear-gradient(142deg,#EBD29E,#C79A3F);
+  color:#16352A;
+  font-weight:600;
+  box-shadow:0 14px 28px -16px rgba(199,154,63,.95);
+}
+.btn-gold:hover{
+  background:linear-gradient(142deg,#F6E6BE,#D2A84A);
+  color:#14352A;
+  transform:translateY(-2px);
+}
+.btn-ghost-light{
+  border-color:rgba(251,246,236,.34);
+  color:#F4ECDC;
+  background:transparent;
+}
+.btn-ghost-light:hover{
+  border-color:rgba(251,246,236,.9);
+  background:rgba(255,255,255,.08);
+  transform:translateY(-2px);
+}
+
+.game-note{
+  margin-top:15px;
+  font-size:.74rem;
+  letter-spacing:.01em;
+  color:rgba(251,246,236,.55);
+}
+.game-fineprint{
+  margin-top:18px;
+  text-align:center;
+  font-size:.73rem;
+  color:var(--muted);
+}
+
+.game-visual{
+  position:relative; z-index:1;
+  display:flex; flex-direction:column; align-items:center;
+  gap:clamp(14px,1.8vw,20px);
+}
+.game-photo{
+  position:relative;
+  width:min(100%, 320px);
+  margin:0;
+  padding:9px 9px 0;
+  border-radius:18px;
+  background:#FDF7EC;
+  box-shadow:0 26px 44px -24px rgba(0,0,0,.75), 0 0 0 1px rgba(199,154,63,.35);
+  transform:rotate(-2deg);
+}
+.game-photo picture{ display:block; border-radius:12px; overflow:hidden; }
+.game-photo img{ width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; }
+.game-photo figcaption{
+  padding:8px 2px 10px;
+  text-align:center;
+  font-family:var(--display);
+  font-size:.6rem; letter-spacing:.2em;
+  color:#8C7A5E;
+}
+.game-photo::after{
+  content:""; position:absolute; inset:6px;
+  border-radius:13px;
+  border:1px solid rgba(199,154,63,.25);
+  pointer-events:none;
+}
+.mini-ticket{
+  display:inline-flex; align-items:center; gap:9px;
+  padding:9px 16px;
+  border-radius:100px;
+  border:1px dashed rgba(199,154,63,.6);
+  background:rgba(199,154,63,.14);
+  font-size:.71rem; letter-spacing:.05em;
+  color:#F3DFAE;
+}
+.mini-ticket b{ color:#FFF6E1; font-weight:600; }
+
+/* ---------- 프렌즈 ---------- */
+
+.friends{ background:var(--cream); position:relative; overflow:hidden; }
+.friends::before{
+  content:""; position:absolute; top:-10%; right:-10%;
+  width:min(560px,60vw); aspect-ratio:1; pointer-events:none;
+  background:radial-gradient(circle, rgba(30,77,59,.07), transparent 66%);
+}
+
+.friends-grid{
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:clamp(12px,1.8vw,22px);
+}
+.friend-card{
+  background:var(--paper);
+  border:1px solid var(--line-soft);
+  border-radius:var(--r-lg);
+  padding:clamp(9px,1.2vw,13px) clamp(9px,1.2vw,13px) clamp(16px,2vw,20px);
+  text-align:center;
+  box-shadow:var(--shadow-sm);
+  transition:box-shadow .4s, border-color .4s;
+}
+.friend-card:hover{ box-shadow:var(--shadow-md); border-color:rgba(199,154,63,.5); }
+.friend-photo{
+  position:relative;
+  border-radius:calc(var(--r-lg) - 10px);
+  overflow:hidden;
+  background:#FDF7EC;
+  aspect-ratio:1/1;
+  margin:0 0 clamp(11px,1.4vw,15px);
+}
+.friend-photo picture{ display:none; }
+.friend-photo picture img{ width:100%; height:100%; object-fit:cover; }
+.friends-grid[data-season="xmas"] .fx-xmas{ display:block; }
+.friends-grid[data-season="base"] .fx-base{ display:block; }
+
+.friends-head-right{ display:flex; flex-direction:column; align-items:flex-start; gap:14px; padding-bottom:6px; }
+.friends-head-right .section-desc{ padding-bottom:0; }
+
+.season-switch{
+  display:inline-flex; padding:4px; gap:2px;
+  border-radius:100px;
+  background:rgba(30,77,59,.065);
+  border:1px solid var(--holly-line);
+}
+.season-switch button{
+  border:0; background:transparent; cursor:pointer;
+  font-family:var(--sans); font-size:.78rem; font-weight:500;
+  letter-spacing:-.01em; line-height:1.4;
+  color:var(--muted);
+  padding:8px 14px; border-radius:100px;
+  transition:background .25s, color .25s, box-shadow .25s;
+}
+.season-switch button:hover{ color:var(--holly); }
+.season-switch button[aria-pressed="true"]{
+  background:var(--holly); color:#F6EFE0;
+  box-shadow:0 8px 16px -10px rgba(30,77,59,.85);
+}
+.season-switch button[aria-pressed="true"]:hover{ color:#fff; }
+.friend-photo img{
+  width:100%; height:100%; object-fit:cover;
+  transition:transform .7s cubic-bezier(.2,.6,.2,1);
+}
+.friend-card:hover .friend-photo img{ transform:scale(1.045); }
+.friend-card h3{
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:clamp(.96rem,1.3vw,1.1rem);
+  letter-spacing:-.03em;
+  color:var(--navy);
+}
+.friend-role{
+  margin-top:3px;
+  font-family:var(--display);
+  font-size:.57rem; letter-spacing:.22em;
+  color:var(--gold);
+}
+.friend-desc{
+  margin-top:8px;
+  font-size:.79rem; line-height:1.7;
+  color:var(--muted);
+}
+.friends-note{
+  position:relative;
+  margin-top:clamp(20px,3vw,32px);
+  text-align:center;
+  font-size:.85rem;
+  color:var(--muted);
+}
+.friends-note a{
+  color:var(--terra);
+  border-bottom:1px solid var(--terra-soft);
+  padding-bottom:2px;
+  transition:border-color .25s;
+}
+.friends-note a:hover{ border-color:var(--terra); }
+
+/* ---------- 눈 내림 ---------- */
+
+#snowfall{
+  position:fixed; inset:0;
+  width:100%; height:100%;
+  pointer-events:none;
+  z-index:60;
+}
+
+/* ---------- 반응형 (시즌 레이어) ---------- */
+
+@media (max-width:1180px) and (min-width:861px){
+  .nav{ gap:13px; }
+  .nav a{ font-size:.86rem; }
+  .header-actions .btn-ghost{ display:none; }
+}
+
+@media (max-width:1024px){
+  .game-panel{ grid-template-columns:1fr; }
+  .game-visual{ order:2; padding-top:6px; }
+  .game-copy{ order:1; }
+  .friends-grid{ grid-template-columns:1fr 1fr; }
+  .hero-ornament{ left:-10px; top:-10px; }
+}
+
+@media (max-width:680px){
+  .holiday-strip-inner{ gap:6px 12px; }
+  .hs-text{ display:none; }
+  .hs-label{ font-size:.62rem; letter-spacing:.2em; }
+  .hs-link{ font-size:.68rem; }
+  .hero-season{ font-size:.64rem; letter-spacing:.2em; }
+  .game-panel{ padding:24px 20px 28px; border-radius:var(--r-md); }
+  .game-points li{ font-size:.74rem; padding:6px 11px; }
+  .game-photo{ width:min(100%, 280px); }
+  .game-actions .btn{ flex:1 1 auto; padding:13px 18px; font-size:.9rem; }
+  .friends-grid{ gap:10px; }
+  .friend-card{ border-radius:var(--r-md); padding:8px 8px 14px; }
+  .friend-photo{ border-radius:calc(var(--r-md) - 6px); }
+  .friend-desc{ font-size:.74rem; }
+  .friends-head-right{ width:100%; }
+  .season-switch{ margin-top:14px; }
+}
+
+@media (max-width:420px){
+  .hs-label::before{ display:none; }
+  .game-photo{ width:min(100%, 250px); }
+}
+
+@media print{
+  #snowfall, .game-visual, .holiday-strip{ display:none; }
+}
