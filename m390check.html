@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>390 확인</title>
+<style>
+  html,body{ margin:0; padding:0; background:#e9e4da; }
+  iframe{ display:block; width:390px; height:1400px; border:0; background:#fff; }
+</style>
+</head>
+<body>
+<iframe id="f" src="./?v=20261206l" title="모바일 390 확인"></iframe>
+<script>
+  var f = document.getElementById('f');
+  window.__ready = false;
+  f.addEventListener('load', function () {
+    try {
+      var d = f.contentDocument;
+      d.documentElement.style.overflow = 'hidden';
+      d.body.style.overflow = 'hidden';
+      window.__ready = true;
+    } catch (e) { window.__err = e.message; }
+  });
+  window.goTop = function () { f.contentWindow.scrollTo(0, 0); return 0; };
+  window.goNews = function () {
+    var d = f.contentDocument, w = f.contentWindow;
+    var el = d.querySelector('#news');
+    w.scrollTo(0, el.getBoundingClientRect().top + w.scrollY - 62);
+    return w.scrollY;
+  };
+  window.goNewsCards = function () {
+    var d = f.contentDocument, w = f.contentWindow;
+    var el = d.querySelector('.news-list');
+    w.scrollTo(0, el.getBoundingClientRect().top + w.scrollY - 80);
+    return w.scrollY;
+  };
+  window.info = function () {
+    var d = f.contentDocument, w = f.contentWindow;
+    var b = d.querySelector('.hero-badge').getBoundingClientRect();
+    return {vw: w.innerWidth, badge: [Math.round(b.width), Math.round(b.height)], ready: window.__ready};
+  };
+</script>
+</body>
+</html>
