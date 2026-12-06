@@ -351,17 +351,20 @@
 
   /* 아이콘 카드(캐릭터 외 구별 카드) */
   .front .art{
-    position:absolute; inset:0; display:grid; place-items:center;
-    font-size:clamp(30px, 13vw, 54px); line-height:1;
-    transform:translateY(-14%);
-    filter:drop-shadow(0 3px 5px rgba(96,62,34,.20));
+    position:absolute; left:50%; top:43%; width:64%; aspect-ratio:1/1;
+    transform:translate(-50%,-50%);
+    display:grid; place-items:center;
+    border-radius:50%;
+    background:rgba(255,255,255,.74);
+    box-shadow:inset 0 0 0 1px rgba(201,160,80,.38), 0 2px 6px rgba(150,110,60,.10);
+    font-size:clamp(24px, 9vw, 38px); line-height:1;
   }
   .front.icon{background:linear-gradient(160deg,#FFFDF6,#F8E3C2);}
   .front.icon .plate{
     background:linear-gradient(to top, #F8E5C8 58%, rgba(248,229,200,0));
     color:#5A3E2B;
   }
-  .board.p20 .front .art{font-size:32px;}
+  .board.p20 .front .art{font-size:26px;}
   .card.matched .front{box-shadow:inset 0 0 0 2.5px #C9A050, 0 6px 16px rgba(201,160,80,.35);}
   .card.matched .front::after{
     content:'♥'; position:absolute; top:4px; right:5px;
