@@ -464,6 +464,27 @@
   .btn.ghost{flex:0 0 auto; min-width:100px; background:var(--paper-2); color:var(--ink); box-shadow:inset 0 0 0 1px var(--line);}
   .btn[disabled]{opacity:.42; pointer-events:none; box-shadow:none;}
 
+  /* ── 결과 공개 후: 네이버 플레이스 저장 ── */
+  .place-cta{display:block; padding:0 14px 14px;}
+  .place-cta[hidden]{display:none !important;}
+  .place-cta.in{animation:pcIn .4s cubic-bezier(.2,.8,.25,1) both;}
+  @keyframes pcIn{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+  .pc-rule{border-top:1px dashed rgba(201,160,80,.5); margin:0 4px 12px;}
+  .place-btn{
+    display:flex; align-items:center; justify-content:center; gap:7px;
+    padding:12px 14px; border-radius:13px; text-decoration:none;
+    background:linear-gradient(180deg, var(--paper), var(--paper-2));
+    box-shadow:inset 0 0 0 1.5px rgba(201,160,80,.62), 0 3px 9px rgba(96,62,34,.09);
+    color:var(--ink); font-family:var(--font-title); font-size:14.5px; letter-spacing:-.01em;
+    transition:transform .12s, box-shadow .2s;
+  }
+  .place-btn:active{
+    transform:scale(.98);
+    box-shadow:inset 0 0 0 1.5px rgba(201,160,80,.85), 0 1px 4px rgba(96,62,34,.1);
+  }
+  .place-btn .pc-star{font-size:14px; line-height:1;}
+  .place-cta .pc-sub{margin:7px 2px 0; text-align:center; font-size:10.5px; line-height:1.5; color:var(--ink-2);}
+
   .perf{position:relative; height:0; border-top:1px dashed rgba(201,160,80,.55); margin:0 14px;}
   .perf::before,.perf::after{
     content:''; position:absolute; top:-9px; width:16px; height:16px; border-radius:50%;
@@ -689,6 +710,16 @@
       </div>
       <div class="ticket-actions use-row">
         <button class="btn use" id="useBtn" disabled>직원 확인 · 사용 완료 처리</button>
+      </div>
+
+      <!-- 결과 공개 후: 네이버 플레이스 저장 -->
+      <div class="place-cta" id="placeCta" hidden>
+        <div class="pc-rule" aria-hidden="true"></div>
+        <a class="place-btn" id="placeSaveBtn" href="https://naver.me/xoK8oT1g" target="_blank" rel="noopener">
+          <span class="pc-star" aria-hidden="true">⭐</span>
+          <span>네이버 플레이스 저장하기</span>
+        </a>
+        <p class="pc-sub">저장·알림받기 해 두시면 다음 방문에도 혜택을 받으실 수 있어요</p>
       </div>
     </div>
 
@@ -1223,6 +1254,8 @@
     canvas.style.visibility = 'visible';
     $('copyBtn').disabled = true;
     $('againBtn').disabled = true;
+    $('placeCta').hidden = true;
+    $('placeCta').classList.remove('in');
 
     if(!stay) goTicket();
     else requestAnimationFrame(function(){ requestAnimationFrame(function(){ drawFoil(); }); });
@@ -1392,6 +1425,8 @@
     $('copyBtn').disabled = (prize.kind === 'none');
     $('againBtn').disabled = false;
     $('useBtn').disabled = false;
+    $('placeCta').hidden = false;
+    $('placeCta').classList.add('in');
 
     if(prize.kind !== 'none'){
       tone(784, .12, 'sine', .06);
@@ -1687,6 +1722,15 @@
       fallbackCopy(text, done);
     }
   });
+  /* 네이버 플레이스 저장 (GA4 place_save_click) */
+  $('placeSaveBtn').addEventListener('click', function(){
+    if(window.b9track){
+      window.b9track('place_save_click', {source:'game_result'});
+    } else if(typeof window.gtag === 'function'){
+      window.gtag('event', 'place_save_click', {source:'game_result'});
+    }
+  });
+
   function fallbackCopy(text, done){
     try {
       var ta = document.createElement('textarea');
