@@ -8,6 +8,16 @@
 <meta name="description" content="같은 캐릭터 카드 두 장을 찾으면 복권이 열립니다. 브런치나인 럭키 매치 게임 — 설치 없이 웹에서 바로, 당일 매장에서 즉시 사용하는 할인 복권.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://brunch9.kr/game/">
+
+<!-- Google Analytics 4 (G-DX8VJMT06Q) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DX8VJMT06Q"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DX8VJMT06Q');
+</script>
+<script src="/assets/track.js?v=20261206" defer></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="브런치나인">
 <meta property="og:title" content="브런치나인 럭키 매치 게임 · 즉시 할인 복권">
@@ -874,6 +884,7 @@
 
   /* ══════════ 상태 ══════════ */
   var level = 1, tries = 0, runTries = 0, matched = 0, first = null, lock = false, levelDone = false;
+  var runStarted = false;
   var timerId = null, tStart = 0, elapsedMs = 0, limitMs = 0, paused = false;
   var lastBeep = -1;
 
@@ -1033,6 +1044,10 @@
 
   function flipCard(card){
     startTimer();
+    if(!runStarted){
+      runStarted = true;
+      if(window.b9track) window.b9track('game_start', {season: season, level: level});
+    }
     card.classList.add('flipped');
     tone(600 + Math.random() * 80, .07, 'sine', .045);
 
@@ -1086,6 +1101,7 @@
     levelDone = true;
     var sec = Math.round(elapsedMs / 1000);
     stopTimer();
+    if(window.b9track) window.b9track('game_level_clear', {level: level, time_sec: sec, tries: tries});
 
     tone(523, .16, 'sine', .06);
     tone(659, .16, 'sine', .06, .14);
@@ -1171,6 +1187,7 @@
   function openTicket(lv, stay){
     srcLevel = lv;
     prize = pickPrize(lv);
+    if(window.b9track) window.b9track('game_result', {level: lv, prize: prize.key, prize_label: prize.label, prize_kind: prize.kind, is_win: prize.kind !== 'none', season: season, tries: tries});
     code = makeCode();
     opened = false; ticketSaved = false; scratchStarted = false;
     used = false; useArmed = false; savedId = null;
@@ -1594,6 +1611,7 @@
   /* ══════════ 다시 ══════════ */
   function restartRun(){
     runTries = 0;
+    runStarted = false;
     startLevel(1);
     screenTicket.hidden = true;
     screenMatch.hidden = false;
