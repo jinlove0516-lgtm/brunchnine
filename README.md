@@ -1,0 +1,45 @@
+# 브런치나인 마곡점 · 공식 홈페이지
+
+서울 강서구 마곡역 도보 5분, 브런치카페 **브런치나인 마곡점(브런치9)** 의 고객용 공식 홈페이지입니다.
+정적 사이트(HTML/CSS/JS)로, GitHub Pages에서 무료로 호스팅됩니다.
+
+- 주소: 서울특별시 강서구 공항대로 212, 문영퀸즈파크 11차 1층 126호
+- 전화: 02-6373-4123
+- 영업: 수·목·금·토·일·월 10:00–21:00 (LO 20:00) / 화 10:00–16:00 (LO 15:00) · 연중무휴, 브레이크타임 없음
+- 수상: 블루리본 서베이 서울 2027 선정
+
+## 파일 구성
+
+| 파일 | 설명 |
+| --- | --- |
+| `index.html` | 본문 · SEO 메타태그 · Schema.org `Restaurant`/`WebSite`/`FAQPage` JSON-LD |
+| `styles.css` | 크림·테라코타·네이비 톤 반응형 스타일 |
+| `script.js` | 모바일 메뉴, 스크롤 등장 효과, **서울 시간 기준 영업중 표시** |
+| `robots.txt` | 전체 허용 + 사이트맵 위치 |
+| `sitemap.xml` | 색인용 사이트맵 |
+| `404.html` | 없는 주소 접근 시 홈으로 안내 |
+| `assets/` | 매장·음식 실사진(webp/jpg), 마스코트 나인이, OG 이미지, 파비콘 |
+
+## 이미지 교체 방법
+
+`assets/` 안의 파일 이름만 같게 바꿔 넣으면 페이지 수정 없이 교체됩니다.
+
+- `hero.webp` / `hero.jpg` — 첫 화면 세로 사진(비율 4:5)
+- `toast.webp` / `toast.jpg` — 스토리 섹션 사진(4:5)
+- `platter.webp` / `platter.jpg` — 대표 메뉴 사진(1:1 크롭)
+- `exterior`, `interior`, `window`, `sofa`, `booth`, `window2` — 공간 갤러리
+- `nainee.webp` / `nainee-p.png` — 마스코트(투명 PNG). 다른 캐릭터로 바꿀 때 파일명 유지
+- `og-image.jpg` — 카카오톡·SNS 공유 썸네일(1200×630)
+
+## 메뉴 가격 수정
+
+`index.html` 안에서 `price-list` 목록의 `<span class="price">` 값과
+`menu-price` 값, 그리고 JSON-LD `hasMenu` 의 `price` 를 함께 고쳐 주세요.
+(구글·네이버·AI 검색이 읽는 값은 JSON-LD 쪽입니다.)
+
+## 배포
+
+GitHub `@jinlove0516-lgtm` 의 `brunchnine` 저장소 → Settings → Pages → Branch `main / (root)`.
+배포 주소: https://jinlove0516-lgtm.github.io/brunchnine/
+
+도메인을 붙일 경우 `CNAME` 파일을 추가하고 저장소 Settings → Pages → Custom domain 에서 설정합니다.
