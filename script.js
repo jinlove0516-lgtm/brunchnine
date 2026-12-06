@@ -234,23 +234,6 @@
       paint(false);
     }
 
-    /* 첫 클릭이 지연되지 않게, 페이지가 한가해질 때 파일만 미리 받아 둔다 */
-    var conn = navigator.connection || {};
-    if (!conn.saveData) {
-      var warm = function () {
-        if (on) return;
-        if (audio.readyState === 0) {
-          audio.preload = 'auto';
-          audio.load();
-        }
-      };
-      if ('requestIdleCallback' in window) {
-        window.requestIdleCallback(warm, { timeout: 6000 });
-      } else {
-        window.setTimeout(warm, 4000);
-      }
-    }
-
     /* 페이지 이동 · 닫기 전에 리소스 정리 */
     window.addEventListener('pagehide', function () { stopFade(); }, { once: true });
   })();
