@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFF9F0">
 <title>브런치나인 럭키 매치 게임 · 즉시 할인 복권 | 브런치나인</title>
-<meta name="description" content="같은 캐릭터 카드 두 장을 찾으면 복권이 열립니다. 브런치나인 럭키 매치 게임 — 설치 없이 웹에서 바로, 당일 매장에서 즉시 사용하는 할인 복권.">
+<meta name="description" content="같은 그림 카드 두 장을 찾으면 복권이 열립니다. 브런치나인 럭키 매치 게임 — 설치 없이 웹에서 바로, 당일 매장에서 즉시 사용하는 할인 복권.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://brunch9.kr/game/">
 
@@ -21,7 +21,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="브런치나인">
 <meta property="og:title" content="브런치나인 럭키 매치 게임 · 즉시 할인 복권">
-<meta property="og:description" content="같은 캐릭터 카드 두 장을 찾으면 복권이 열립니다. 웹에서 바로 플레이하고 매장에서 화면만 보여주세요.">
+<meta property="og:description" content="같은 그림 카드 두 장을 찾으면 복권이 열립니다. 웹에서 바로 플레이하고 매장에서 화면만 보여주세요.">
 <meta property="og:url" content="https://brunch9.kr/game/">
 <meta property="og:image" content="https://brunch9.kr/assets/characters/family-group.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -352,16 +352,16 @@
   /* 아이콘 카드(캐릭터 외 구별 카드) */
   .front .art{
     position:absolute; inset:0; display:grid; place-items:center;
-    font-size:clamp(28px, 9vw, 46px); line-height:1;
-    transform:translateY(-9%);
-    filter:drop-shadow(0 3px 4px rgba(96,62,34,.20));
+    font-size:clamp(30px, 13vw, 54px); line-height:1;
+    transform:translateY(-14%);
+    filter:drop-shadow(0 3px 5px rgba(96,62,34,.20));
   }
-  .front.icon{background:linear-gradient(160deg,#FFFDF6,#FBEAD3);}
-  .front.icon::before{
-    content:''; position:absolute; left:50%; top:40%; width:76%; aspect-ratio:1/1;
-    transform:translate(-50%,-50%); border-radius:50%;
-    background:radial-gradient(circle, rgba(255,255,255,.92), rgba(255,255,255,0) 70%);
+  .front.icon{background:linear-gradient(160deg,#FFFDF6,#F8E3C2);}
+  .front.icon .plate{
+    background:linear-gradient(to top, #F8E5C8 58%, rgba(248,229,200,0));
+    color:#5A3E2B;
   }
+  .board.p20 .front .art{font-size:32px;}
   .card.matched .front{box-shadow:inset 0 0 0 2.5px #C9A050, 0 6px 16px rgba(201,160,80,.35);}
   .card.matched .front::after{
     content:'♥'; position:absolute; top:4px; right:5px;
@@ -690,7 +690,7 @@
 
     <div class="board" id="board" aria-label="짝맞추기 카드"></div>
 
-    <p class="rule" id="ruleText">같은 캐릭터 카드 <b>2장</b>을 찾아 뒤집어 보세요.<br>3쌍을 모두 맞추면 <b>복권</b>이 열려요!</p>
+    <p class="rule" id="ruleText">같은 그림 카드 <b>2장</b>을 찾아 뒤집어 보세요.<br>3쌍을 모두 맞추면 <b>복권</b>이 열려요!</p>
 
     <footer class="foot">
       <p class="brand-line">브런치나인 · 브런치9</p>
@@ -1064,7 +1064,7 @@
     $('riskLine').innerHTML = cfg.limit
       ? '⏳ <b>' + cfg.limit + '초</b> 안에 ' + cfg.pairs + '쌍! 넘기면 지금까지의 복권도 사라져요'
       : '';
-    $('ruleText').innerHTML = '같은 캐릭터 카드 <b>2장</b>을 찾아 뒤집어 보세요.<br>'
+    $('ruleText').innerHTML = '같은 그림 카드 <b>2장</b>을 찾아 뒤집어 보세요.<br>'
       + cfg.pairs + '쌍을 모두 맞추면 <b>복권</b>이 열려요! <span style="opacity:.8">(' + cfg.max + ' 상품)</span>';
 
     $('statTries').textContent = String(runTries);
