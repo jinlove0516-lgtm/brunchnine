@@ -1525,7 +1525,7 @@ section[id]{ scroll-margin-top:calc(var(--header-h) + 12px); }
   gap:clamp(12px,2vw,20px);
 }
 .news-card{
-  display:flex; align-items:flex-start;
+  display:flex; align-items:center;
   gap:clamp(14px,1.8vw,20px);
   padding:clamp(20px,2.6vw,28px);
   background:var(--paper);
