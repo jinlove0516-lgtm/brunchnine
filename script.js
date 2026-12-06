@@ -127,6 +127,6 @@
   var yearEl = document.querySelector('.footer-bottom p');
   if (yearEl) {
     var y = new Date().getFullYear();
-    yearEl.textContent = '© ' + y + ' BRUNCH NINE MAKGOK. All rights reserved.';
+    yearEl.textContent = '© ' + y + ' BRUNCH NINE. All rights reserved.';
   }
 })();
