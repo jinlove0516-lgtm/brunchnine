@@ -1913,7 +1913,7 @@
   });
 
   /* ══════════ 시작 ══════════ */
-  var _m = (location.hash || '').match(/lv=(\d)/);
+  var _m = (location.search + location.hash).match(/lv=(\d)/);
   var _lv = _m ? parseInt(_m[1], 10) : 0;
   if(_lv >= 1 && _lv <= 5) startLevel(_lv); else startLevel(1);
   renderHistory();

@@ -7,7 +7,7 @@
 <script>
 (function(){
   var ph = document.getElementById('ph'), base = '../tmp-preview/game-lv.html';
-  function go(){ var m=(location.hash||'').match(/lv=(\d)/); ph.src = base + (m ? '#lv=' + m[1] : ''); }
+  function go(){ var m=(location.hash||'').match(/lv=(\d)/) || (location.search||'').match(/lv=(\d)/); ph.src = base + '?t=' + Date.now() + (m ? '&lv=' + m[1] : ''); }
   go();
   window.addEventListener('hashchange', go);
 })();
