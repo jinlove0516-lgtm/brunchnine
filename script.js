@@ -1,4 +1,4 @@
-/* BRUNCH9 · 브런치나인 마곡점 */
+/* BRUNCH9 · 브런치나인 */
 (function () {
   'use strict';
 

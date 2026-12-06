@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 브런치나인 마곡점 홈페이지 → GitHub Pages 배포 상태 점검 / 재배포
+# 브런치나인 홈페이지 → GitHub Pages 배포 상태 점검 / 재배포
 # 사이트: https://jinlove0516-lgtm.github.io/brunchnine/
 #
 # GitHub Pages는 이미 켜져 있습니다(Source: Deploy from a branch → main / root).
