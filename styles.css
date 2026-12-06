@@ -700,6 +700,8 @@ section[id]{ scroll-margin-top:calc(var(--header-h) + 12px); }
 }
 .map-card-title{ font-family:var(--serif); font-weight:600; color:var(--navy); font-size:1.05rem; margin-bottom:6px; }
 .map-card p{ font-size:.84rem; color:var(--muted); line-height:1.7; }
+.map-btns{ display:flex; gap:10px; margin-top:18px; }
+.map-btns .btn{ flex:1; padding:13px 18px; font-size:.88rem; }
 
 /* ---------- faq ---------- */
 
