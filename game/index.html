@@ -1968,9 +1968,10 @@
   function paintTabs(){
     var lk = todayLock();
     var other = document.querySelector('.gametab:not(.on)');
+    var blockOther = !!lk && lk === String(MY_GAME);
     if(other){
-      other.classList.toggle('locked', !!lk);
-      if(lk){ other.setAttribute('aria-disabled', 'true'); other.setAttribute('title', '오늘은 ' + lk + '탄 게임으로 참여 중이에요 · 다른 게임은 내일 도전할 수 있어요'); }
+      other.classList.toggle('locked', blockOther);
+      if(blockOther){ other.setAttribute('aria-disabled', 'true'); other.setAttribute('title', '오늘은 ' + lk + '탄 게임을 시작했어요 · 다른 게임은 내일 도전할 수 있어요'); }
       else { other.removeAttribute('aria-disabled'); other.removeAttribute('title'); }
     }
     var note = $('gameLockNote');

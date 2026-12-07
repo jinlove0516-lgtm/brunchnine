@@ -133,6 +133,7 @@
   .gametab.locked{opacity:.55; box-shadow:inset 0 0 0 1px var(--line); cursor:not-allowed;}
   .gametab.locked:active{transform:none;}
   .gametab.locked .gt-lock{display:inline;}
+  #startBtn.locked{opacity:.5; filter:grayscale(.35);}
   .gamelock-note{
     margin:-4px 0 12px; padding:8px 11px; border-radius:12px;
     background:rgba(217,107,67,.10); box-shadow:inset 0 0 0 1px rgba(217,107,67,.28);
@@ -1474,11 +1475,14 @@
   function paintTabs(){
     var lk = todayLock();
     var other = document.querySelector('.gametab:not(.on)');
+    var blockOther = !!lk && lk === String(MY_GAME);
     if(other){
-      other.classList.toggle('locked', !!lk);
-      if(lk){ other.setAttribute('aria-disabled', 'true'); other.setAttribute('title', '오늘은 ' + lk + '탄 게임으로 참여 중이에요 · 다른 게임은 내일 도전할 수 있어요'); }
+      other.classList.toggle('locked', blockOther);
+      if(blockOther){ other.setAttribute('aria-disabled', 'true'); other.setAttribute('title', '오늘은 ' + lk + '탄 게임을 시작했어요 · 다른 게임은 내일 도전할 수 있어요'); }
       else { other.removeAttribute('aria-disabled'); other.removeAttribute('title'); }
     }
+    var sb = $('startBtn');
+    if(sb) sb.classList.toggle('locked', !!(lk && lk !== String(MY_GAME)));
     var note = $('gameLockNote');
     if(!note) return;
     if(lk && lk !== String(MY_GAME)){
