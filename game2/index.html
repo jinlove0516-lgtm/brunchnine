@@ -102,6 +102,42 @@
   }
   .home-link b{color:var(--terra);font-size:13px;}
   .head{display:flex;align-items:center;gap:10px;margin:2px 0 12px;}
+
+  /* ── 게임 전환 탭 (1·2탄 공통 · 3탄 이후 같은 구조로 이어붙임) ── */
+  .gametabs{
+    display:flex; flex-wrap:wrap; gap:6px;
+    margin:0 0 12px; padding:5px;
+    background:var(--paper); border:1px solid var(--line);
+    border-radius:16px; box-shadow:var(--shadow-sm);
+  }
+  .gametab{
+    flex:1 1 140px; min-width:0;
+    display:flex; align-items:center; justify-content:center; gap:6px;
+    padding:11px 8px; border-radius:11px;
+    font-family:var(--font-body); font-size:13.5px; font-weight:800;
+    letter-spacing:-.02em; line-height:1.2; color:var(--ink);
+    text-decoration:none;
+  }
+  .gametab .gt-ico{font-size:16px; line-height:1;}
+  .gametab .gt-tx{white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .gametab:not(.on){background:var(--paper-2); box-shadow:inset 0 0 0 1px var(--line);}
+  .gametab:not(.on):active{transform:scale(.98);}
+  .gametab.on{
+    background:linear-gradient(150deg,#C25A35,#A23F1F);
+    color:#FFF6EB; box-shadow:0 4px 10px rgba(163,64,32,.30);
+  }
+  @media (max-width:380px){
+    .gametab{font-size:12.5px; padding:10px 6px;}
+  }
+  .gametab .gt-lock{display:none; font-size:11px; line-height:1;}
+  .gametab.locked{opacity:.55; box-shadow:inset 0 0 0 1px var(--line); cursor:not-allowed;}
+  .gametab.locked:active{transform:none;}
+  .gametab.locked .gt-lock{display:inline;}
+  .gamelock-note{
+    margin:-4px 0 12px; padding:8px 11px; border-radius:12px;
+    background:rgba(217,107,67,.10); box-shadow:inset 0 0 0 1px rgba(217,107,67,.28);
+    font-size:11.5px; font-weight:700; line-height:1.45; color:var(--terra-2); text-align:center;
+  }
   .head .logo-mark{width:40px;height:40px;border-radius:12px;flex:0 0 auto;}
   .head-txt{flex:1;min-width:0;}
   .kicker{
@@ -480,13 +516,6 @@
   .brand-line{margin:0 0 8px;}
   .brand-line img{width:104px;height:auto;opacity:.9;}
   .tiny-note{font-size:10px;color:var(--ink-2);line-height:1.5;margin:0;}
-  .cross{
-    display:inline-flex;align-items:center;gap:6px;margin:10px 0 0;
-    font-size:11.5px;font-weight:800;color:var(--forest);text-decoration:none;
-    border:1px solid var(--line);background:var(--paper);border-radius:20px;padding:7px 12px;
-    box-shadow:var(--shadow-sm);
-  }
-  .cross span{color:var(--terra-2);}
   #toast{
     position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));
     transform:translate(-50%,14px);opacity:0;pointer-events:none;z-index:80;
@@ -534,6 +563,12 @@
     </div>
     <button class="icon-btn" id="soundBtn" aria-label="소리 끄기" title="소리">🔊</button>
   </header>
+
+  <nav class="gametabs" aria-label="브런치나인 게임 선택">
+    <a class="gametab" href="/game/"><span class="gt-ico" aria-hidden="true">🃏</span><span class="gt-tx"><b>1탄</b> · 짝맞추기</span><span class="gt-lock" aria-hidden="true">🔒</span></a>
+    <span class="gametab on" aria-current="page"><span class="gt-ico" aria-hidden="true">🔍</span><span class="gt-tx"><b>2탄</b> · 틀린그림찾기</span></span>
+  </nav>
+  <p class="gamelock-note" id="gameLockNote" hidden></p>
 
   <!-- ══ 시작 ══ -->
   <section class="intro" id="screenIntro">
@@ -586,7 +621,6 @@
 
     <footer class="foot">
       <p class="brand-line"><picture><source srcset="../assets/logo-full-teal-sm.webp" type="image/webp"><img src="../assets/logo-full-teal-sm.png" width="360" height="312" alt="브런치나인" loading="lazy" decoding="async"></picture></p>
-      <a class="cross" href="../game/">🎟️ 1탄 짝맞추기 게임 <span>→</span></a>
       <p style="margin:7px 0 0"><a href="prompt:브런치나인 틀린그림찾기 게임에서 바꾸고 싶은 게 있어요:">게임 아이디어 보내기</a></p>
     </footer>
   </section>
@@ -1408,6 +1442,8 @@
 
   /* ══════════ 시작 ══════════ */
   $('startBtn').addEventListener('click', function(){
+    if(lockedToOther()){ toast('오늘은 ' + todayLock() + '탄 게임으로 참여하셨어요 · 이 게임은 내일 도전할 수 있어요'); return; }
+    if(!todayLock()) startLock();
     screenIntro.hidden = true;
     screenGame.hidden = false;
     screenGame.classList.remove('in-anim'); void screenGame.offsetWidth; screenGame.classList.add('in-anim');
@@ -1416,6 +1452,52 @@
     tone(660,.09,'sine',.05); tone(880,.11,'sine',.05,.09);
     window.scrollTo({top:0, behavior:'auto'});
   });
+
+  /* ══════════ 게임 전환 탭 · 하루 1게임 잠금 ══════════ */
+  var MY_GAME = 2;
+  var DAY_LOCK_PREFIX = 'b9gameLock:';
+  function dayKeyStr(){
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function todayLock(){
+    try { return localStorage.getItem(DAY_LOCK_PREFIX + dayKeyStr()) || ''; } catch(e){ return ''; }
+  }
+  function startLock(){
+    try { localStorage.setItem(DAY_LOCK_PREFIX + dayKeyStr(), String(MY_GAME)); } catch(e){}
+    paintTabs();
+  }
+  function lockedToOther(){
+    var lk = todayLock();
+    return !!lk && lk !== String(MY_GAME);
+  }
+  function paintTabs(){
+    var lk = todayLock();
+    var other = document.querySelector('.gametab:not(.on)');
+    if(other){
+      other.classList.toggle('locked', !!lk);
+      if(lk){ other.setAttribute('aria-disabled', 'true'); other.setAttribute('title', '오늘은 ' + lk + '탄 게임으로 참여 중이에요 · 다른 게임은 내일 도전할 수 있어요'); }
+      else { other.removeAttribute('aria-disabled'); other.removeAttribute('title'); }
+    }
+    var note = $('gameLockNote');
+    if(!note) return;
+    if(lk && lk !== String(MY_GAME)){
+      note.hidden = false;
+      note.textContent = '오늘은 이미 ' + lk + '탄 게임으로 참여하셨어요 · 이 게임은 내일 도전할 수 있어요';
+    } else {
+      note.hidden = true;
+    }
+  }
+  var tabsNav = document.querySelector('.gametabs');
+  if(tabsNav){
+    tabsNav.addEventListener('click', function(e){
+      var tab = e.target.closest ? e.target.closest('.gametab') : null;
+      if(!tab || !tab.classList.contains('locked')) return;
+      e.preventDefault();
+      toast('오늘은 ' + todayLock() + '탄 게임으로 참여 중이에요 · 다른 게임은 내일 도전!');
+    });
+  }
+  paintTabs();
 
   buildSlots();
   renderHistory();
