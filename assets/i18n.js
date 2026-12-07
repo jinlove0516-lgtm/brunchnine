@@ -10,6 +10,30 @@
   var HTML_LANG = { ko: 'ko', en: 'en', ja: 'ja', zh: 'zh-CN' };
   var STORE_KEY = 'b9-lang';
   var DICT = window.B9_DICT || {};
+  var dictLoading = {};
+
+  /* 필요한 언어 사전만 그때 받아 온다 (한국어 방문자는 내려받지 않음) */
+  function loadDict(l, cb) {
+    if (l === 'ko' || (window.B9_DICT && window.B9_DICT[l])) {
+      DICT = window.B9_DICT || {};
+      cb();
+      return;
+    }
+    if (dictLoading[l]) {
+      dictLoading[l].push(cb);
+      return;
+    }
+    dictLoading[l] = [cb];
+    var s = document.createElement('script');
+    s.src = 'assets/i18n/' + l + '.js';
+    s.onload = s.onerror = function () {
+      DICT = window.B9_DICT || {};
+      var q = dictLoading[l] || [];
+      dictLoading[l] = null;
+      for (var i = 0; i < q.length; i++) { try { q[i](); } catch (e) {} }
+    };
+    document.head.appendChild(s);
+  }
 
   var root = document.documentElement;
   var nodes = [];        /* [{el, key, ko}] */
@@ -149,6 +173,7 @@
 
   function apply(next, opts) {
     opts = opts || {};
+    DICT = window.B9_DICT || DICT;
     lang = LANGS.indexOf(next) >= 0 ? next : 'ko';
 
     for (var i = 0; i < nodes.length; i++) {
@@ -207,14 +232,14 @@
     koTitle = document.title;
 
     var initial = readLangFromUrl() || storedLang() || 'ko';
-    apply(initial);
+    loadDict(initial, function () { apply(initial); });
 
     var btns = document.querySelectorAll('[data-lang-btn]');
     for (var i = 0; i < btns.length; i++) {
       btns[i].addEventListener('click', function (e) {
         e.preventDefault();
         var next = this.getAttribute('data-lang-btn');
-        apply(next);
+        loadDict(next, function () { apply(next); });
         var target = document.querySelector('.site-header');
         if (target) {
           /* 언어 바가 화면 밖이면 헤더가 보이도록 살짝 올린다 */
