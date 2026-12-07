@@ -14,6 +14,9 @@
   var box = document.querySelector('[data-monthly-best]');
   if (!box) return;
 
+  var KO_SUB = '이지나인 매출 집계를 매일 아침 더해 올립니다. 1일마다 새로 셉니다.';
+  var KO_FOOT = '{date} 집계 기준';
+
   var FR_MONTHS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
   var EN_MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   function frText(key) {
@@ -162,7 +165,7 @@
     out.push('<div class="mbest-head reveal is-visible">');
     out.push('<p class="eyebrow"><span class="eyebrow-dot"></span>' + esc((data.texts && data.texts.badge && data.texts.badge[l]) || (l === 'fr' ? frText('badge') : '')) + '</p>');
     out.push('<h3 class="mbest-title">' + esc(monthTitle(new Date(data.year, (parseInt(data.month, 10) - 1) || 0, 1))) + '</h3>');
-    out.push('<p class="mbest-sub">' + esc(t('mbest.sub', '')) + '</p>');
+    out.push('<p class="mbest-sub">' + esc(t('mbest.sub', KO_SUB)) + '</p>');
     out.push('</div>');
 
     out.push('<ol class="mbest-list">');
@@ -189,7 +192,7 @@
     });
     out.push('</ol>');
 
-    out.push('<p class="mbest-foot">' + esc(t('mbest.updated', '').replace('{date}', data.updated || '')) + '</p>');
+    out.push('<p class="mbest-foot">' + esc(t('mbest.updated', KO_FOOT).replace('{date}', data.updated || '')) + '</p>');
     box.innerHTML = out.join('');
 
     syncPour();

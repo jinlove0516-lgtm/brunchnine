@@ -314,5 +314,7 @@ window.B9_DICT.en = {
   "footer.link5": "Visit Us",
   "footer.link6": "🎄 Lucky Match Game",
   "footer.link7": "Naver Place",
-  "footer.note": "Listed in the 2027 Blue Ribbon Survey, Seoul · 2026 WINTER SEASON"
+  "footer.note": "Listed in the 2027 Blue Ribbon Survey, Seoul · 2026 WINTER SEASON",
+  "mbest.sub": "Updated every morning with the Easy9 (POS) sales tally. Counted fresh from the 1st.",
+  "mbest.updated": "As of {date}"
 };

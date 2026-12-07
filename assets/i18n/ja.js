@@ -297,5 +297,7 @@ window.B9_DICT.ja = {
   "footer.link5": "店舗案内",
   "footer.link6": "🎄 ラッキーマッチゲーム",
   "footer.link7": "NAVERプレイス",
-  "footer.note": "ブルーリボンサーベイ ソウル2027 掲載 · 2026 WINTER SEASON"
+  "footer.note": "ブルーリボンサーベイ ソウル2027 掲載 · 2026 WINTER SEASON",
+  "mbest.sub": "イージーナイン（POS）の売上集計を毎朝追加しています。毎月1日から数え直します。",
+  "mbest.updated": "{date} 集計時点"
 };
