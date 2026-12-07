@@ -68,7 +68,7 @@ window.B9_DICT.en = {
 
   /* game */
   "game.title": "🎄 Brunch Nine Lucky Match<br><span>&amp; instant discount tickets</span>",
-  "game.lead": "Find two matching cards to open a discount ticket. Play right here on the web, then show the screen at the café on the same day.",
+  "game.lead": "Clear the game, then scratch your ticket or take on the next level. Show your ticket to the staff — you can use it right away in the café.",
   "game.p1": "<b>LV.1–LV.5</b> Five levels · up to 10 pairs",
   "game.p2": "<b>Up to 10%</b> off instantly",
   "game.p3": "<b>※ Set menus excluded</b> (no stacking) · one per table per day",

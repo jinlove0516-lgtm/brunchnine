@@ -1,7 +1,7 @@
 /* =========================================================
    BRUNCH NINE · 3.1 전체 메뉴판 (카테고리 탭)
    - 한국어는 index.html 에 미리 그려 둔 정적 HTML 을 그대로 쓴다.
-   - 영·일·중으로 볼 때만 assets/menu-data.js 를 받아 다시 그린다.
+   - 영·일·중·프로 볼 때만 assets/menu-data.js 를 받아 다시 그린다.
    ========================================================= */
 (function () {
   'use strict';
@@ -9,7 +9,7 @@
   var board = document.querySelector('[data-menu-board]');
   if (!board) return;
 
-  var LANGS = ['ko', 'en', 'ja', 'zh'];
+  var LANGS = ['ko', 'en', 'ja', 'zh', 'fr'];
   var koHTML = board.innerHTML;          /* 정적 한국어 원본 */
   var rendered = false;
   var data = window.B9_MENU || null;
@@ -33,7 +33,7 @@
     if (loading) return;
     loading = true;
     var s = document.createElement('script');
-    s.src = 'assets/menu-data.js?v=20261207';
+    s.src = 'assets/menu-data.js?v=20261207fr';
     s.onload = function () {
       data = window.B9_MENU;
       var q = waiting; waiting = [];
@@ -42,6 +42,9 @@
     s.onerror = function () { loading = false; };
     document.head.appendChild(s);
   }
+
+  /* 가격 앞 표기(Glass / Bottle 750ml)의 언어별 이름 */
+  var PAIR_LABEL = { fr: { 'Glass': 'Verre', 'Bottle 750ml': 'Bouteille 750 ml' } };
 
   function priceHtml(p, l) {
     return l === 'ko'
@@ -53,13 +56,13 @@
     var ui = data.ui;
     var n = it.n[l];
     var sub = it.s ? (it.s[l] || '') : '';
-    var out = '<li class="mb-item"><div class="mb-row">';
+    var out = '<li class="mb-item"' + (it.id ? ' data-mb-id="' + it.id + '"' : '') + '><div class="mb-row">';
     out += '<p class="mb-name">' + esc(n) + (sub ? ' <span class="mb-sub">' + esc(sub) + '</span>' : '') + '</p>';
     out += '<span class="mb-lead"></span>';
     if (it.prices) {
       out += '<p class="mb-price mb-price--pairs">';
       it.prices.forEach(function (pr) {
-        out += '<span class="mb-pair"><i>' + esc(pr.k) + '</i>' + priceHtml(pr.v, l) + '</span>';
+        out += '<span class="mb-pair"><i>' + esc((PAIR_LABEL[l] && PAIR_LABEL[l][pr.k]) || pr.k) + '</i>' + priceHtml(pr.v, l) + '</span>';
       });
       out += '</p>';
     } else {

@@ -3009,3 +3009,73 @@ html[lang="ja"] .header-actions .btn-sm{ font-size:.8rem; padding-left:16px; pad
     overflow-y:auto; -webkit-overflow-scrolling:touch;
   }
 }
+
+/* =========================================================
+   이번 달 인기 메뉴 · 월간 BEST 5
+   (data/monthly-best.json — 매일 아침 이지나인 집계로 교체)
+   ========================================================= */
+.monthly-best{ margin-top:clamp(30px,4vw,48px); }
+.mbest-head{ margin-bottom:16px; }
+.mbest-title{
+  font-family:var(--serif); font-weight:600;
+  font-size:clamp(1.3rem,2.4vw,1.7rem); letter-spacing:-.03em;
+  color:var(--forest); margin:8px 0 4px;
+}
+.mbest-sub{ font-size:.88rem; color:#5A665D; }
+
+.mbest-list{
+  margin:0; padding:0; list-style:none;
+  border:1px solid rgba(200,166,98,.45);
+  border-radius:var(--r-md);
+  background:
+    radial-gradient(70% 90% at 100% 0%, rgba(200,166,98,.08), transparent 60%),
+    #FFFDF6;
+  box-shadow:0 2px 0 rgba(200,166,98,.16), 0 20px 40px -32px rgba(8,37,27,.5);
+  padding:6px clamp(14px,2.4vw,26px);
+}
+.mbest-item{
+  display:flex; align-items:center; gap:14px;
+  padding:13px 2px;
+  border-bottom:1px dashed rgba(15,58,44,.14);
+}
+.mbest-item:last-child{ border-bottom:0; }
+.mbest-rank{
+  flex:0 0 auto; width:34px; height:34px; border-radius:10px;
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--display); font-size:1.02rem; font-weight:600;
+  background:rgba(15,58,44,.07); color:var(--forest);
+}
+.mbest-rank-1 .mbest-rank{ background:linear-gradient(150deg,#8E2536,#6B1826); color:#FFF7E8; }
+.mbest-rank-2 .mbest-rank{ background:rgba(200,166,98,.32); color:#5C1420; }
+.mbest-rank-3 .mbest-rank{ background:rgba(200,166,98,.18); color:var(--forest); }
+.mbest-body{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:1px; }
+.mbest-name{
+  align-self:flex-start;
+  font-size:.98rem; font-weight:500; color:var(--forest); line-height:1.45;
+  padding:0; border:0; background:none; cursor:default;
+  font-family:var(--sans); text-align:left;
+}
+button.mbest-name{ cursor:pointer; }
+button.mbest-name:hover{ color:var(--wine); text-decoration:underline; text-underline-offset:3px; }
+.mbest-cat{ font-size:.72rem; color:#8A948C; letter-spacing:.02em; }
+.mbest-count{
+  flex:0 0 auto; text-align:right; white-space:nowrap;
+  display:flex; flex-direction:column; line-height:1.2;
+}
+.mbest-count b{
+  font-size:1.05rem; font-weight:600; color:var(--forest);
+  font-variant-numeric:tabular-nums;
+}
+.mbest-count i{ font-style:normal; font-size:.66rem; color:#8A948C; }
+.mbest-foot{
+  margin-top:10px; text-align:right;
+  font-size:.72rem; color:#8A948C;
+}
+
+@media (max-width:680px){
+  .mbest-item{ gap:10px; padding:12px 0; }
+  .mbest-rank{ width:29px; height:29px; border-radius:8px; font-size:.92rem; }
+  .mbest-name{ font-size:.92rem; }
+  .mbest-count b{ font-size:.98rem; }
+  .mbest-foot{ text-align:left; }
+}

@@ -1,13 +1,13 @@
 /* =========================================================
-   BRUNCH NINE · multilingual layer (ko / en / ja / zh)
+   BRUNCH NINE · multilingual layer (ko / en / ja / zh / fr)
    - 기본은 한국어. ?lang=en|ja|zh 또는 저장된 선택으로 전환.
    - 한국어 원문은 HTML에 그대로 두고, 처음 불러올 때 기억했다가 되돌린다.
    ========================================================= */
 (function () {
   'use strict';
 
-  var LANGS = ['ko', 'en', 'ja', 'zh'];
-  var HTML_LANG = { ko: 'ko', en: 'en', ja: 'ja', zh: 'zh-CN' };
+  var LANGS = ['ko', 'en', 'ja', 'zh', 'fr'];
+  var HTML_LANG = { ko: 'ko', en: 'en', ja: 'ja', zh: 'zh-CN', fr: 'fr' };
   var STORE_KEY = 'b9-lang';
   var DICT = window.B9_DICT || {};
   var dictLoading = {};
@@ -127,7 +127,7 @@
     var ogLocale = document.querySelector('meta[property="og:locale"]');
     if (ogLocale) {
       if (!ogLocale.__koLoc) ogLocale.__koLoc = ogLocale.getAttribute('content') || 'ko_KR';
-      var loc = { ko: 'ko_KR', en: 'en_US', ja: 'ja_JP', zh: 'zh_CN' }[lang] || 'ko_KR';
+      var loc = { ko: 'ko_KR', en: 'en_US', ja: 'ja_JP', zh: 'zh_CN', fr: 'fr_FR' }[lang] || 'ko_KR';
       ogLocale.setAttribute('content', loc);
     }
   }

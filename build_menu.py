@@ -11,7 +11,7 @@ DATA_DIR = os.path.join(ROOT, 'menu-data')
 IDX = os.path.join(ROOT, 'index.html')
 OUT_JS = os.path.join(ROOT, 'assets', 'menu-data.js')
 
-LANGS = ['ko', 'en', 'ja', 'zh']
+LANGS = ['ko', 'en', 'ja', 'zh', 'fr']
 
 
 def load():
@@ -58,7 +58,8 @@ def price_html(p, lang='ko'):
 def item_html(it, common, lang='ko'):
     n = it['n'][lang]
     sub = it.get('s', {}).get(lang, '') if it.get('s') else ''
-    out = ['<li class="mb-item">']
+    mid = it.get('id') or ''
+    out = ['<li class="mb-item"%s>' % ((' data-mb-id="%s"' % mid) if mid else '')]
     out.append('<div class="mb-row"><p class="mb-name">%s%s</p><span class="mb-lead"></span>'
                % (esc(n), (' <span class="mb-sub">%s</span>' % esc(sub)) if sub else ''))
     if 'prices' in it:
@@ -165,6 +166,7 @@ def main():
              + board_html(common, tabs, 'ko') + '\n'
              '<!-- MENU-BOARD:END -->')
     if '<!-- MENU-BOARD:START' in src:
+        # MONTHLY-BEST 블록은 여기서 관리하지 않는다(별도 수동 영역) — 보존하고 교체만.
         a = src.index('<!-- MENU-BOARD:START')
         b = src.index('<!-- MENU-BOARD:END -->') + len('<!-- MENU-BOARD:END -->')
         src = src[:a] + block + src[b:]
