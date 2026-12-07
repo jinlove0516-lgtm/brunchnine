@@ -2449,7 +2449,8 @@ body.nav-open .to-top{ opacity:0; visibility:hidden; }
 .brand-wordmark{ width:auto; height:25px; display:block; }
 .footer-wordmark img{ width:auto; height:26px; }
 
-.nav a{ color:rgba(246,236,216,.9); opacity:1; font-weight:400; }
+.nav{ gap:clamp(12px,1.9vw,26px); }
+.nav a{ color:rgba(246,236,216,.9); opacity:1; font-weight:400; white-space:nowrap; }
 .nav a:hover{ color:var(--champagne-soft); opacity:1; }
 .nav a::after{ background:var(--champagne); height:1px; }
 .nav a.nav-game{ color:var(--champagne-soft); font-weight:500; }
