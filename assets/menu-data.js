@@ -499,7 +499,7 @@ window.B9_MENU = {
     {
      "label": {
       "ko": "감바스 세 가지 맛 · 새우 8마리와 감자뇨끼, 브로콜리, 마늘, 방울토마토를 함께 조리하고 바게트를 곁들입니다.",
-      "en": "Garlic shrimp, three ways · Eight shrimp with potato gnocchi, broccoli, garlic and cherry tomatoes, served with baguette.",
+      "en": "Garlic Shrimp in Three Flavors · Eight shrimp with potato gnocchi, broccoli, garlic and cherry tomatoes, served with baguette.",
       "ja": "ガンバスの3つの味 · えび8尾とじゃがいもニョッキ、ブロッコリー、にんにく、ミニトマトを一緒に調理し、バゲットを添えます。",
       "zh": "蒜香虾三种口味 · 8只虾与土豆玉棋、西兰花、大蒜、小番茄同炒，配法棍。"
      },
