@@ -1186,12 +1186,11 @@
   board.addEventListener('click', function(e){
     var card = e.target.closest ? e.target.closest('.card') : null;
     if(!card || lock || levelDone || card.classList.contains('flipped') || card.classList.contains('matched')) return;
-    if(lockedToOther()){ toast('오늘은 ' + todayLock() + '탄 게임으로 참여하셨어요 · 내일 이 게임에 도전!'); return; }
     flipCard(card);
   });
 
   function flipCard(card){
-    if(!todayLock()) startLock();
+    if(!isPlaying) setPlaying(true);
     startTimer();
     if(!runStarted){
       runStarted = true;
@@ -1376,6 +1375,7 @@
   }
 
   function goTicket(){
+    setPlaying(false);
     $('celebrate').hidden = true;
     screenMatch.hidden = true;
     screenTicket.hidden = false;
@@ -1570,6 +1570,7 @@
     $('failNote').textContent = (level > 1 ? '이번 판에서 모은 복권까지 모두 사라졌어요. ' : '')
       + '다음엔 ' + (level === FINAL_LV ? '한 단계 아래 복권을 먼저 챙기거나' : '조금 더 천천히') + ' 다시 도전해 보세요.';
     $('failModal').hidden = false;
+    setPlaying(false);
     saveFail();
   }
   function startTimeUpShake(){
@@ -1761,6 +1762,7 @@
   function restartRun(){
     runTries = 0;
     runStarted = false;
+    setPlaying(false);
     startLevel(1);
     screenTicket.hidden = true;
     screenMatch.hidden = false;
@@ -1947,49 +1949,42 @@
     }, 250);
   });
 
-  /* ══════════ 게임 전환 탭 · 하루 1게임 잠금 ══════════ */
-  var MY_GAME = 1;
-  var DAY_LOCK_PREFIX = 'b9gameLock:';
-  function dayKeyStr(){
-    var d = new Date();
-    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
-  }
-  function todayLock(){
-    try { return localStorage.getItem(DAY_LOCK_PREFIX + dayKeyStr()) || ''; } catch(e){ return ''; }
-  }
-  function startLock(){
-    try { localStorage.setItem(DAY_LOCK_PREFIX + dayKeyStr(), String(MY_GAME)); } catch(e){}
+  /* ══════════ 게임 전환 탭 · 진행 중 잠금 (클리어/복권 시 해제) ══════════ */
+  var isPlaying = false;
+  try {
+    for(var k in localStorage){
+      if(k && k.indexOf('b9gameLock:') === 0) localStorage.removeItem(k);
+    }
+  } catch(e){}
+
+  function setPlaying(val){
+    isPlaying = !!val;
     paintTabs();
   }
-  function lockedToOther(){
-    var lk = todayLock();
-    return !!lk && lk !== String(MY_GAME);
-  }
   function paintTabs(){
-    var lk = todayLock();
     var other = document.querySelector('.gametab:not(.on)');
-    var blockOther = !!lk && lk === String(MY_GAME);
     if(other){
-      other.classList.toggle('locked', blockOther);
-      if(blockOther){ other.setAttribute('aria-disabled', 'true'); other.setAttribute('title', '오늘은 ' + lk + '탄 게임을 시작했어요 · 다른 게임은 내일 도전할 수 있어요'); }
-      else { other.removeAttribute('aria-disabled'); other.removeAttribute('title'); }
+      other.classList.toggle('locked', isPlaying);
+      if(isPlaying){
+        other.setAttribute('aria-disabled', 'true');
+        other.setAttribute('title', '현재 게임을 클리어하거나 복권을 받으면 다른 게임을 할 수 있어요');
+      } else {
+        other.removeAttribute('aria-disabled');
+        other.removeAttribute('title');
+      }
     }
     var note = $('gameLockNote');
-    if(!note) return;
-    if(lk && lk !== String(MY_GAME)){
-      note.hidden = false;
-      note.textContent = '오늘은 이미 ' + lk + '탄 게임으로 참여하셨어요 · 이 게임은 내일 도전할 수 있어요';
-    } else {
-      note.hidden = true;
-    }
+    if(note) note.hidden = true;
   }
   var tabsNav = document.querySelector('.gametabs');
   if(tabsNav){
     tabsNav.addEventListener('click', function(e){
       var tab = e.target.closest ? e.target.closest('.gametab') : null;
-      if(!tab || !tab.classList.contains('locked')) return;
-      e.preventDefault();
-      toast('오늘은 ' + todayLock() + '탄 게임으로 참여 중이에요 · 다른 게임은 내일 도전!');
+      if(!tab || tab.classList.contains('on')) return;
+      if(isPlaying){
+        e.preventDefault();
+        toast('진행 중인 게임을 클리어하거나 복권을 긁으면 다른 게임을 할 수 있어요!');
+      }
     });
   }
   paintTabs();

@@ -1040,6 +1040,7 @@
     $('failNote').textContent = (level > 1 ? '이번 판에서 모은 복권도 사라졌어요. ' : '')
       + '다음엔 힌트를 먼저 써 보세요. 힌트는 레벨을 올릴 때마다 하나씩 늘어나요.';
     $('failModal').hidden = false;
+    setPlaying(false);
     saveFail();
   }
   $('failAgain').addEventListener('click', function(){
@@ -1049,6 +1050,7 @@
 
   /* ══════════ 다시 시작 ══════════ */
   function restartRun(){
+    setPlaying(true);
     hints = 1;
     startLevel(1);
     screenTicket.hidden = true; screenGame.hidden = false;
@@ -1121,6 +1123,7 @@
     $('placeCta').classList.remove('in');
 
     screenGame.hidden = true; screenTicket.hidden = false;
+    setPlaying(false);
     screenTicket.classList.remove('in-anim'); void screenTicket.offsetWidth; screenTicket.classList.add('in-anim');
     window.scrollTo({top:0, behavior:'auto'});
     requestAnimationFrame(function(){ requestAnimationFrame(drawFoil); });
@@ -1443,8 +1446,7 @@
 
   /* ══════════ 시작 ══════════ */
   $('startBtn').addEventListener('click', function(){
-    if(lockedToOther()){ toast('오늘은 ' + todayLock() + '탄 게임으로 참여하셨어요 · 이 게임은 내일 도전할 수 있어요'); return; }
-    if(!todayLock()) startLock();
+    setPlaying(true);
     screenIntro.hidden = true;
     screenGame.hidden = false;
     screenGame.classList.remove('in-anim'); void screenGame.offsetWidth; screenGame.classList.add('in-anim');
@@ -1454,51 +1456,44 @@
     window.scrollTo({top:0, behavior:'auto'});
   });
 
-  /* ══════════ 게임 전환 탭 · 하루 1게임 잠금 ══════════ */
-  var MY_GAME = 2;
-  var DAY_LOCK_PREFIX = 'b9gameLock:';
-  function dayKeyStr(){
-    var d = new Date();
-    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
-  }
-  function todayLock(){
-    try { return localStorage.getItem(DAY_LOCK_PREFIX + dayKeyStr()) || ''; } catch(e){ return ''; }
-  }
-  function startLock(){
-    try { localStorage.setItem(DAY_LOCK_PREFIX + dayKeyStr(), String(MY_GAME)); } catch(e){}
+  /* ══════════ 게임 전환 탭 · 진행 중 잠금 (클리어/복권 시 해제) ══════════ */
+  var isPlaying = false;
+  try {
+    for(var k in localStorage){
+      if(k && k.indexOf('b9gameLock:') === 0) localStorage.removeItem(k);
+    }
+  } catch(e){}
+
+  function setPlaying(val){
+    isPlaying = !!val;
     paintTabs();
   }
-  function lockedToOther(){
-    var lk = todayLock();
-    return !!lk && lk !== String(MY_GAME);
-  }
   function paintTabs(){
-    var lk = todayLock();
     var other = document.querySelector('.gametab:not(.on)');
-    var blockOther = !!lk && lk === String(MY_GAME);
     if(other){
-      other.classList.toggle('locked', blockOther);
-      if(blockOther){ other.setAttribute('aria-disabled', 'true'); other.setAttribute('title', '오늘은 ' + lk + '탄 게임을 시작했어요 · 다른 게임은 내일 도전할 수 있어요'); }
-      else { other.removeAttribute('aria-disabled'); other.removeAttribute('title'); }
+      other.classList.toggle('locked', isPlaying);
+      if(isPlaying){
+        other.setAttribute('aria-disabled', 'true');
+        other.setAttribute('title', '현재 게임을 클리어하거나 복권을 받으면 다른 게임을 할 수 있어요');
+      } else {
+        other.removeAttribute('aria-disabled');
+        other.removeAttribute('title');
+      }
     }
     var sb = $('startBtn');
-    if(sb) sb.classList.toggle('locked', !!(lk && lk !== String(MY_GAME)));
+    if(sb) sb.classList.remove('locked');
     var note = $('gameLockNote');
-    if(!note) return;
-    if(lk && lk !== String(MY_GAME)){
-      note.hidden = false;
-      note.textContent = '오늘은 이미 ' + lk + '탄 게임으로 참여하셨어요 · 이 게임은 내일 도전할 수 있어요';
-    } else {
-      note.hidden = true;
-    }
+    if(note) note.hidden = true;
   }
   var tabsNav = document.querySelector('.gametabs');
   if(tabsNav){
     tabsNav.addEventListener('click', function(e){
       var tab = e.target.closest ? e.target.closest('.gametab') : null;
-      if(!tab || !tab.classList.contains('locked')) return;
-      e.preventDefault();
-      toast('오늘은 ' + todayLock() + '탄 게임으로 참여 중이에요 · 다른 게임은 내일 도전!');
+      if(!tab || tab.classList.contains('on')) return;
+      if(isPlaying){
+        e.preventDefault();
+        toast('진행 중인 게임을 클리어하거나 복권을 긁으면 다른 게임을 할 수 있어요!');
+      }
     });
   }
   paintTabs();
