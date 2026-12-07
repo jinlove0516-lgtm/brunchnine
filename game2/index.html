@@ -595,7 +595,7 @@
       <div class="lvlbar">
         <div class="dots" id="dots"><i class="on now"></i><i></i><i></i><i></i><i></i></div>
         <span class="lvlname" id="lvlName">LV.1 창가 자리<em>5곳</em></span>
-        <span class="multchip" id="multChip">최대 300원</span>
+        <span class="multchip" id="multChip">🎁 비밀 복권</span>
       </div>
       <div class="stats">
         <div class="stat"><span class="k">찾은 곳</span><b id="statFound">0/5</b></div>
@@ -637,7 +637,7 @@
     <div class="ticket">
       <div class="ticket-band">
         <span class="tb">BRUNCH NINE LUCKY</span>
-        <span class="tier" id="ticketTier">LV.1 · 최대 300원</span>
+        <span class="tier" id="ticketTier">LV.1 · 비밀 복권</span>
         <span class="tn">No. <b id="ticketNo">0001</b></span>
       </div>
 
@@ -706,11 +706,11 @@
     <h2 id="choiceTitle">LV.1 클리어!</h2>
     <p class="meta" id="choiceMeta">5곳 모두 찾았어요 · 0:32</p>
     <button class="opt take" id="takeBtn">
-      <span class="opt-top" id="takeTop">🎟️ 지금 복권 긁기 (최대 300원)</span>
+      <span class="opt-top" id="takeTop">🎟️ 지금 복권 바로 긁기</span>
     </button>
     <button class="opt risk" id="riskBtn">
       <span class="opt-top" id="riskTop">🔍 다음 레벨 도전! <b>힌트 +1</b></span>
-      <span class="opt-sub" id="riskSub">LV.2 · 최대 500원 · 더 어려운 사진이 기다려요</span>
+      <span class="opt-sub" id="riskSub">LV.2 · 더 어려운 사진이 기다려요 · 보상은 비밀!</span>
     </button>
     <p class="choice-note">한 번 올리면 되돌릴 수 없어요 · 복권은 하나만 받을 수 있어요</p>
   </div>
@@ -735,11 +735,11 @@
   'use strict';
 
   var LEVELS = [
-    {id:1, name:'창가 자리',   sub:'따뜻한 창가 테이블', limit:0,  max:'최대 300원',   file:'lv1'},
-    {id:2, name:'입구',       sub:'브런치나인 정문',     limit:90, max:'최대 500원',   file:'lv2'},
-    {id:3, name:'브런치 플래터', sub:'오늘의 브런치 한 접시', limit:90, max:'최대 5% 할인', file:'lv3'},
-    {id:4, name:'크레미 토스트', sub:'시그니처 디저트',   limit:85, max:'최대 7% 할인', file:'lv4'},
-    {id:5, name:'카운터',     sub:'주문하고 기다리는 자리', limit:80, max:'최대 10% 할인', file:'lv5'}
+    {id:1, name:'창가 자리',   sub:'따뜻한 창가 테이블', limit:0,  tag:'비밀 복권',   file:'lv1'},
+    {id:2, name:'입구',       sub:'브런치나인 정문',     limit:90, tag:'비밀 복권',   file:'lv2'},
+    {id:3, name:'브런치 플래터', sub:'오늘의 브런치 한 접시', limit:90, tag:'비밀 복권', file:'lv3'},
+    {id:4, name:'크레미 토스트', sub:'시그니처 디저트',   limit:85, tag:'비밀 복권', file:'lv4'},
+    {id:5, name:'카운터',     sub:'주문하고 기다리는 자리', limit:80, tag:'비밀 복권', file:'lv5'}
   ];
   var FINAL_LV = 5;
 
@@ -843,7 +843,7 @@
       dots[i].className = (i+1 < level) ? 'done' : (i+1 === level ? 'on now' : '');
     }
     $('lvlName').innerHTML = 'LV.'+level+' '+c.name+'<em>5곳</em>';
-    $('multChip').textContent = c.max;
+    $('multChip').textContent = (level === FINAL_LV ? '👑 최종 복권' : '🎁 비밀 복권');
     $('statFound').textContent = found.length + '/5';
     $('hintNum').textContent = String(hints);
     $('hintBtn').disabled = hints <= 0 || found.length >= 5;
@@ -990,11 +990,11 @@
     var usedTime = Date.now() - startedAt;
     $('choiceTitle').textContent = 'LV.'+level+' 클리어!';
     $('choiceMeta').textContent = '5곳 모두 찾았어요 · ' + fmt(usedTime) + ' · 오답 ' + mistakes + '번';
-    $('takeTop').textContent = '🎟️ 지금 복권 긁기 (' + c.max + ')';
+    $('takeTop').textContent = '🎟️ 지금 복권 바로 긁기';
     if(level < FINAL_LV){
       var n = cfg(level+1);
       $('riskTop').innerHTML = '🔍 다음 레벨 도전! <b>힌트 +1</b>';
-      $('riskSub').textContent = 'LV.'+(level+1)+' '+n.name+' · '+n.max+' · '+(n.limit ? n.limit+'초' : '시간 제한 없음');
+      $('riskSub').textContent = 'LV.'+(level+1)+' '+n.name+' · '+(n.limit ? n.limit+'초' : '시간 제한 없음')+' · 보상은 비밀!';
       $('riskBtn').style.display = '';
     } else {
       $('riskTop').innerHTML = '👑 처음부터 다시 <b>도전</b>';
@@ -1101,7 +1101,7 @@
 
     var c = cfg(lv);
     $('ticketNo').textContent = String(ticketNo).padStart(4,'0');
-    $('ticketTier').textContent = 'LV.'+lv+' · '+c.max;
+    $('ticketTier').textContent = 'LV.'+lv+' · '+c.tag;
     $('ticketTitle').textContent = lv === FINAL_LV ? '최종 복권 긁기!' : '행운의 복권 긁기!';
     $('ticketRecord').textContent = 'LV.'+lv+' '+c.name+' · 5곳 완성';
     $('prizeBadge').textContent = prize.badge;
@@ -1167,7 +1167,7 @@
     ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
     ctx.font = Math.round(fs*.42) + 'px Jua, sans-serif';
     ctx.fillStyle = 'rgba(120,88,32,.34)';
-    ctx.fillText('BRUNCH NINE · LV.'+srcLevel+' · '+cfg(srcLevel).max, W/2, H - fs*.95);
+    ctx.fillText('BRUNCH NINE · LV.'+srcLevel, W/2, H - fs*.95);
   }
 
   var BRUSH = 42, lastPt = null, drawing = false;
@@ -1251,7 +1251,7 @@
   /* ══════════ 기록 ══════════ */
   function saveTicket(){
     var rec = {id: String(Date.now())+'-'+Math.random().toString(36).slice(2,6), code:code, no:ticketNo,
-               key:prize.key, label:prize.label, kind:prize.kind, level:srcLevel, max:cfg(srcLevel).max,
+               key:prize.key, label:prize.label, kind:prize.kind, level:srcLevel,
                ts:Date.now(), mistakes:mistakes};
     try {
       localStorage.setItem(NEXT_KEY, String(ticketNo));
@@ -1262,7 +1262,7 @@
   function saveFail(){
     var rec = {id: String(Date.now())+'-'+Math.random().toString(36).slice(2,6), code:'—', no:0,
                key:'fail', label:'도전 실패 (LV.'+level+' 시간 초과)', kind:'fail', level:level,
-               max:cfg(level).max, ts:Date.now(), mistakes:mistakes};
+               ts:Date.now(), mistakes:mistakes};
     try { localStorage.setItem(LS_PREFIX+rec.id, JSON.stringify(rec)); } catch(e){}
     renderHistory();
   }
@@ -1296,7 +1296,7 @@
       var li = document.createElement('li');
       li.innerHTML = '<span class="dot'+cls+'"></span>'
         + '<span class="h-main"><b>'+esc(rec.label)+'</b><span>'
-        + (rec.level ? 'LV.'+rec.level+(rec.max ? ' · '+rec.max : '')+' · ' : '')
+        + (rec.level ? 'LV.'+rec.level+' · ' : '')
         + (rec.used ? '사용완료 · ' : '') + stampOf(rec.ts) + '</span></span>'
         + '<span class="h-code">'+esc(rec.code)+'</span>';
       list.appendChild(li);
@@ -1344,7 +1344,7 @@
 
   $('copyBtn').addEventListener('click', function(){
     if(!opened) return;
-    var text = code + ' · ' + cfg(srcLevel).max + ' · ' + prize.label;
+    var text = code + ' · ' + prize.label;
     var done = function(){ toast('코드를 복사했어요'); };
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text, done); });

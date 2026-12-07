@@ -707,7 +707,7 @@
       <div class="lvlbar">
         <div class="dots" id="dots"><i class="on now"></i><i></i><i></i><i></i><i></i></div>
         <span class="lvlname" id="lvlName">LV.1 워밍업<em>3쌍</em></span>
-        <span class="multchip" id="multChip">최대 500원</span>
+        <span class="multchip" id="multChip">🎁 비밀 복권</span>
       </div>
 
       <div class="stats">
@@ -754,7 +754,7 @@
     <div class="ticket">
       <div class="ticket-band">
         <span class="tb">BRUNCH NINE LUCKY</span>
-        <span class="tier" id="ticketTier">LV.1 · 최대 500원</span>
+        <span class="tier" id="ticketTier">LV.1 · 비밀 복권</span>
         <span class="tn">No. <b id="ticketNo">0001</b></span>
       </div>
 
@@ -824,10 +824,10 @@
     <h2 id="choiceTitle">레벨 1 완료!</h2>
     <p class="meta" id="choiceMeta">시도 7회 · 22초</p>
     <button class="opt take" id="takeBtn">
-      <span class="opt-top" id="takeTop">🎟️ 지금 복권 긁기 (최대 500원)</span>
+      <span class="opt-top" id="takeTop">🎟️ 지금 복권 바로 긁기</span>
     </button>
     <button class="opt risk" id="riskBtn">
-      <span class="opt-top" id="riskTop">🔥 안 긁고 LV.2 도전! <b>최대 500원</b></span>
+      <span class="opt-top" id="riskTop">🔥 안 긁고 LV.2 도전! <b>보상은 비밀!</b></span>
       <span class="opt-sub" id="riskSub">제한 30초 · 못 맞추면 지금 복권도 사라져요</span>
     </button>
     <p class="choice-note">한 번 올리면 되돌릴 수 없어요</p>
@@ -883,11 +883,11 @@
 
   /* LV.1~LV.5 · 3쌍 → 10쌍 */
   var LEVELS = {
-    1:{pairs:3,  cols:3, limit:0,  name:'LV.1 워밍업',  max:'최대 500원',    next:2},
-    2:{pairs:4,  cols:4, limit:30, name:'LV.2 스피드',  max:'최대 500원',    next:3},
-    3:{pairs:6,  cols:4, limit:45, name:'LV.3 챌린지',  max:'최대 5% 할인',  next:4},
-    4:{pairs:8,  cols:4, limit:55, name:'LV.4 고수',    max:'최대 7% 할인',  next:5},
-    5:{pairs:10, cols:4, limit:65, name:'LV.5 마스터',  max:'최대 10% 할인', next:0}
+    1:{pairs:3,  cols:3, limit:0,  name:'LV.1 워밍업',  tag:'비밀 복권',    next:2},
+    2:{pairs:4,  cols:4, limit:30, name:'LV.2 스피드',  tag:'비밀 복권',    next:3},
+    3:{pairs:6,  cols:4, limit:45, name:'LV.3 챌린지',  tag:'비밀 복권',  next:4},
+    4:{pairs:8,  cols:4, limit:55, name:'LV.4 고수',    tag:'비밀 복권',  next:5},
+    5:{pairs:10, cols:4, limit:65, name:'LV.5 마스터',  tag:'비밀 복권', next:0}
   };
   var FINAL_LV = 5;
 
@@ -1086,7 +1086,7 @@
 
     // 헤더
     $('lvlName').innerHTML = cfg.name + '<em>' + cfg.pairs + '쌍</em>';
-    $('multChip').textContent = cfg.max;
+    $('multChip').textContent = lv === FINAL_LV ? '👑 최종 복권' : '🎁 비밀 복권';
     $('multChip').className = 'multchip' + (lv === FINAL_LV ? ' lv3' : '');
     for(var i = 0; i < dots.length; i++){
       dots[i].className = (i < lv ? 'on' : '') + (i === lv - 1 ? ' now' : '');
@@ -1103,7 +1103,7 @@
       ? '⏳ <b>' + cfg.limit + '초</b> 안에 ' + cfg.pairs + '쌍! 넘기면 지금까지의 복권도 사라져요'
       : '';
     $('ruleText').innerHTML = '같은 그림 카드 <b>2장</b>을 찾아 뒤집어 보세요.<br>'
-      + cfg.pairs + '쌍을 모두 맞추면 <b>복권</b>이 열려요! <span style="opacity:.8">(' + cfg.max + ' 상품)</span>';
+      + cfg.pairs + '쌍을 모두 맞추면 <b>복권</b>이 열려요!';
 
     $('statTries').textContent = String(runTries);
     $('statPairs').textContent = String(cfg.pairs);
@@ -1267,8 +1267,8 @@
     var next = LEVELS[cfgNow.next];
     $('choiceTitle').textContent = '레벨 ' + level + ' 완료!';
     $('choiceMeta').textContent = '시도 ' + tries + '회 · ' + fmt(sec * 1000) + ' 걸렸어요';
-    $('takeTop').textContent = '🎟️ 지금 복권 긁기 (' + cfgNow.max + ')';
-    $('riskTop').innerHTML = (cfgNow.next === FINAL_LV ? '👑 ' : '🔥 ') + '안 긁고 ' + next.name + '! <b>' + next.max + '</b>';
+    $('takeTop').textContent = '🎟️ 지금 복권 바로 긁기';
+    $('riskTop').innerHTML = (cfgNow.next === FINAL_LV ? '👑 ' : '🔥 ') + '안 긁고 ' + next.name + '! <b>보상은 비밀!</b>';
     $('riskSub').textContent = '제한 ' + next.limit + '초 · ' + next.pairs + '쌍 · 못 맞추면 지금 복권도 사라져요';
     $('choiceModal').hidden = false;
   }
@@ -1345,7 +1345,7 @@
 
     var cfg = LEVELS[lv];
     $('ticketNo').textContent = String(ticketNo).padStart(4, '0');
-    $('ticketTier').textContent = 'LV.' + lv + ' · ' + cfg.max;
+    $('ticketTier').textContent = 'LV.' + lv + ' · ' + cfg.tag;
     $('ticketTitle').textContent = lv === FINAL_LV ? '최종 복권 긁기!' : '행운의 복권 긁기!';
     $('ticketRecord').textContent = 'LV.' + lv + ' · 시도 ' + tries + '회 · ' + fmt(Math.min(elapsedMs, cfg.limit ? cfg.limit * 1000 : elapsedMs)) + ' 완성';
 
@@ -1454,7 +1454,7 @@
 
     ctx.font = Math.round(fs * 0.42) + 'px Jua, sans-serif';
     ctx.fillStyle = 'rgba(120,88,32,.34)';
-    ctx.fillText('BRUNCH NINE LUCKY · LV.' + srcLevel + ' · ' + LEVELS[srcLevel].max, W / 2, H - fs * 0.95);
+    ctx.fillText('BRUNCH NINE LUCKY · LV.' + srcLevel, W / 2, H - fs * 0.95);
   }
 
   /* ══════════ 긁기 ══════════ */
@@ -1597,7 +1597,6 @@
       label: prize.label,
       kind: prize.kind,
       level: srcLevel,
-      max: LEVELS[srcLevel].max,
       ts: Date.now(),
       tries: tries,
       seconds: Math.round(elapsedMs / 1000)
@@ -1617,7 +1616,6 @@
       label: '도전 실패 (LV.' + level + ' 시간 초과)',
       kind: 'fail',
       level: level,
-      max: LEVELS[level].max,
       ts: Date.now(),
       tries: tries,
       seconds: LEVELS[level].limit
@@ -1662,7 +1660,7 @@
       li.innerHTML =
         '<span class="dot' + cls + '"></span>' +
         '<span class="h-main"><b>' + esc(rec.label) + '</b><span>'
-          + (rec.level ? 'LV.' + rec.level + (rec.max ? ' · ' + rec.max : '') + ' · ' : '')
+          + (rec.level ? 'LV.' + rec.level + ' · ' : '')
           + (rec.used ? '사용완료 · ' : '')
           + stampOf(rec.ts) + '</span></span>' +
         '<span class="h-code">' + esc(rec.code) + '</span>';
@@ -1830,7 +1828,7 @@
   /* 코드 복사 */
   $('copyBtn').addEventListener('click', function(){
     if(!opened) return;
-    var text = code + ' · ' + LEVELS[srcLevel].max + ' · ' + prize.label;
+    var text = code + ' · ' + prize.label;
     var done = function(){ toast('코드를 복사했어요'); };
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text, done); });
