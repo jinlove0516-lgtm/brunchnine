@@ -268,6 +268,9 @@
     white-space:nowrap;
   }
   .view-btn:active{transform:scale(.96);}
+  .view-btn.on{
+    background:var(--forest);border-color:var(--forest);color:#FFFBF3;
+  }
   .timebar{
     height:5px;border-radius:3px;background:var(--paper-2);margin-top:9px;overflow:hidden;
   }
@@ -291,6 +294,12 @@
     aspect-ratio:4/5;
   }
   .shot img{display:block;width:100%;height:100%;object-fit:cover;}
+  /* 크게 보기: 1열 + 사진 1.8배 확대 · 한 손가락으로 밀어 옮기고 톡 눌러 정답 */
+  .pair.zoom{gap:10px;}
+  .shot-in{position:absolute;inset:0;}
+  .shot.zoom{overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;}
+  .shot.zoom .shot-in{position:relative;width:180%;aspect-ratio:4/5;}
+  .shot.zoom .shot-in img{max-width:none;}
   .shot .tag{
     position:absolute;left:6px;top:6px;z-index:3;
     font-size:9.5px;font-weight:800;letter-spacing:.04em;
@@ -600,7 +609,8 @@
       <div class="stats">
         <div class="stat"><span class="k">찾은 곳</span><b id="statFound">0/5</b></div>
         <div class="stat sep"><span class="k">시간</span><b id="statTime">—</b></div>
-        <button class="view-btn" id="viewBtn" aria-label="사진 보기 방식 바꾸기">↕ 위아래</button>
+        <button class="view-btn" id="zoomBtn" aria-label="사진 크게 보기" aria-pressed="false">🔍 크게</button>
+        <button class="view-btn" id="viewBtn" aria-label="사진 보기 방식 바꾸기(나란히/위아래)">↕</button>
         <button class="hint-btn" id="hintBtn" aria-label="힌트 쓰기">💡 힌트 <b id="hintNum">1</b></button>
       </div>
       <div class="timebar" id="timeBar"><i id="timeFill"></i></div>
@@ -609,11 +619,11 @@
     <div class="pair" id="pair">
       <figure class="shot a" id="shotA" style="margin:0">
         <span class="tag">원본</span>
-        <img id="imgA" src="img/lv1-a.jpg" alt="브런치나인 원본 사진" draggable="false">
+        <div class="shot-in" id="inA"><img id="imgA" src="img/lv1-a.jpg" alt="브런치나인 원본 사진" draggable="false"></div>
       </figure>
       <figure class="shot b" id="shotB" style="margin:0">
         <span class="tag">다른 곳 5곳?</span>
-        <img id="imgB" src="img/lv1-b.jpg" alt="다른 곳 5곳을 숨긴 사진" draggable="false">
+        <div class="shot-in" id="inB"><img id="imgB" src="img/lv1-b.jpg" alt="다른 곳 5곳을 숨긴 사진" draggable="false"></div>
       </figure>
     </div>
 
@@ -818,6 +828,7 @@
 
   /* ══════════ 상태 ══════════ */
   var level = 1, found = [], hints = 1, mistakes = 0, elapsed = 0;
+  var zoomed = false;
   var timerId = null, tStart = 0, limitMs = 0, paused = false, levelDone = true;
   var startedAt = 0;
 
@@ -883,6 +894,7 @@
     clearTimer();
     imgA.src = 'img/'+c.file+'-a.jpg';
     imgB.src = 'img/'+c.file+'-b.jpg';
+    shotA.scrollTop = 0; shotA.scrollLeft = 0; shotB.scrollTop = 0; shotB.scrollLeft = 0;
     imgA.alt = '브런치나인 '+c.name+' 원본 사진';
     imgB.alt = '브런치나인 '+c.name+' 다른 곳 5곳 사진';
     clearMarks();
@@ -917,12 +929,12 @@
     d.style.setProperty('--d', (r*2).toFixed(2));
     d.style.left = x + '%';
     d.style.top = y + '%';
-    shot.appendChild(d);
+    (shot.querySelector('.shot-in') || shot).appendChild(d);
   }
 
   function onTap(e, shot){
     if(levelDone) return;
-    var rect = shot.getBoundingClientRect();
+    var rect = (shot.querySelector('.shot-in') || shot).getBoundingClientRect();
     var p = e.touches ? e.touches[0] : e;
     var tx = (p.clientX - rect.left) / rect.width * 100;
     var ty = (p.clientY - rect.top) / rect.height * 100;
@@ -953,7 +965,7 @@
       m.className = 'miss';
       m.textContent = cfg(level).limit ? '−10초' : '다시!';
       m.style.left = tx + '%'; m.style.top = ty + '%';
-      shot.appendChild(m);
+      (shot.querySelector('.shot-in') || shot).appendChild(m);
       setTimeout(function(){ if(m.parentNode) m.remove(); }, 850);
       if(cfg(level).limit){
         limitMs = Math.max(0, limitMs - 10000);
@@ -963,8 +975,27 @@
     }
   }
 
-  shotA.addEventListener('pointerdown', function(e){ e.preventDefault(); onTap(e, shotA); });
-  shotB.addEventListener('pointerdown', function(e){ e.preventDefault(); onTap(e, shotB); });
+  /* 탭 = 손가락을 뗄 때 · 확대 상태에서 밀어 옮기는 드래그는 정답 판정에서 제외 */
+  var tapStart = null;
+  function onDown(e, shot){
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    tapStart = {x: e.clientX, y: e.clientY, t: Date.now(), shot: shot};
+    if(!zoomed) e.preventDefault();
+  }
+  function onUp(e, shot){
+    if(!tapStart || tapStart.shot !== shot){ tapStart = null; return; }
+    var dx = e.clientX - tapStart.x, dy = e.clientY - tapStart.y;
+    var moved = Math.sqrt(dx*dx + dy*dy);
+    var quick = Date.now() - tapStart.t < 1500;
+    tapStart = null;
+    if(moved <= 12 && quick) onTap(e, shot);
+  }
+  function bindShot(shot){
+    shot.addEventListener('pointerdown', function(e){ onDown(e, shot); });
+    shot.addEventListener('pointerup', function(e){ onUp(e, shot); });
+    shot.addEventListener('pointercancel', function(){ tapStart = null; });
+  }
+  bindShot(shotA); bindShot(shotB);
 
   /* ══════════ 힌트 ══════════ */
   $('hintBtn').addEventListener('click', function(){
@@ -1423,10 +1454,37 @@
     else fxc.clearRect(0,0,window.innerWidth,window.innerHeight);
   }
 
-  /* ══════════ 보기 방식 · 일시정지 ══════════ */
+  /* ══════════ 보기 방식 · 크게 보기 · 일시정지 ══════════ */
+  function setZoom(on){
+    zoomed = !!on;
+    pair.classList.toggle('zoom', zoomed);
+    shotA.classList.toggle('zoom', zoomed);
+    shotB.classList.toggle('zoom', zoomed);
+    if(zoomed){
+      pair.dataset.wasStack = pair.classList.contains('stack') ? '1' : '0';
+      pair.classList.add('stack');
+    } else if(pair.dataset.wasStack !== '1'){
+      pair.classList.remove('stack');
+    }
+    pair.dataset.wasStack = '';
+    var zb = $('zoomBtn');
+    zb.textContent = zoomed ? '🔍 기본' : '🔍 크게';
+    zb.classList.toggle('on', zoomed);
+    zb.setAttribute('aria-pressed', zoomed ? 'true' : 'false');
+    [shotA, shotB].forEach(function(s){
+      s.scrollTop = 0;
+      s.scrollLeft = Math.max(0, (s.scrollWidth - s.clientWidth) / 2);
+    });
+    if(zoomed) toast('사진을 손가락으로 밀어 옮기고, 정답은 톡 눌러 주세요');
+  }
+  $('zoomBtn').addEventListener('click', function(){
+    setZoom(!zoomed);
+    tone(720,.07,'sine',.05);
+  });
   $('viewBtn').addEventListener('click', function(){
+    if(zoomed) setZoom(false);
     pair.classList.toggle('stack');
-    $('viewBtn').textContent = pair.classList.contains('stack') ? '↔ 나란히' : '↕ 위아래';
+    $('viewBtn').textContent = pair.classList.contains('stack') ? '↔' : '↕';
     tone(620,.06,'sine',.04);
   });
 
