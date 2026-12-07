@@ -7,27 +7,27 @@
     {
       "rank": 1,
       "menu": "french-toast",
-      "count": 0
+      "count": 20
     },
     {
       "rank": 2,
-      "menu": "creme-brulee-french-toast",
-      "count": 0
+      "menu": "dual-sampler",
+      "count": 12
     },
     {
       "rank": 3,
-      "menu": "basil-oil-gnocchi",
-      "count": 0
+      "menu": "aglio-e-olio-linguine",
+      "count": 8
     },
     {
       "rank": 4,
-      "menu": "warm-mediterranean-salad",
-      "count": 0
+      "menu": "pollock-roe-garlic-linguine",
+      "count": 7
     },
     {
       "rank": 5,
-      "menu": "truffle-mushroom-tteokbokki",
-      "count": 0
+      "menu": "tomato-bolognese-linguine",
+      "count": 7
     }
   ],
   "texts": {
@@ -39,9 +39,9 @@
       "fr": "Les favoris du mois"
     },
     "unit": {
-      "ko": "잔 · 이번 달 누적",
+      "ko": "개 · 이번 달 누적",
       "en": "orders · this month",
-      "ja": "杯・今月の累計",
+      "ja": "点・今月の累計",
       "zh": "份 · 本月累计",
       "fr": "commandes · ce mois-ci"
     },
