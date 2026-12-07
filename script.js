@@ -173,7 +173,7 @@
         lastY = y;
         paintParallax(y);
       }
-      paint(clamp01((y - sectionTop) / span));
+      paint(reduced ? 1 : clamp01((y - sectionTop) / span));
     }
 
     function measure() {
@@ -200,31 +200,31 @@
       frame();
     }
 
-    if (reduced) {
-      paint(1);
-    } else {
-      window.addEventListener('scroll', function () {
-        if (raf) return;
-        raf = window.requestAnimationFrame(frame);
-      }, { passive: true });
+    window.addEventListener('scroll', function () {
+      if (raf) return;
+      raf = window.requestAnimationFrame(frame);
+    }, { passive: true });
 
-      var rt;
-      window.addEventListener('resize', function () {
-        clearTimeout(rt);
-        rt = setTimeout(measure, 150);
-      });
-      window.addEventListener('load', measure);
-      setTimeout(measure, 400);
-      setTimeout(measure, 2200);
-    }
+    var rt;
+    window.addEventListener('resize', function () {
+      clearTimeout(rt);
+      rt = setTimeout(measure, 150);
+    });
+    window.addEventListener('load', measure);
+    setTimeout(measure, 400);
+    setTimeout(measure, 2200);
+
+    if (reduced) paint(1);
 
     if (reduceQ && reduceQ.addEventListener) {
       reduceQ.addEventListener('change', function () {
         reduced = reduceQ.matches;
+        lastY = -1;
+        lastP = -1;
         if (reduced) {
           paint(1);
+          nodes.forEach(function (n) { n.el.style.removeProperty('--py'); });
         } else {
-          lastY = -1;
           measure();
         }
       });
