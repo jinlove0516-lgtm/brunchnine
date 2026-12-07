@@ -53,7 +53,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/hero-creme.webp" type="image/webp">
-<link rel="stylesheet" href="styles.css?v=20261207k">
+<link rel="stylesheet" href="styles.css?v=20261207m">
 
 <!-- Schema.org : Restaurant -->
 <script type="application/ld+json">
@@ -107,7 +107,7 @@
           "closes": "16:00"
         }
       ],
-      "acceptsReservations": "https://map.naver.com/p/entry/place/1603750363",
+      "acceptsReservations": "https://booking.naver.com/booking/6/bizes/840887",
       "award": "블루리본 서베이 서울 2027 선정",
       "publicAccess": true,
       "smokingAllowed": false,
@@ -255,6 +255,7 @@
       <a href="#visit">매장 안내</a>
       <a href="#faq">자주 묻는 질문</a>
       <a class="nav-cta btn btn-primary" href="tel:+82263734123">02-6373-4123 전화 문의</a>
+      <a class="nav-cta btn btn-primary" href="https://booking.naver.com/booking/6/bizes/840887" target="_blank" rel="noopener">네이버 예약</a>
     </nav>
 
     <div class="header-actions">
@@ -262,7 +263,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.58 3.6a1 1 0 0 1-.25 1z"/></svg>
         02-6373-4123
       </a>
-      <a class="btn btn-primary btn-sm" href="#visit">예약 · 문의</a>
+      <a class="btn btn-primary btn-sm" href="https://booking.naver.com/booking/6/bizes/840887" target="_blank" rel="noopener">예약 · 문의</a>
       <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav" aria-label="메뉴 열기">
         <span></span><span></span><span></span>
       </button>
@@ -744,16 +745,16 @@
     </div>
   </section>
 
-  <!-- POUR · PHOTO STORY (스크롤에 따라 실사 3컷이 이어지는 섹션) -->
+  <!-- ESPRESSO · PHOTO STORY (스크롤에 따라 실사 3컷이 이어지는 섹션) -->
   <section class="pour" id="pour" aria-labelledby="pourTitle">
     <div class="pour-glow" aria-hidden="true"></div>
     <div class="wrap">
       <div class="pour-head">
-        <p class="pour-eyebrow reveal"><span aria-hidden="true"></span>HAND DRIP · SIGNATURE CUP</p>
-        <h2 class="pour-title reveal" id="pourTitle">천천히 내린 한 잔이<br><em>아침을 엽니다</em>.</h2>
+        <p class="pour-eyebrow reveal"><span aria-hidden="true"></span>ESPRESSO · SIGNATURE CUP</p>
+        <h2 class="pour-title reveal" id="pourTitle">30초의 압력이<br><em>아침을 엽니다</em>.</h2>
         <p class="pour-lead reveal">
-          매일 아침 같은 온도로 내리는 핸드드립. 가느다란 물줄기부터 황금빛 크레마,
-          마지막 라떼아트까지 — 소스처럼 한 잔도 정성으로 채웁니다.
+          매일 아침 같은 온도, 같은 압력으로 내리는 에스프레소. 92℃의 샷에서 시작해
+          황금빛 크레마, 마지막 라떼아트까지 — 한 잔도 정성으로 채웁니다.
         </p>
       </div>
 
@@ -761,8 +762,8 @@
         <figure class="pour-frame" id="pourStage">
           <div class="pour-media">
             <picture class="pour-shot is-active" data-shot="0">
-              <source type="image/webp" srcset="assets/pour-drip.webp">
-              <img src="assets/pour-drip.jpg" alt="핸드드립 케틀에서 커피 드리퍼로 물을 천천히 내리는 모습" width="1024" height="1536" decoding="async">
+              <source type="image/webp" srcset="assets/pour-espresso.webp">
+              <img src="assets/pour-espresso.jpg" alt="에스프레소 머신 포터필터에서 황금빛 크레마가 잔으로 추출되는 모습" width="1024" height="1536" decoding="async">
             </picture>
             <picture class="pour-shot" data-shot="1">
               <source type="image/webp" srcset="assets/pour-crema2.webp">
@@ -775,10 +776,10 @@
             <span class="pour-light" aria-hidden="true"></span>
             <span class="pour-steam" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="pour-grain" aria-hidden="true"></span>
-            <span class="pour-temp" aria-hidden="true">92℃ · HAND DRIP</span>
+            <span class="pour-temp" aria-hidden="true">92℃ · ESPRESSO SHOT</span>
           </div>
           <figcaption class="pour-caption">
-            <span class="pour-cap is-active" data-cap="0"><b>01</b>POUR</span>
+            <span class="pour-cap is-active" data-cap="0"><b>01</b>EXTRACT</span>
             <span class="pour-cap" data-cap="1"><b>02</b>CREMA</span>
             <span class="pour-cap" data-cap="2"><b>03</b>LATTE ART</span>
           </figcaption>
@@ -790,8 +791,8 @@
             <li class="pour-step is-active" aria-current="step">
               <span class="pour-step-num">01</span>
               <div class="pour-step-body">
-                <p class="pour-step-t">물줄기, 천천히</p>
-                <p class="pour-step-d">92℃의 물을 가늘게 떨어뜨립니다. 서두르지 않는 추출이 향을 엽니다.</p>
+                <p class="pour-step-t">포터필터, 92℃</p>
+                <p class="pour-step-d">에스프레소 머신이 92℃의 물을 9기압으로 눌러 30초 남짓 내립니다. 짧고 진한 추출이 향과 단맛을 함께 끌어냅니다.</p>
               </div>
             </li>
             <li class="pour-step">
@@ -1084,7 +1085,11 @@
           <div class="info-block reveal">
             <h3>전화 · 예약</h3>
             <p class="phone-big"><a href="tel:+82263734123">02-6373-4123</a></p>
-            <p class="info-foot"><a href="https://map.naver.com/p/entry/place/1603750363" target="_blank" rel="noopener" style="color:var(--terra);border-bottom:1px solid var(--terra-soft)">네이버 플레이스</a> · 단체 · 상견례 문의 환영합니다.</p>
+            <div class="book-actions">
+              <a class="btn btn-primary btn-sm" href="https://booking.naver.com/booking/6/bizes/840887" target="_blank" rel="noopener">네이버 예약</a>
+              <a class="btn btn-outline btn-sm" href="https://map.naver.com/p/entry/place/1603750363" target="_blank" rel="noopener">플레이스 보기</a>
+            </div>
+            <p class="info-foot">단체 · 상견례 문의 환영합니다.</p>
           </div>
 
           <div class="info-block reveal">
@@ -1126,7 +1131,8 @@
             </div>
             <p>서울 강서구 공항대로 212<br>문영퀸즈파크 11차 1층 126호</p>
             <div class="map-btns">
-              <a class="btn btn-primary" href="https://map.naver.com/p/entry/place/1603750363" target="_blank" rel="noopener">네이버 플레이스</a>
+              <a class="btn btn-primary" href="https://booking.naver.com/booking/6/bizes/840887" target="_blank" rel="noopener">네이버 예약</a>
+              <a class="btn btn-outline" href="https://map.naver.com/p/entry/place/1603750363" target="_blank" rel="noopener">네이버 플레이스</a>
               <a class="btn btn-outline" href="tel:+82263734123">전화 문의</a>
             </div>
           </div>
@@ -1155,7 +1161,7 @@
         </details>
         <details class="reveal">
           <summary>예약과 단체석 이용이 가능한가요?</summary>
-          <p>네이버 예약으로 예약하실 수 있습니다. 2인석·4인석·단체석과 우드 부스가 있어 소규모 모임과 상견례 자리로도 이용하실 수 있습니다.</p>
+          <p>네이버 예약(<a href="https://booking.naver.com/booking/6/bizes/840887" target="_blank" rel="noopener" style="color:var(--terra);border-bottom:1px solid var(--terra-soft)">바로 예약하기</a>)으로 예약하실 수 있습니다. 2인석·4인석·단체석과 우드 부스가 있어 소규모 모임과 상견례 자리로도 이용하실 수 있습니다.</p>
         </details>
         <details class="reveal">
           <summary>아이와 반려동물을 데려가도 되나요?</summary>
@@ -1264,6 +1270,6 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
 
-<script src="script.js?v=20261207e" defer></script>
+<script src="script.js?v=20261207m" defer></script>
 </body>
 </html>

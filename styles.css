@@ -756,8 +756,11 @@ section[id]{ scroll-margin-top:calc(var(--header-h) + 12px); }
 }
 .map-card-title{ font-family:var(--serif); font-weight:600; color:var(--navy); font-size:1.05rem; margin-bottom:6px; }
 .map-card p{ font-size:.84rem; color:var(--muted); line-height:1.7; }
-.map-btns{ display:flex; gap:10px; margin-top:18px; }
-.map-btns .btn{ flex:1; padding:13px 18px; font-size:.88rem; }
+.map-btns{ display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+.map-btns .btn{ flex:1 1 120px; padding:13px 14px; font-size:.86rem; white-space:nowrap; }
+
+/* 매장 안내 · 전화/예약 버튼 묶음 */
+.book-actions{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
 
 /* ---------- faq ---------- */
 
@@ -892,12 +895,13 @@ section[id]{ scroll-margin-top:calc(var(--header-h) + 12px); }
   .nav a::after{ display:none; }
   .menu-toggle{ display:block; }
   .header-actions .btn-ghost{ display:none; }
-  .header-actions .btn-primary{ display:none; }
+  .header-actions .btn-primary{ display:inline-flex; padding:9px 15px; font-size:.8rem; }
   .nav .nav-cta{
     display:inline-flex; align-self:flex-start;
     margin-top:22px; border-bottom:0;
     padding:13px 24px; font-size:.9rem;
   }
+  .nav .nav-cta + .nav-cta{ margin-top:10px; }
   .trust-grid{ grid-template-columns:1fr 1fr; gap:24px 20px; }
   .trust-item:nth-child(3){ border-left:0; padding-left:0; }
   .menu-feature{ grid-template-columns:1fr; }
