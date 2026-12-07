@@ -2764,3 +2764,248 @@ body.nav-open .to-top{ opacity:0; visibility:hidden; }
   .bgm-toggle .bgm-txt{ display:none; }
   .bgm-note{ width:18px; height:18px; }
 }
+
+/* =========================================================
+   다국어 (한국어 · EN · 日本語 · 中文) · INDEX STYLE
+   ========================================================= */
+.lang-switch{
+  display:inline-flex; align-items:center; flex-wrap:nowrap;
+  vertical-align:middle;
+}
+.lang-switch button{
+  -webkit-appearance:none; appearance:none;
+  margin:0; border:0; background:none; cursor:pointer;
+  position:relative; border-radius:6px;
+  font-family:var(--sans); font-size:.72rem; font-weight:500;
+  line-height:1; letter-spacing:.02em; white-space:nowrap;
+  color:rgba(239,227,200,.66);
+  padding:7px 10px;
+  transition:color .2s, background .2s;
+}
+.lang-switch button + button::before{
+  content:""; position:absolute; left:0; top:50%;
+  width:1px; height:9px; transform:translateY(-50%);
+  background:rgba(199,154,63,.45);
+}
+.lang-switch button:hover{ color:#FFF3D6; }
+.lang-switch button.is-active{
+  color:#FFF6E2; background:rgba(199,154,63,.2);
+}
+.lang-switch button:focus-visible{ outline:2px solid var(--champagne-soft); outline-offset:1px; }
+
+/* 상단 시즌 스트립 안 — 기본 노출 */
+.lang-switch--strip{ margin-left:4px; }
+
+/* 모바일 메뉴(드로어) 안 — 좁은 화면용 보조 */
+.lang-switch--menu{ display:none; }
+
+@media (max-width:680px){
+  /* 스트립: 시즌 라벨은 히어로에 같은 문구가 있어 숨기고, 언어 바를 남긴다 */
+  .hs-label{ display:none; }
+  .lang-switch--strip button{ font-size:.74rem; padding:8px 9px; }
+}
+
+@media (max-width:860px){
+  .lang-switch--menu{
+    display:flex; width:100%; justify-content:flex-start;
+    margin-top:18px; padding-top:14px;
+    border-top:1px solid var(--line-soft);
+  }
+  .lang-switch--menu button{
+    color:var(--muted); font-size:.95rem; padding:10px 14px;
+  }
+  .lang-switch--menu button + button::before{ background:rgba(51,41,31,.2); height:11px; }
+  .lang-switch--menu button.is-active{ color:#fff; background:var(--forest); }
+}
+
+/* 번역 적용 전 한국어가 번쩍이지 않게 (스크립트 없으면 이 규칙 자체가 안 붙는다) */
+html.b9-i18n-loading body{ visibility:hidden; }
+
+/* 언어별 타이포그래피 */
+html[lang="ja"]{
+  --sans:"Noto Sans JP","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;
+  --serif:"Noto Serif JP","Noto Serif KR","Hiragino Mincho ProN",serif;
+  --display:"Cormorant Garamond","Noto Serif JP",serif;
+}
+html[lang="zh-CN"]{
+  --sans:"Noto Sans SC","Noto Sans KR",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  --serif:"Noto Serif SC","Noto Serif KR","Songti SC",serif;
+  --display:"Cormorant Garamond","Noto Serif SC",serif;
+}
+html[lang="en"] body{ letter-spacing:0; }
+/* 한국어 keep-all 은 일·중 문장에서 줄바꿈을 막아 넘치게 한다 */
+html[lang="ja"] body,
+html[lang="zh-CN"] body{ word-break:normal; overflow-wrap:break-word; }
+
+/* 일본어 내비게이션은 글자 폭이 넓어 헤더가 넘치지 않게 조인다 */
+html[lang="ja"] .nav{ gap:11px; }
+html[lang="ja"] .nav a{ font-size:.85rem; }
+html[lang="ja"] .header-actions .btn-sm{ font-size:.8rem; padding-left:16px; padding-right:16px; }
+
+/* 로고는 줄어들지 않게 (일본어·중국어에서 헤더가 좁아질 때 눌리는 것 방지) */
+.brand{ flex:0 0 auto; }
+.brand picture{ flex:none; }
+.brand-wordmark{ max-width:none; }
+
+/* =========================================================
+   3.1 전체 메뉴판 · 카테고리 탭
+   ========================================================= */
+.menu-board{ margin-top:clamp(44px,6vw,76px); }
+.menu-board-head{ margin-bottom:18px; }
+.menu-board-title{
+  font-family:var(--serif); font-weight:600;
+  font-size:clamp(1.45rem,2.8vw,2rem); letter-spacing:-.03em;
+  color:var(--forest); margin:10px 0 8px;
+}
+.menu-board-desc{ font-size:.92rem; color:#4E5B52; line-height:1.75; }
+
+.mb-tabs{
+  display:flex; gap:8px; margin-top:20px;
+  overflow-x:auto; -webkit-overflow-scrolling:touch;
+  padding:4px 2px 12px;
+  scrollbar-width:thin;
+}
+.mb-tabs::-webkit-scrollbar{ height:4px; }
+.mb-tabs::-webkit-scrollbar-thumb{ background:rgba(15,58,44,.22); border-radius:4px; }
+.mb-tab{
+  flex:0 0 auto; cursor:pointer; white-space:nowrap;
+  border:1px solid rgba(15,58,44,.2);
+  background:#FFFDF6; color:#3C4840;
+  font-family:var(--sans); font-size:.82rem; font-weight:500;
+  padding:9px 15px; border-radius:999px; line-height:1.2;
+  transition:background .2s, color .2s, border-color .2s, transform .2s;
+}
+.mb-tab:hover{ border-color:rgba(200,166,98,.9); color:var(--wine); }
+.mb-tab.is-active{
+  background:var(--forest); border-color:var(--forest); color:#F8EED8;
+  box-shadow:0 10px 20px -14px rgba(8,37,27,.9);
+}
+.mb-tab:focus-visible{ outline:2px solid var(--champagne); outline-offset:2px; }
+
+.mb-panels{
+  border:1px solid rgba(200,166,98,.45);
+  background:
+    radial-gradient(60% 70% at 100% 0%, rgba(200,166,98,.09), transparent 62%),
+    #FFFDF6;
+  border-radius:var(--r-md);
+  padding:clamp(18px,3vw,34px);
+  box-shadow:0 2px 0 rgba(200,166,98,.16), 0 24px 46px -34px rgba(8,37,27,.5);
+}
+.mb-panel[hidden]{ display:none; }
+.mb-intro{
+  font-size:.9rem; color:#3C4840; line-height:1.8;
+  padding-bottom:14px; border-bottom:1px solid rgba(15,58,44,.12);
+}
+.mb-note-line{
+  font-size:.79rem; color:#6A756C; line-height:1.7; margin-top:8px;
+}
+.mb-note-line--foot{ margin-top:18px; padding-top:12px; border-top:1px solid rgba(15,58,44,.1); }
+
+.mb-group{ margin-top:26px; }
+.mb-group:first-of-type{ margin-top:18px; }
+.mb-group-title{
+  font-family:var(--sans); font-size:.82rem; font-weight:600;
+  letter-spacing:.04em; color:var(--wine);
+  padding-bottom:7px; margin-bottom:4px;
+  border-bottom:1px solid rgba(15,58,44,.18);
+}
+.mb-list{ margin:0; padding:0; list-style:none; }
+.mb-item{ padding:13px 0; border-bottom:1px dashed rgba(15,58,44,.14); }
+.mb-item:last-child{ border-bottom:0; padding-bottom:2px; }
+.mb-row{ display:flex; align-items:baseline; gap:8px; }
+.mb-name{
+  flex:0 1 auto; min-width:0;
+  font-size:.98rem; font-weight:500; color:var(--forest); line-height:1.5;
+}
+.mb-sub{ font-size:.76rem; font-weight:400; color:#6A756C; letter-spacing:0; }
+.mb-lead{
+  flex:1 1 14px; min-width:12px; height:1px;
+  border-bottom:1px dotted rgba(15,58,44,.3);
+  transform:translateY(-4px);
+}
+.mb-price{
+  flex:0 0 auto; white-space:nowrap;
+  font-size:.96rem; font-weight:600; color:var(--forest);
+  font-variant-numeric:tabular-nums;
+}
+.mb-price--pairs{ display:flex; gap:12px; flex-wrap:wrap; justify-content:flex-end; }
+.mb-pair i{
+  font-style:normal; font-size:.68rem; letter-spacing:.05em;
+  color:#6A756C; margin-right:5px; text-transform:uppercase;
+}
+.mb-won{ font-size:.76em; font-weight:500; margin-left:1px; }
+.mb-set{
+  display:flex; gap:8px; align-items:baseline;
+  margin-top:5px; font-size:.79rem; color:#6A756C;
+}
+.mb-set b{ color:var(--forest); font-weight:600; font-variant-numeric:tabular-nums; }
+.mb-desc{ margin-top:6px; font-size:.84rem; color:#5A665D; line-height:1.75; }
+.mb-group--compact .mb-item{ padding:9px 0; }
+.mb-group--compact .mb-name{ font-size:.9rem; }
+
+.mb-info{ display:grid; gap:18px; grid-template-columns:1fr 1fr; }
+.mb-info-block h4{
+  font-size:.88rem; font-weight:600; color:var(--wine);
+  margin-bottom:4px; letter-spacing:.02em;
+}
+.mb-info-block p{ font-size:.86rem; color:#3C4840; line-height:1.8; }
+.mb-footnote{
+  margin-top:14px; text-align:right;
+  font-size:.75rem; color:#6A756C;
+}
+
+@media (max-width:680px){
+  .mb-info{ grid-template-columns:1fr; gap:14px; }
+  .mb-panels{ padding:16px 15px 20px; border-radius:14px; }
+  .mb-name{ font-size:.93rem; }
+  .mb-price{ font-size:.9rem; }
+  .mb-desc{ font-size:.8rem; }
+  .mb-tab{ font-size:.78rem; padding:8px 12px; }
+  .mb-footnote{ text-align:left; }
+}
+
+/* 좁은 화면: 이름이 한 글자씩 쪼개지지 않게, 두 가격(글라스/보틀 등)은 아래 줄로 */
+@media (max-width:680px){
+  .mb-row{ flex-wrap:wrap; row-gap:2px; }
+  .mb-name{ flex:1 1 auto; min-width:62%; }
+  .mb-lead{ flex:1 1 8px; min-width:8px; }
+  .mb-price--pairs{ flex:1 1 100%; justify-content:flex-start; gap:10px; margin-top:2px; }
+}
+@media (max-width:420px){
+  .mb-name{ min-width:55%; }
+  .mb-sub{ display:inline; }
+}
+
+/* 메뉴판 카테고리 바 — 스크롤해도 헤더 아래에 붙어 있게 (QR 메뉴판용) */
+.menu-board .mb-tabs{
+  position:sticky; top:calc(var(--header-h) - 1px); z-index:30;
+  background:linear-gradient(180deg,#FFFDF8 0%,#FFFDF8 78%,rgba(255,253,248,0) 100%);
+  padding-top:8px; padding-bottom:14px;
+  margin-bottom:-2px;
+}
+@media (max-width:860px){
+  .menu-board .mb-tabs{ top:calc(var(--header-h) - 1px); }
+}
+
+/* 모바일 드로어 언어 바 — 딥 포레스트 배경에 맞춘 색 (드로어 맨 위) */
+@media (max-width:860px){
+  .lang-switch--menu{
+    display:flex; width:100%; justify-content:flex-start;
+    margin:0 0 6px; padding:0 0 12px;
+    border-top:0; border-bottom:1px solid rgba(255,255,255,.14);
+  }
+  .lang-switch--menu button{ color:rgba(246,236,216,.82); font-size:.9rem; padding:9px 12px; }
+  .lang-switch--menu button + button::before{ background:rgba(255,255,255,.24); height:11px; }
+  .lang-switch--menu button.is-active{ color:#0F3A2C; background:var(--champagne-soft); }
+}
+/* 메뉴판 탭이 헤더에 1px도 가리지 않게 */
+.menu-board .mb-tabs{ top:calc(var(--header-h) + 1px); }
+
+/* 모바일 드로어가 화면보다 길어져도 아래 CTA까지 닿게 */
+@media (max-width:860px){
+  .nav{
+    max-height:calc(100vh - var(--header-h));
+    max-height:calc(100dvh - var(--header-h));
+    overflow-y:auto; -webkit-overflow-scrolling:touch;
+  }
+}

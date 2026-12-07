@@ -2,6 +2,11 @@
 (function () {
   'use strict';
 
+  /* 현재 언어의 문구 (다국어 레이어가 없으면 한국어) */
+  function T(key, fallback) {
+    return typeof window.b9T === 'function' ? window.b9T(key, fallback) : fallback;
+  }
+
   /* ---------- header on scroll ---------- */
   var header = document.querySelector('.site-header');
   var onScroll = function () {
@@ -19,13 +24,13 @@
       nav.classList.remove('open');
       document.body.classList.remove('nav-open');
       toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('aria-label', '메뉴 열기');
+      toggle.setAttribute('aria-label', T('a11y.navOpen', '메뉴 열기'));
     };
     toggle.addEventListener('click', function () {
       var open = nav.classList.toggle('open');
       document.body.classList.toggle('nav-open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      toggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+      toggle.setAttribute('aria-label', open ? T('a11y.navClose', '메뉴 닫기') : T('a11y.navOpen', '메뉴 열기'));
     });
     nav.addEventListener('click', function (e) {
       if (e.target.closest('a')) closeNav();
@@ -351,16 +356,27 @@
     if (stateEl) {
       var range = HOURS[now.day];
       var open = range[0], close = range[1];
+      var state, data;
       if (now.minutes < open) {
-        stateEl.textContent = fmt(open) + ' 오픈';
-        stateEl.setAttribute('data-state', 'closed');
+        state = 'closed';
+        data = { when: 'before', open: fmt(open), close: fmt(close) };
       } else if (now.minutes < close) {
-        var left = close - now.minutes;
-        stateEl.textContent = left <= 60 ? '곧 마감 · ' + fmt(close) + '까지' : '지금 영업 중';
-        stateEl.setAttribute('data-state', 'open');
+        state = 'open';
+        data = { open: fmt(open), close: fmt(close), left: close - now.minutes };
+      } else {
+        state = 'closed';
+        data = { when: 'after', open: fmt(open), close: fmt(close) };
+      }
+      stateEl.setAttribute('data-state', state === 'open' ? 'open' : 'closed');
+      /* 문구는 다국어 레이어가 현재 언어로 그린다 */
+      if (typeof window.b9SetOpenState === 'function') {
+        window.b9SetOpenState(state, data);
+      } else if (state === 'open') {
+        stateEl.textContent = data.left <= 60 ? '곧 마감 · ' + data.close + '까지' : '지금 영업 중';
+      } else if (data.when === 'before') {
+        stateEl.textContent = data.open + ' 오픈';
       } else {
         stateEl.textContent = '오늘 영업 종료';
-        stateEl.setAttribute('data-state', 'closed');
       }
     }
   }
@@ -427,7 +443,7 @@
     function paint(state) {
       btn.classList.toggle('is-on', state);
       btn.setAttribute('aria-pressed', state ? 'true' : 'false');
-      btn.setAttribute('aria-label', state ? '카페 BGM 끄기' : '카페 BGM 켜기');
+      btn.setAttribute('aria-label', state ? T('a11y.bgmOff', '카페 BGM 끄기') : T('a11y.bgmOn', '카페 BGM 켜기'));
       if (stateEl) stateEl.textContent = state ? 'ON' : 'OFF';
     }
 
@@ -547,6 +563,19 @@
       window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
     });
   })();
+
+  /* ---------- 언어가 바뀌면 동적 라벨을 다시 그린다 ---------- */
+  document.addEventListener('b9:lang', function () {
+    if (toggle && nav) {
+      var open = nav.classList.contains('open');
+      toggle.setAttribute('aria-label', open ? T('a11y.navClose', '메뉴 닫기') : T('a11y.navOpen', '메뉴 열기'));
+    }
+    var bgmBtn = document.getElementById('bgmToggle');
+    if (bgmBtn) {
+      var on = bgmBtn.classList.contains('is-on');
+      bgmBtn.setAttribute('aria-label', on ? T('a11y.bgmOff', '카페 BGM 끄기') : T('a11y.bgmOn', '카페 BGM 켜기'));
+    }
+  });
 
   /* ---------- year ---------- */
   var yearEl = document.querySelector('.footer-bottom p');

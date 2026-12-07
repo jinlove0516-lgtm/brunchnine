@@ -26,6 +26,27 @@
 | `assets/logo-*.png` | 공식 로고 (2026-12-07 반영) — `logo-symbol-teal/white` 심볼, `logo-full-teal/white` 심볼+BRUNCH9+브런치나인, `-sm`은 UI용 경량본 |
 | `assets/characters/` | 브런치나인 프렌즈 4종(기본 + 크리스마스 에디션) 웹용 webp/jpg |
 | `game/` | 럭키 매치 게임(짝맞추기 + 즉시 할인 복권), `/game/` 으로 서비스 |
+| `assets/i18n.js`, `assets/i18n/{en,ja,zh}.js` | 다국어 레이어 — 한국어 원문은 HTML에 두고 `?lang=`·저장값에 따라 바꿔 그립니다 |
+| `menu-data/*.json` | 3.1 전체 메뉴판 원본 데이터(카테고리 19개·메뉴 136개, 4개 언어) |
+| `build_menu.py` | `menu-data/*.json` → `assets/menu-data.js` + `index.html`의 한국어 정적 메뉴판 생성 |
+| `assets/menu-board.js` | 메뉴판 카테고리 탭 + 영·일·중일 때 메뉴 데이터 렌더 |
+
+
+## 다국어 (한국어 · English · 日本語 · 中文)
+
+- 기본 접속 `https://brunch9.kr/` 은 **한국어**입니다.
+- 상단 시즌 바 오른쪽의 `한국어 | EN | 日本語 | 中文` 또는 모바일 메뉴 상단의 같은 바를 누르면 전체 페이지가 바뀝니다.
+- 바로 공유하는 주소: `https://brunch9.kr/?lang=en` · `?lang=ja` · `?lang=zh`
+- 한 번 고른 언어는 `localStorage`(`b9-lang`)에 저장되어 새로고침·재방문에도 유지됩니다.
+- 문구 수정: 한국어는 `index.html`, 다른 언어는 `assets/i18n/{en,ja,zh}.js` 의 같은 키(`data-i18n`)를 고칩니다.
+- 일본어·중국어 폰트(Noto Sans/Serif JP·SC)는 해당 언어로 볼 때만 내려받습니다.
+
+## 3.1 전체 메뉴판
+
+`#menu` 안에 매장 메뉴판과 같은 19개 카테고리(이용안내·플래터·스페셜·오믈렛 토스트·필라프·샐러드·수프·파스타·리조또·뇨끼·떡볶이·샌드위치·스테이크·BBQ·피자·브레드·카야·추가 메뉴·와인)를 탭으로 넣었습니다.
+
+- 가격·구성의 기준은 **2026-12-01 인쇄본 3.1 메뉴판 사진**(`docs/menu31-source-notes.md`)입니다. 구글 문서 번역본은 3.0 기준이라 가격이 다릅니다.
+- 메뉴를 고치려면 `menu-data/*.json` 을 수정하고 `python3 build_menu.py` 를 실행한 뒤 커밋하세요. (한국어 정적 HTML과 `assets/menu-data.js` 가 함께 갱신됩니다.)
 
 ## 수정하고 반영하는 방법
 
