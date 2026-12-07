@@ -96,15 +96,15 @@
 
     /* [선택자, 깊이, 최대 이동px] — transform/opacity만 사용 */
     var PARALLAX = [
-      ['.hero-slides', 0.055, 26],
-      ['.hero-badge', -0.03, 18],
-      ['.hero-mascot img', 0.06, 22],
-      ['.hero-glow', 0.12, 56],
-      ['.story-photo picture', 0.05, 24],
-      ['.mascot-card', -0.04, 18],
-      ['.menu-feature-photo picture', 0.04, 18],
-      ['.news-photo picture', 0.04, 18],
-      ['.g-item picture', 0.03, 12]
+      ['.hero-slides', -15],
+      ['.hero-badge', 10],
+      ['.hero-mascot img', 12],
+      ['.hero-glow', 40],
+      ['.story-photo picture', -20],
+      ['.mascot-card', 12],
+      ['.menu-feature-photo picture', -16],
+      ['.news-photo picture', 14],
+      ['.g-item picture', -8]
     ];
 
     var nodes = [];
@@ -152,14 +152,16 @@
       }
     }
 
+    /* 요소가 화면을 지나가는 진행률(0~1)에 맞춰 -max ~ +max로 부드럽게 이동 */
     function paintParallax(y) {
       if (reduced || !nodes.length) return;
-      var mid = y + window.innerHeight / 2;
+      var vh = window.innerHeight;
       for (var i = 0; i < nodes.length; i++) {
         var n = nodes[i];
-        var d = (mid - n.center) * n.depth;
-        if (d > n.max) d = n.max;
-        else if (d < -n.max) d = -n.max;
+        var top = n.center - n.h / 2;
+        var prog = (y + vh - top) / (vh + n.h);
+        prog = prog < 0 ? 0 : (prog > 1 ? 1 : prog);
+        var d = (prog - 0.5) * 2 * n.max;
         n.el.style.setProperty('--py', d.toFixed(2) + 'px');
       }
     }
@@ -187,8 +189,8 @@
           nodes.push({
             el: list[i],
             center: r.top + top + r.height / 2,
-            depth: PARALLAX[c][1],
-            max: PARALLAX[c][2]
+            h: Math.max(1, r.height),
+            max: PARALLAX[c][1]
           });
         }
       }

@@ -2296,11 +2296,11 @@ body.nav-open .to-top{ opacity:0; visibility:hidden; }
 }
 
 /* ---------- parallax (transform/opacity only) ---------- */
-.hero-slides{ transform:translate3d(0,var(--py,0px),0) scale(1.05); }
+.hero-slides{ transform:translate3d(0,var(--py,0px),0) scale(1.06); }
 .hero-glow{ transform:translate3d(0,var(--py,0px),0); }
 .hero-badge{ transform:rotate(4deg) translate3d(0,var(--py,0px),0); }
 .hero-mascot img{ transform:translate3d(0,var(--py,0px),0); }
-.story-photo picture{ transform:translate3d(0,var(--py,0px),0) scale(1.03); }
+.story-photo picture{ transform:translate3d(0,var(--py,0px),0) scale(1.04); }
 .mascot-card{ transform:translate3d(0,var(--py,0px),0); }
 .menu-feature-photo picture,
 .news-photo picture,
@@ -2308,6 +2308,8 @@ body.nav-open .to-top{ opacity:0; visibility:hidden; }
   display:block; height:100%;
   transform:translate3d(0,var(--py,0px),0) scale(1.06);
 }
+.menu-feature-photo picture{ transform:translate3d(0,var(--py,0px),0) scale(1.05); }
+.g-item picture{ transform:translate3d(0,var(--py,0px),0) scale(1.10); }
 
 @media (prefers-reduced-motion:reduce){
   .pour{ height:auto; }
