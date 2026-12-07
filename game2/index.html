@@ -659,7 +659,6 @@
 
     <footer class="foot">
       <p class="brand-line"><picture><source srcset="../assets/logo-full-teal-sm.webp" type="image/webp"><img src="../assets/logo-full-teal-sm.png" width="360" height="312" alt="브런치나인" loading="lazy" decoding="async"></picture></p>
-      <p style="margin:6px 0 0" id="oddsLine">LV.1 · 꽝 55% · 100원 25% · 200원 14% · 300원 6%</p>
       <p class="tiny-note">당일 매장 결제 시 직원에게 이 화면을 보여주세요! (즉시 사용 가능)<br>※ 세트 메뉴 제외 (중복 할인 불가) · 테이블당 1일 1매 사용<br>카카오 채널 친구추가 시 더 많은 혜택! · 본 이벤트는 매장 사정에 따라 예고 없이 변경·종료될 수 있습니다.</p>
     </footer>
   </section>
@@ -673,7 +672,6 @@
     <p class="meta" id="choiceMeta">5곳 모두 찾았어요 · 0:32</p>
     <button class="opt take" id="takeBtn">
       <span class="opt-top" id="takeTop">🎟️ 지금 복권 긁기 (최대 300원)</span>
-      <span class="opt-sub" id="takeSub">꽝 55% · 100원 25% · 200원 14% · 300원 6%</span>
     </button>
     <button class="opt risk" id="riskBtn">
       <span class="opt-top" id="riskTop">🔍 다음 레벨 도전! <b>힌트 +1</b></span>
@@ -958,7 +956,6 @@
     $('choiceTitle').textContent = 'LV.'+level+' 클리어!';
     $('choiceMeta').textContent = '5곳 모두 찾았어요 · ' + fmt(usedTime) + ' · 오답 ' + mistakes + '번';
     $('takeTop').textContent = '🎟️ 지금 복권 긁기 (' + c.max + ')';
-    $('takeSub').textContent = poolSummary(level);
     if(level < FINAL_LV){
       var n = cfg(level+1);
       $('riskTop').innerHTML = '🔍 다음 레벨 도전! <b>힌트 +1</b>';
@@ -1050,14 +1047,6 @@
     try { n = parseInt(localStorage.getItem(NEXT_KEY) || '0', 10) || 0; } catch(e){}
     return n + 1;
   }
-  function poolSummary(lv){
-    return POOLS[lv].map(function(p){
-      if(p.kind === 'none') return '꽝 ' + Math.round(p.w) + '%';
-      if(p.kind === 'free') return '미니캔 ' + Math.round(p.w) + '%';
-      return p.badge + ' ' + (p.w % 1 ? p.w : Math.round(p.w)) + '%';
-    }).join(' · ');
-  }
-
   var canvas = $('scratch'), ctx = canvas.getContext('2d', {willReadFrequently:true}), wrap = $('scratchWrap');
 
   function openTicket(lv, stay){
@@ -1087,7 +1076,6 @@
     $('issueTime').textContent = stampOf(Date.now()) + ' 발급';
     $('codeText').parentNode.style.display = (prize.kind === 'none') ? 'none' : '';
     $('ruleLine').style.display = (prize.kind === 'none') ? 'none' : '';
-    $('oddsLine').textContent = 'LV.'+lv+' · ' + poolSummary(lv);
 
     wrap.classList.remove('open');
     $('scratchProgress').textContent = '은박을 문질러 보세요 · 0%';
