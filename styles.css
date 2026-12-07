@@ -2357,6 +2357,9 @@ body.nav-open .to-top{ opacity:0; visibility:hidden; }
   .pour{ display:none; }
 }
 
+@media (max-width:520px){
+  .pour-media{ aspect-ratio:1/1; }
+}
 @media (max-height:700px) and (max-width:960px){
   .pour-media{ aspect-ratio:4/5; }
 }
@@ -2746,4 +2749,14 @@ body.nav-open .to-top{ opacity:0; visibility:hidden; }
 @media (max-width:420px){
   .brand-wordmark{ height:19px; }
   .brand-mark{ width:30px; height:30px; }
+}
+
+/* 모바일: BGM 버튼을 아이콘 원형으로 줄여 본문을 가리지 않게 */
+@media (max-width:680px){
+  .bgm-toggle{
+    width:44px; height:44px; padding:0;
+    justify-content:center; border-radius:50%;
+  }
+  .bgm-toggle .bgm-txt{ display:none; }
+  .bgm-note{ width:18px; height:18px; }
 }
