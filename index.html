@@ -71,7 +71,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/hero-creme.webp" type="image/webp">
-<link rel="stylesheet" href="styles.css?v=20261207m">
+<link rel="stylesheet" href="styles.css?v=20261207fr">
 
 <!-- Schema.org : Restaurant -->
 <script type="application/ld+json">
@@ -832,7 +832,7 @@
           </ol>
           <div class="pour-meter" aria-hidden="true"><span class="pour-meter-fill"></span></div>
           <p class="pour-meter-label"><b id="pourStepLabel">STEP 01</b> <span data-i18n="pour.meter">/ 03 · 스크롤로 한 잔 완성</span></p>
-          <a class="pour-link" href="#menu" data-i18n="pour.link">시그니처 메뉴 보기</a>
+          <a class="pour-link" href="#monthly-best" data-i18n="pour.link">이번 달 인기 메뉴 보기</a>
         </div>
       </div>
     </div>
@@ -851,6 +851,24 @@
           표시 가격은 2026년 12월 기준입니다.
         </p>
       </div>
+
+      <!-- MONTHLY-BEST:START (data/monthly-best.json — 매일 아침 이지나인 집계로 교체) -->
+      <div class="monthly-best" id="monthly-best" data-monthly-best aria-labelledby="mbestTitle">
+        <div class="mbest-head reveal">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>이번 달 인기 메뉴</p>
+          <h3 class="mbest-title" id="mbestTitle">12월에 잘 나가는 메뉴</h3>
+          <p class="mbest-sub">이지나인 매출 집계를 매일 아침 더해 올립니다. 1일마다 새로 셉니다.</p>
+        </div>
+        <ol class="mbest-list">
+          <li class="mbest-item mbest-rank-1"><span class="mbest-rank" aria-hidden="true">1</span><div class="mbest-body"><button type="button" class="mbest-name" data-mbest-goto="platter">프렌치 토스트</button><span class="mbest-cat">브런치 플래터</span></div><span class="mbest-price">18,900<i>원</i></span></li>
+          <li class="mbest-item mbest-rank-2"><span class="mbest-rank" aria-hidden="true">2</span><div class="mbest-body"><button type="button" class="mbest-name" data-mbest-goto="platter">크렘 브릴레 프렌치 토스트</button><span class="mbest-cat">브런치 플래터</span></div><span class="mbest-price">21,900<i>원</i></span></li>
+          <li class="mbest-item mbest-rank-3"><span class="mbest-rank" aria-hidden="true">3</span><div class="mbest-body"><button type="button" class="mbest-name" data-mbest-goto="gnocchi">바질 오일 뇨끼</button><span class="mbest-cat">뇨끼</span></div><span class="mbest-price">20,900<i>원</i></span></li>
+          <li class="mbest-item mbest-rank-4"><span class="mbest-rank" aria-hidden="true">4</span><div class="mbest-body"><button type="button" class="mbest-name" data-mbest-goto="salad">지중해식 웜 샐러드</button><span class="mbest-cat">샐러드</span></div><span class="mbest-price">16,900<i>원</i></span></li>
+          <li class="mbest-item mbest-rank-5"><span class="mbest-rank" aria-hidden="true">5</span><div class="mbest-body"><button type="button" class="mbest-name" data-mbest-goto="tteok">트러플 머쉬룸 떡볶이</button><span class="mbest-cat">떡볶이</span></div><span class="mbest-price">18,900<i>원</i></span></li>
+        </ol>
+        <p class="mbest-foot">12월 집계 기준</p>
+      </div>
+      <!-- MONTHLY-BEST:END -->
 
       <div class="menu-feature reveal">
         <div class="menu-photo-wrap">
@@ -917,24 +935,6 @@
           </p>
         </div>
       </div>
-
-      <!-- MONTHLY-BEST:START (data/monthly-best.json — 매일 아침 이지나인 집계로 교체) -->
-      <div class="monthly-best" data-monthly-best aria-labelledby="mbestTitle">
-        <div class="mbest-head reveal">
-          <p class="eyebrow"><span class="eyebrow-dot"></span>이번 달 인기 메뉴</p>
-          <h3 class="mbest-title" id="mbestTitle">12월에 잘 나가는 메뉴</h3>
-          <p class="mbest-sub">이지나인 매출 집계를 매일 아침 더해 올립니다. 1일마다 새로 셉니다.</p>
-        </div>
-        <ol class="mbest-list">
-          <li class="mbest-item mbest-rank-1"><span class="mbest-rank" aria-hidden="true">1</span><div class="mbest-body"><button type="button" class="mbest-name" data-mbest-goto="platter">시그니처 프렌치토스트</button><span class="mbest-cat">브런치 플래터</span></div></li>
-          <li class="mbest-item mbest-rank-2"><span class="mbest-rank" aria-hidden="true">2</span><div class="mbest-body"><button type="button" class="mbest-name" data-mbest-goto="platter">크렘 브릴레 프렌치 토스트</button><span class="mbest-cat">브런치 플래터</span></div></li>
-          <li class="mbest-item mbest-rank-3"><span class="mbest-rank" aria-hidden="true">3</span><div class="mbest-body"><button type="button" class="mbest-name" data-mbest-goto="gnocchi">바질 오일 뇨끼</button><span class="mbest-cat">뇨끼</span></div></li>
-          <li class="mbest-item mbest-rank-4"><span class="mbest-rank" aria-hidden="true">4</span><div class="mbest-body"><button type="button" class="mbest-name" data-mbest-goto="salad">지중해식 웜 샐러드</button><span class="mbest-cat">샐러드</span></div></li>
-          <li class="mbest-item mbest-rank-5"><span class="mbest-rank" aria-hidden="true">5</span><div class="mbest-body"><button type="button" class="mbest-name" data-mbest-goto="tteok">트러플 머쉬룸 떡볶이</button><span class="mbest-cat">떡볶이</span></div></li>
-        </ol>
-        <p class="mbest-foot">12월 집계 기준</p>
-      </div>
-      <!-- MONTHLY-BEST:END -->
       <!-- MENU-BOARD:START (build_menu.py 가 생성) -->
 <div class="menu-board" data-menu-board data-lang="ko">
 <div class="menu-board-head reveal">
@@ -1360,8 +1360,8 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
 
-<script src="assets/menu-board.js?v=20261207" defer></script>
-<script src="assets/monthly-best.js?v=20261207" defer></script>
+<script src="assets/menu-board.js?v=20261207fr" defer></script>
+<script src="assets/monthly-best.js?v=20261207fr" defer></script>
 <script src="script.js?v=20261207m" defer></script>
 </body>
 </html>

@@ -166,7 +166,7 @@ window.B9_DICT.en = {
   "pour.s3t": "And finally, latte art",
   "pour.s3d": "Milk foam finishes the cup. The aroma arrives before the photo does.",
   "pour.meter": "/ 03 · Scroll to finish the cup",
-  "pour.link": "Explore Signature Menu",
+  "pour.link": "This Month's Top Picks",
 
   /* menu */
   "menu.title": "Signature Menu",

@@ -80,13 +80,25 @@
             return {
               name: items[k].n[lang()],
               cat: tab.label[lang()],
-              tabId: tab.id
+              tabId: tab.id,
+              p: items[k].p || null,
+              prices: items[k].prices || null
             };
           }
         }
       }
     }
     return null;
+  }
+
+  function priceHtml(info) {
+    if (!info) return '';
+    var v = info.p;
+    if (!v && info.prices && info.prices.length) v = info.prices[0].v;
+    if (!v) return '';
+    return lang() === 'ko'
+      ? '<span class="mbest-price">' + esc(v) + '<i>원</i></span>'
+      : '<span class="mbest-price">₩' + esc(v) + '</span>';
   }
 
   function moveToTab(tabId) {
@@ -143,6 +155,7 @@
       }
       if (cat) out.push('<span class="mbest-cat">' + esc(cat) + '</span>');
       out.push('</div>');
+      out.push(priceHtml(info));
       if (it.count > 0) {
         out.push('<span class="mbest-count"><b>' + it.count.toLocaleString() + '</b><i>' + esc((data.texts && data.texts.unit && data.texts.unit[l]) || (l === 'fr' ? frText('unit') : '')) + '</i></span>');
       }
@@ -161,19 +174,37 @@
     }
   }
 
-  /* 메뉴 데이터(이름·카테고리·탭 링크)가 필요하다 — 영·일·중일 때 로드 */
+  /* 메뉴 데이터(이름·카테고리·탭 링크)가 필요하다 */
   function ensureMenuData(cb) {
-    if (lang() === 'ko' || window.B9_MENU) { cb(); return; }
+    if (window.B9_MENU) { cb(); return; }
     var s = document.createElement('script');
     s.src = 'assets/menu-data.js?v=20261207fr';
     s.onload = s.onerror = cb;
     document.head.appendChild(s);
   }
 
+  var io = null;
   function refresh() {
-    ensureMenuData(function () {
-      load(function (d) { render(); });
-    });
+    if (window.B9_MENU) { load(function (d) { render(); }); return; }
+    if (lang() !== 'ko') {
+      ensureMenuData(function () { load(function (d) { render(); }); });
+      return;
+    }
+    /* 한국어는 초기 전송량을 지키기 위해, 블록이 화면에 가까워질 때만 메뉴 데이터를 받는다 */
+    if (io === null && 'IntersectionObserver' in window) {
+      io = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            io.disconnect();
+            ensureMenuData(function () { load(function (d) { render(); }); });
+            return;
+          }
+        }
+      }, { rootMargin: '700px 0px' });
+      io.observe(box);
+      return;
+    }
+    ensureMenuData(function () { load(function (d) { render(); }); });
   }
 
   document.addEventListener('b9:lang', function () {
