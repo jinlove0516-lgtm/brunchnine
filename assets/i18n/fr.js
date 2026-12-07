@@ -147,7 +147,7 @@ window.B9_DICT.fr = {
   "pour.s3t": "Et enfin, le latte art",
   "pour.s3d": "La mousse de lait termine la tasse. L'arôme arrive avant la photo.",
   "pour.meter": "/ 03 · Faites défiler pour finir la tasse",
-  "pour.link": "Voir les favoris du mois",
+  "pour.link": "Voir les favoris de décembre",
   "menu.title": "La carte signature",
   "menu.desc": "Les plats que nos clients demandent le plus.<br>Prix en vigueur en décembre 2026.",
   "menu.feature.title": "Le french toast signature",

@@ -15,6 +15,7 @@
   if (!box) return;
 
   var FR_MONTHS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+  var EN_MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   function frText(key) {
     return { badge: 'Les favoris du mois', unit: 'commandes · ce mois-ci' }[key] || '';
   }
@@ -67,9 +68,18 @@
     return fallback;
   }
 
+  /* 자동 집계가 다른 id 표기를 써도 이름을 찾도록 (예: signature-french-toast → french-toast) */
+  var ID_ALIAS = { 'signature-french-toast': 'french-toast' };
+
+  function prettyId(id) {
+    var t = String(id || '').replace(/-/g, ' ').trim();
+    return t ? t.charAt(0).toUpperCase() + t.slice(1) : '';
+  }
+
   function labelFor(menuId) {
     /* 홈페이지 메뉴판에서 이름을 찾아 현재 언어로 돌려준다 */
     var M = window.B9_MENU;
+    menuId = ID_ALIAS[menuId] || menuId;
     if (!M || !menuId) return null;
     for (var i = 0; i < M.tabs.length; i++) {
       var tab = M.tabs[i];
@@ -89,6 +99,22 @@
       }
     }
     return null;
+  }
+
+  /* #pour 하단 버튼: 데이터의 월 값에 맞춰 '12월의 잘나가는 메뉴 보기' 처럼 표기 */
+  function pourText(l, m) {
+    var i = Math.max(0, Math.min(11, (parseInt(m, 10) || (new Date().getMonth() + 1)) - 1));
+    if (l === 'en') return 'See ' + EN_MONTHS[i] + "'s Top Picks";
+    if (l === 'ja') return (i + 1) + '月のよく売れているメニューを見る';
+    if (l === 'zh') return '查看' + (i + 1) + '月人气菜单';
+    if (l === 'fr') return 'Voir les favoris de ' + FR_MONTHS[i];
+    return (i + 1) + '월의 잘나가는 메뉴 보기';
+  }
+
+  function syncPour() {
+    var m = (data && data.month) || (new Date().getMonth() + 1);
+    var links = document.querySelectorAll('.pour-link');
+    for (var i = 0; i < links.length; i++) links[i].textContent = pourText(lang(), m);
   }
 
   function priceHtml(info) {
@@ -142,7 +168,7 @@
     out.push('<ol class="mbest-list">');
     (data.items || []).forEach(function (it) {
       var info = labelFor(it.menu);
-      var name = info ? info.name : (it.name && it.name[l]) || it.menu;
+      var name = info ? info.name : (it.name && it.name[l]) || prettyId(it.menu);
       var cat = info ? info.cat : '';
       var rank = it.rank || 0;
       out.push('<li class="mbest-item mbest-rank-' + rank + '">');
@@ -165,6 +191,8 @@
 
     out.push('<p class="mbest-foot">' + esc(t('mbest.updated', '').replace('{date}', data.updated || '')) + '</p>');
     box.innerHTML = out.join('');
+
+    syncPour();
 
     var gotoBtns = box.querySelectorAll('[data-mbest-goto]');
     for (var i = 0; i < gotoBtns.length; i++) {
@@ -208,9 +236,11 @@
   }
 
   document.addEventListener('b9:lang', function () {
+    syncPour();
     if (!loaded) { refresh(); return; }
     ensureMenuData(function () { render(); });
   });
 
+  syncPour();
   refresh();
 })();
