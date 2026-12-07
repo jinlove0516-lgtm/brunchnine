@@ -83,7 +83,7 @@
     items.forEach(function (el) { el.classList.add('is-visible'); });
   }
 
-  /* ---------- scroll motion: 드립 커피 스테이지 + 패럴랙스 ---------- */
+  /* ---------- scroll motion: 실사 포토 스토리 + 패럴랙스 ---------- */
   (function scrollMotion() {
     var section = document.getElementById('pour');
     var stage = document.getElementById('pourStage');
@@ -91,10 +91,12 @@
 
     var reduceQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
     var reduced = !!(reduceQ && reduceQ.matches);
-    var stepEls = Array.prototype.slice.call(stage.querySelectorAll('.pour-step'));
+    var stepEls = Array.prototype.slice.call(section.querySelectorAll('.pour-step'));
+    var shotEls = Array.prototype.slice.call(section.querySelectorAll('.pour-shot'));
+    var capEls = Array.prototype.slice.call(section.querySelectorAll('.pour-cap'));
     var stepLabel = document.getElementById('pourStepLabel');
 
-    /* [선택자, 깊이, 최대 이동px] — transform/opacity만 사용 */
+    /* [선택자, 깊이] — transform/opacity만 사용 */
     var PARALLAX = [
       ['.hero-slides', -15],
       ['.hero-badge', 10],
@@ -108,37 +110,19 @@
     ];
 
     var nodes = [];
-    var sectionTop = 0;
-    var span = 1;
     var lastP = -1;
     var lastY = -1;
     var lastStep = -1;
     var raf = 0;
 
     function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
-    function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
-    function smooth(t) { return t * t * (3 - 2 * t); }
 
     function paint(p) {
-      if (Math.abs(p - lastP) < 0.0005) return;
+      if (Math.abs(p - lastP) < 0.0006) return;
       lastP = p;
+      section.style.setProperty('--p', p.toFixed(4));
 
-      var pouring = 1 - clamp01((p - 0.72) / 0.09);
-      var stream = clamp01((p - 0.05) / 0.09) * pouring;
-      var level = smooth(clamp01((p - 0.08) / 0.72));
-      var art = clamp01((p - 0.80) / 0.14);
-      var steam = clamp01((p - 0.45) / 0.30);
-      var tilt = easeOut(clamp01((p - 0.02) / 0.24)) * (0.35 + 0.65 * pouring);
-
-      var s = stage.style;
-      s.setProperty('--p', p.toFixed(4));
-      s.setProperty('--stream', stream.toFixed(4));
-      s.setProperty('--level', level.toFixed(4));
-      s.setProperty('--art', art.toFixed(4));
-      s.setProperty('--steam', steam.toFixed(4));
-      s.setProperty('--tilt', tilt.toFixed(4));
-
-      var step = p < 0.42 ? 0 : (p < 0.78 ? 1 : 2);
+      var step = p < 0.34 ? 0 : (p < 0.67 ? 1 : 2);
       if (step !== lastStep) {
         lastStep = step;
         for (var i = 0; i < stepEls.length; i++) {
@@ -147,6 +131,8 @@
           stepEls[i].classList.toggle('is-past', i < step);
           if (on) stepEls[i].setAttribute('aria-current', 'step');
           else stepEls[i].removeAttribute('aria-current');
+          if (shotEls[i]) shotEls[i].classList.toggle('is-active', on);
+          if (capEls[i]) capEls[i].classList.toggle('is-active', on);
         }
         if (stepLabel) stepLabel.textContent = 'STEP 0' + (step + 1);
       }
@@ -166,6 +152,7 @@
       }
     }
 
+    /* sticky 없이, 사진 프레임이 뷰포트를 지나가는 비율로 진행률을 만든다 */
     function frame() {
       raf = 0;
       var y = window.pageYOffset || document.documentElement.scrollTop || 0;
@@ -173,13 +160,14 @@
         lastY = y;
         paintParallax(y);
       }
-      paint(reduced ? 1 : clamp01((y - sectionTop) / span));
+      if (reduced) { paint(0.2); return; }
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      var r = stage.getBoundingClientRect();
+      paint(clamp01((vh * 0.88 - r.top) / (r.height + vh * 0.38)));
     }
 
     function measure() {
       var top = window.pageYOffset || document.documentElement.scrollTop || 0;
-      sectionTop = section.getBoundingClientRect().top + top;
-      span = Math.max(1, section.offsetHeight - window.innerHeight);
 
       nodes = [];
       for (var c = 0; c < PARALLAX.length; c++) {
@@ -214,7 +202,7 @@
     setTimeout(measure, 400);
     setTimeout(measure, 2200);
 
-    if (reduced) paint(1);
+    if (reduced) paint(0.2);
 
     if (reduceQ && reduceQ.addEventListener) {
       reduceQ.addEventListener('change', function () {
@@ -222,7 +210,7 @@
         lastY = -1;
         lastP = -1;
         if (reduced) {
-          paint(1);
+          paint(0.2);
           nodes.forEach(function (n) { n.el.style.removeProperty('--py'); });
         } else {
           measure();
