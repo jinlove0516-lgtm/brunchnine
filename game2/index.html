@@ -497,6 +497,16 @@
   #toast.show{opacity:1;transform:translate(-50%,0);}
   #fx{position:fixed;inset:0;pointer-events:none;z-index:70;}
 
+  .foot a[href^="prompt:"]{
+    color:var(--ink-2); text-decoration:none; font-size:11px; font-weight:700;
+    border-bottom:1px dashed var(--line); padding-bottom:1px;
+  }
+  @media (max-width:400px){
+    .ticket-band{font-size:8px; letter-spacing:.04em; padding:8px 10px; gap:5px;}
+    .ticket-band .tier{font-size:8px; padding:2px 5px;}
+    .ticket-band .tn{font-size:8px;}
+    .ticket-band .tn b{font-size:8px;}
+  }
   @media (max-width:360px){
     .head h1{font-size:22px;}
     .hint-btn{padding:7px 8px;font-size:11px;}
