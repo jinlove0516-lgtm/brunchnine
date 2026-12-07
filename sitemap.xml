@@ -33,4 +33,14 @@
       <image:title>브런치나인 럭키 매치 게임 — 크리스마스 에디션</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://brunch9.kr/game2/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://brunch9.kr/game2/img/lv2-b.jpg</image:loc>
+      <image:title>브런치나인 틀린그림찾기 — 매장 사진에서 다른 곳 5곳 찾기</image:title>
+    </image:image>
+  </url>
 </urlset>
