@@ -3058,15 +3058,6 @@ html[lang="ja"] .header-actions .btn-sm{ font-size:.8rem; padding-left:16px; pad
 button.mbest-name{ cursor:pointer; }
 button.mbest-name:hover{ color:var(--wine); text-decoration:underline; text-underline-offset:3px; }
 .mbest-cat{ font-size:.72rem; color:#8A948C; letter-spacing:.02em; }
-.mbest-count{
-  flex:0 0 auto; text-align:right; white-space:nowrap;
-  display:flex; flex-direction:column; line-height:1.2;
-}
-.mbest-count b{
-  font-size:1.05rem; font-weight:600; color:var(--forest);
-  font-variant-numeric:tabular-nums;
-}
-.mbest-count i{ font-style:normal; font-size:.66rem; color:#8A948C; }
 .mbest-price{
   flex:0 0 auto; margin-left:8px; white-space:nowrap;
   font-size:.98rem; font-weight:600; color:var(--forest);
@@ -3084,6 +3075,5 @@ button.mbest-name:hover{ color:var(--wine); text-decoration:underline; text-unde
   .mbest-item{ gap:10px; padding:12px 0; }
   .mbest-rank{ width:29px; height:29px; border-radius:8px; font-size:.92rem; }
   .mbest-name{ font-size:.92rem; }
-  .mbest-count b{ font-size:.98rem; }
   .mbest-foot{ text-align:left; }
 }

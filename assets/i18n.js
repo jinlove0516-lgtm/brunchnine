@@ -1,6 +1,6 @@
 /* =========================================================
    BRUNCH NINE · multilingual layer (ko / en / ja / zh / fr)
-   - 기본은 한국어. ?lang=en|ja|zh 또는 저장된 선택으로 전환.
+   - 기본은 항상 한국어. ?lang=en|ja|zh|fr 이 있을 때만 그 언어.
    - 한국어 원문은 HTML에 그대로 두고, 처음 불러올 때 기억했다가 되돌린다.
    ========================================================= */
 (function () {
@@ -8,7 +8,6 @@
 
   var LANGS = ['ko', 'en', 'ja', 'zh', 'fr'];
   var HTML_LANG = { ko: 'ko', en: 'en', ja: 'ja', zh: 'zh-CN', fr: 'fr' };
-  var STORE_KEY = 'b9-lang';
   var DICT = window.B9_DICT || {};
   var dictLoading = {};
 
@@ -56,13 +55,6 @@
     var v = m[1].toLowerCase();
     if (v === 'zh-cn' || v === 'zh-hans' || v === 'cn') v = 'zh';
     return LANGS.indexOf(v) >= 0 ? v : null;
-  }
-
-  function storedLang() {
-    try {
-      var v = localStorage.getItem(STORE_KEY);
-      return LANGS.indexOf(v) >= 0 ? v : null;
-    } catch (e) { return null; }
   }
 
   function collect() {
@@ -201,7 +193,6 @@
     applyOpenState();
 
     if (!opts.silent) setUrl(lang);
-    try { localStorage.setItem(STORE_KEY, lang); } catch (e) {}
     window.b9Lang = lang;
 
     if (opts.finish !== false) {
@@ -231,7 +222,8 @@
     collect();
     koTitle = document.title;
 
-    var initial = readLangFromUrl() || storedLang() || 'ko';
+    /* URL 파라미터가 없으면 언제나 한국어로 연다(이전 선택 자동 복원 없음) */
+    var initial = readLangFromUrl() || 'ko';
     loadDict(initial, function () { apply(initial); });
 
     var btns = document.querySelectorAll('[data-lang-btn]');

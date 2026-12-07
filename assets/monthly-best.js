@@ -3,6 +3,7 @@
    - 데이터: data/monthly-best.json (매일 아침 이지나인 집계로 교체)
    - 5개 언어(ko/en/ja/zh/fr) 지원. 언어가 바뀌면 다시 그린다.
    - hidden:true 면 블록 자체를 숨긴다(월 초 초기화용).
+   - 카드에는 순위·메뉴명·카테고리·가격만 보이고, 누적 판매 개수(count)는 화면에 쓰지 않는다.
    ========================================================= */
 (function () {
   'use strict';
@@ -20,7 +21,7 @@
   var FR_MONTHS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
   var EN_MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   function frText(key) {
-    return { badge: 'Les favoris du mois', unit: 'commandes · ce mois-ci' }[key] || '';
+    return { badge: 'Les favoris du mois' }[key] || '';
   }
 
   var koHTML = box.innerHTML;
@@ -185,9 +186,6 @@
       if (cat) out.push('<span class="mbest-cat">' + esc(cat) + '</span>');
       out.push('</div>');
       out.push(priceHtml(info));
-      if (it.count > 0) {
-        out.push('<span class="mbest-count"><b>' + it.count.toLocaleString() + '</b><i>' + esc((data.texts && data.texts.unit && data.texts.unit[l]) || (l === 'fr' ? frText('unit') : '')) + '</i></span>');
-      }
       out.push('</li>');
     });
     out.push('</ol>');
