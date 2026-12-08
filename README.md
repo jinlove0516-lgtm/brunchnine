@@ -25,7 +25,9 @@
 | `assets/` | 매장·음식 실사진(webp/jpg), 마스코트 나인이, 공식 로고, OG 이미지, 파비콘 |
 | `assets/logo-*.png` | 공식 로고 (2026-12-07 반영) — `logo-symbol-teal/white` 심볼, `logo-full-teal/white` 심볼+BRUNCH9+브런치나인, `-sm`은 UI용 경량본 |
 | `assets/characters/` | 브런치나인 프렌즈 4종(기본 + 크리스마스 에디션) 웹용 webp/jpg |
-| `game/` | 럭키 매치 게임(짝맞추기 + 즉시 할인 복권), `/game/` 으로 서비스 |
+| `game/` | 1탄 짝맞추기(럭키 매치) + 즉시 할인 복권 |
+| `game2/` | 2탄 틀린그림찾기 (매장 사진 5곳) |
+| `game3/` | 3탄 사진 퍼즐맞추기 (조각 탭 교환 · 9~16조각) |
 | `assets/i18n.js`, `assets/i18n/{en,ja,zh}.js` | 다국어 레이어 — 한국어 원문은 HTML에 두고 `?lang=`·저장값에 따라 바꿔 그립니다 |
 | `menu-data/*.json` | 3.1 전체 메뉴판 원본 데이터(카테고리 19개·메뉴 136개, 4개 언어) |
 | `build_menu.py` | `menu-data/*.json` → `assets/menu-data.js` + `index.html`의 한국어 정적 메뉴판 생성 |

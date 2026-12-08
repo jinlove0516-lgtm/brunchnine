@@ -103,34 +103,37 @@
   .home-link b{color:var(--terra);font-size:13px;}
   .head{display:flex;align-items:center;gap:10px;margin:2px 0 12px;}
 
-  /* ── 게임 전환 탭 (1·2탄 공통 · 3탄 이후 같은 구조로 이어붙임) ── */
+  /* ── 게임 전환 탭 (1·2·3탄 공통) ── */
   .gametabs{
-    display:flex; flex-wrap:wrap; gap:6px;
+    display:flex; gap:6px;
     margin:0 0 12px; padding:5px;
     background:var(--paper); border:1px solid var(--line);
     border-radius:16px; box-shadow:var(--shadow-sm);
   }
   .gametab{
-    flex:1 1 140px; min-width:0;
-    display:flex; align-items:center; justify-content:center; gap:6px;
-    padding:11px 8px; border-radius:11px;
-    font-family:var(--font-body); font-size:13.5px; font-weight:800;
-    letter-spacing:-.02em; line-height:1.2; color:var(--ink);
+    position:relative; flex:1 1 0; min-width:0;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+    padding:8px 4px; border-radius:11px;
+    font-family:var(--font-body); line-height:1.18; color:var(--ink);
     text-decoration:none;
   }
-  .gametab .gt-ico{font-size:16px; line-height:1;}
-  .gametab .gt-tx{white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .gametab .gt-ico{font-size:15px; line-height:1;}
+  .gametab .gt-tx{
+    font-size:11.5px; font-weight:800; letter-spacing:-.02em;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%;
+  }
+  .gametab .gt-tx b{font-weight:800; opacity:.6; margin-right:2px;}
   .gametab:not(.on){background:var(--paper-2); box-shadow:inset 0 0 0 1px var(--line);}
   .gametab:not(.on):active{transform:scale(.98);}
   .gametab.on{
-    background:linear-gradient(150deg,#C25A35,#A23F1F);
-    color:#FFF6EB; box-shadow:0 4px 10px rgba(163,64,32,.30);
+    background:linear-gradient(150deg,#2A5140,#1B3A2D);
+    color:#FFF6EB; box-shadow:0 4px 10px rgba(27,58,45,.30);
   }
-  @media (max-width:380px){
-    .gametab{font-size:12.5px; padding:10px 6px;}
+  .gametab.on .gt-tx b{opacity:.85; color:var(--gold);}
+  .gametab .gt-lock{
+    display:none; position:absolute; top:3px; right:4px; font-size:9px; line-height:1;
   }
-  .gametab .gt-lock{display:none; font-size:11px; line-height:1;}
-  .gametab.locked{opacity:.55; box-shadow:inset 0 0 0 1px var(--line); cursor:not-allowed;}
+  .gametab.locked{opacity:.5; box-shadow:inset 0 0 0 1px var(--line); cursor:not-allowed;}
   .gametab.locked:active{transform:none;}
   .gametab.locked .gt-lock{display:inline;}
   #startBtn.locked{opacity:.5; filter:grayscale(.35);}
@@ -575,8 +578,9 @@
   </header>
 
   <nav class="gametabs" aria-label="브런치나인 게임 선택">
-    <a class="gametab" href="/game/"><span class="gt-ico" aria-hidden="true">🃏</span><span class="gt-tx"><b>1탄</b> · 짝맞추기</span><span class="gt-lock" aria-hidden="true">🔒</span></a>
-    <span class="gametab on" aria-current="page"><span class="gt-ico" aria-hidden="true">🔍</span><span class="gt-tx"><b>2탄</b> · 틀린그림찾기</span></span>
+    <a class="gametab" href="/game/"><span class="gt-ico" aria-hidden="true">🃏</span><span class="gt-tx"><b>1탄</b> 짝맞추기</span><span class="gt-lock" aria-hidden="true">🔒</span></a>
+    <span class="gametab on" aria-current="page"><span class="gt-ico" aria-hidden="true">🔍</span><span class="gt-tx"><b>2탄</b> 틀린그림찾기</span></span>
+    <a class="gametab" href="/game3/"><span class="gt-ico" aria-hidden="true">🧩</span><span class="gt-tx"><b>3탄</b> 퍼즐맞추기</span><span class="gt-lock" aria-hidden="true">🔒</span></a>
   </nav>
   <p class="gamelock-note" id="gameLockNote" hidden></p>
 
@@ -1527,8 +1531,9 @@
     paintTabs();
   }
   function paintTabs(){
-    var other = document.querySelector('.gametab:not(.on)');
-    if(other){
+    var others = document.querySelectorAll('.gametab:not(.on)');
+    for(var ti = 0; ti < others.length; ti++){
+      var other = others[ti];
       other.classList.toggle('locked', isPlaying);
       if(isPlaying){
         other.setAttribute('aria-disabled', 'true');

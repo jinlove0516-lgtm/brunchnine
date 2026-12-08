@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://brunch9.kr/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -41,6 +41,20 @@
     <image:image>
       <image:loc>https://brunch9.kr/game2/img/lv2-b.jpg</image:loc>
       <image:title>브런치나인 틀린그림찾기 — 매장 사진에서 다른 곳 5곳 찾기</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://brunch9.kr/game3/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://brunch9.kr/game3/img/lv3.jpg</image:loc>
+      <image:title>브런치나인 사진 퍼즐맞추기 — 조각을 맞추면 즉시 할인 복권</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://brunch9.kr/game3/img/lv1.jpg</image:loc>
+      <image:title>브런치나인 크리스마스 패밀리 퍼즐</image:title>
     </image:image>
   </url>
 </urlset>
