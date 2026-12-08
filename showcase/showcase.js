@@ -100,8 +100,7 @@
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'rail-item';
-      b.setAttribute('role', 'tab');
-      b.setAttribute('aria-selected', 'false');
+      b.setAttribute('aria-current', 'false');
       b.dataset.index = i;
       b.innerHTML =
         '<span class="r-thumb"><img loading="lazy" decoding="async" alt="" width="44" height="44"></span>' +
@@ -121,7 +120,7 @@
     var ticks = el.ticks.children;
     items.forEach(function (it, i) {
       var row = rows[i];
-      row.setAttribute('aria-selected', i === state.index ? 'true' : 'false');
+      row.setAttribute('aria-current', i === state.index ? 'true' : 'false');
       row.querySelector('.r-thumb img').src = it.thumb;
       row.querySelector('.r-name').textContent = it.name[lang];
       row.querySelector('.r-en').textContent = it.name.en;
@@ -254,6 +253,8 @@
       state.animating = false;
     }
     state.animating = true;
+    state.gen = (state.gen || 0) + 1;
+    var gen = state.gen;
 
     var prevIndex = state.index;
     state.index = nextIndex;
@@ -296,6 +297,7 @@
     var p2 = animate(el.imgA, outFrames, { duration: reduce ? 1 : 520, easing: 'cubic-bezier(.4,0,.2,1)' });
 
     Promise.all([p1, p2]).then(function () {
+      if (gen !== state.gen) return;   // 더 새로운 전환이 시작됐으면 이 결과는 버린다
       commitImage();
       state.animating = false;
     });
@@ -444,6 +446,14 @@
   paintText();
   paintRail();
   paintUI();
+
+  /* 주소 해시로 들어오거나 해시가 바뀌면 그 메뉴로 */
+  window.addEventListener('hashchange', function () {
+    var id = (location.hash || '').replace('#', '');
+    if (!id) return;
+    var i = items.findIndex(function (it) { return it.id === id; });
+    if (i > -1 && i !== state.index) move(i, i > state.index ? 1 : -1, true);
+  });
 
   /* 다음 이미지 미리 받기 */
   window.addEventListener('load', function () {
