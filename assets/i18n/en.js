@@ -22,10 +22,17 @@ window.B9_DICT.en = {
   "hs.text": "Winter-only Lucky Match game &amp; instant discount tickets",
   "hs.link": "Play the game",
 
+  /* signature showcase */
+  "sigbanner.aria": "Open the signature menu showcase",
+  "sigbanner.title": "Five plates, one screen",
+  "sigbanner.desc": "Crème brûlée French toast, truffle mushroom gnocchi and more — swipe through our signature plates.",
+  "sigbanner.cta": "Take a look",
+
   /* nav */
   "nav.story": "Our Story",
   "nav.friends": "Friends",
   "nav.menu": "Menu",
+  "nav.signature": "Signature",
   "nav.space": "Space",
   "nav.news": "News",
   "nav.game": "Game",
