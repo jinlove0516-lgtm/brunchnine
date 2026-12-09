@@ -39,6 +39,8 @@
     railTitle: document.getElementById('railTitle'),    ticks: document.getElementById('ticks'),
     prev: document.getElementById('prev'),
     next: document.getElementById('next'),
+    navPrev: document.getElementById('navPrev'),
+    navNext: document.getElementById('navNext'),
     hintScroll: document.getElementById('hintScroll'),
     hintKey: document.getElementById('hintKey'),
     ctaReserve: document.getElementById('ctaReserve'),
@@ -106,7 +108,10 @@
         '<span class="r-thumb"><img loading="lazy" decoding="async" alt="" width="44" height="44"></span>' +
         '<span class="r-txt"><span class="r-name"></span><span class="r-en"></span></span>' +
         '<span class="r-price"></span>';
-      b.addEventListener('click', function () { move(i, i > state.index ? 1 : -1, true); });
+      b.addEventListener('click', function () {
+        move(i, i > state.index ? 1 : -1, true);
+        scheduleAutoplay(AUTOPLAY_PAUSE_MS);
+      });
       el.railList.appendChild(b);
 
       var tick = document.createElement('span');
@@ -210,6 +215,8 @@
     el.mMenu.textContent = t('menuAll');
     el.prev.setAttribute('aria-label', ARIA[lang].prev);
     el.next.setAttribute('aria-label', ARIA[lang].next);
+    if (el.navPrev) el.navPrev.setAttribute('aria-label', ARIA[lang].prev);
+    if (el.navNext) el.navNext.setAttribute('aria-label', ARIA[lang].next);
     stage.setAttribute('aria-label', ARIA[lang].region);
     Array.prototype.forEach.call(document.querySelectorAll('[data-label]'), function (a) {
       var k = a.getAttribute('data-label');
@@ -243,7 +250,7 @@
     if (typeof to !== 'number') return;
     var n = items.length;
     var nextIndex = absolute ? Math.max(0, Math.min(n - 1, to)) : (state.index + to + n) % n;
-    if (nextIndex === state.index) return;
+    if (nextIndex === state.index) { scheduleAutoplay(); return; }
     // 진행 중인 전환이 있으면 지금 상태로 즉시 마무리하고 새 전환을 시작한다
     if (state.animating) {
       [el.imgA, el.imgB].forEach(function (node) {
@@ -314,9 +321,33 @@
       index: state.index + 1,
       lang: lang
     });
+
+    scheduleAutoplay();
   }
 
   function step(d) { move(d, d); }
+
+  /* ---------- 자동 전환 ---------- */
+  var AUTOPLAY_MS = 4800;        // 자동 전환 간격
+  var AUTOPLAY_PAUSE_MS = 9000;  // 사용자가 직접 넘긴 뒤 잠시 쉬는 시간
+  var autoplayTimer = null;
+
+  function stopAutoplay() {
+    if (autoplayTimer) { clearTimeout(autoplayTimer); autoplayTimer = null; }
+  }
+
+  function scheduleAutoplay(delay) {
+    stopAutoplay();
+    if (reduce || document.hidden) return;
+    autoplayTimer = setTimeout(function () {
+      autoplayTimer = null;
+      if (document.hidden) return;
+      move(1, 1);
+    }, typeof delay === 'number' ? delay : AUTOPLAY_MS);
+  }
+
+  // 사용자가 직접 넘기면 자동 전환 타이머를 한 박자 쉬게 다시 건다
+  function userStep(d) { step(d); scheduleAutoplay(AUTOPLAY_PAUSE_MS); }
 
   /* ---------- 입력 ---------- */
   var wheelLock = 0, acc = 0;
@@ -327,19 +358,21 @@
     if (now < wheelLock) return;
     acc += e.deltaY;
     if (Math.abs(acc) > 28) {
-      step(acc > 0 ? 1 : -1);
+      userStep(acc > 0 ? 1 : -1);
       acc = 0;
       wheelLock = now + 820;
     }
   }, { passive: false });
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); step(1); }
-    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); step(-1); }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); userStep(1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); userStep(-1); }
   });
 
-  el.prev.addEventListener('click', function () { step(-1); });
-  el.next.addEventListener('click', function () { step(1); });
+  el.prev.addEventListener('click', function () { userStep(-1); });
+  el.next.addEventListener('click', function () { userStep(1); });
+  if (el.navPrev) el.navPrev.addEventListener('click', function () { userStep(-1); });
+  if (el.navNext) el.navNext.addEventListener('click', function () { userStep(1); });
 
   /* 터치 스와이프 */
   var touch = null;
@@ -356,7 +389,7 @@
     var dt = Date.now() - touch.time;
     touch = null;
     if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.4 && dt < 700) {
-      step(dx < 0 ? 1 : -1);
+      userStep(dx < 0 ? 1 : -1);
     }
   }, { passive: true });
 
@@ -365,6 +398,7 @@
   var dish = document.getElementById('dish');
   dish.addEventListener('pointerdown', function (e) {
     if (e.pointerType !== 'mouse') return;
+    if (e.target.closest && e.target.closest('.dish-nav')) return;
     drag = { x: e.clientX, moved: 0 };
     dish.setPointerCapture && dish.setPointerCapture(e.pointerId);
   });
@@ -383,7 +417,7 @@
     if (Math.abs(dx) > 80) {
       el.imgA.style.transform = 'none';
       el.imgA.style.opacity = '1';
-      step(dx < 0 ? 1 : -1);
+      userStep(dx < 0 ? 1 : -1);
     } else {
       animate(el.imgA, [{ transform: el.imgA.style.transform, opacity: el.imgA.style.opacity }, { transform: 'none', opacity: 1 }],
         { duration: 320, easing: 'cubic-bezier(.16,1,.3,1)' });
@@ -463,6 +497,12 @@
         im.src = it.img;
       });
     }, 600);
+  });
+
+  /* 자동 전환 시작 · 탭을 벗어나면 멈추고 돌아오면 다시 */
+  scheduleAutoplay(AUTOPLAY_MS);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stopAutoplay(); else scheduleAutoplay(AUTOPLAY_MS);
   });
 
   emit('showcase_view', { item_id: first.id, lang: lang });

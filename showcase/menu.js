@@ -16,11 +16,11 @@ window.B9_SHOWCASE = {
   "fr": "Cinq assiettes signature"
  },
  "hintScroll": {
-  "ko": "스크롤 · 스와이프로 넘기기",
-  "en": "Scroll or swipe to explore",
-  "ja": "スクロール・スワイプで切り替え",
-  "zh": "滚动或滑动切换",
-  "fr": "Défilez ou balayez"
+  "ko": "자동으로 넘어가요 · 좌우로 넘겨 보세요",
+  "en": "Auto-advancing · swipe or tap the arrows",
+  "ja": "自動で切り替わります · 左右にスワイプ",
+  "zh": "自动切换 · 左右滑动查看",
+  "fr": "Défilement auto · balayez ou touchez les flèches"
  },
  "hintKey": {
   "ko": "← → 키로도 넘길 수 있어요",
@@ -104,11 +104,11 @@ window.B9_SHOWCASE = {
    "fr": "Assiettes brunch"
   },
   "desc": {
-   "ko": "디저트 방식의 프렌치 토스트. 둘세 데 레체 소스를 따로 곁들입니다.",
-   "en": "Dessert-style French toast with dulce de leche on the side: honey-butter bread filled with dulce de leche and finished with a crisp layer of torched sugar, served with truffle compote, lemon curd cream, matcha butter, Earl Grey cream, whipped cream, caramelized banana and seasonal fruit.",
-   "ja": "デザートスタイルのフレンチトースト。ドゥルセデレチェソースを別添え。はちみつバターパンにドゥルセデレチェを詰め、砂糖を炙ってパリッと砕けるブリュレに仕上げました。トリュフコンポート、レモンカードクリーム、抹茶バター、アールグレイクリーム、生クリーム、バナナブリュレ、季節のフルーツを添えています。",
-   "zh": "甜点风格法式吐司，另附焦糖牛奶酱。蜂蜜黄油面包内填焦糖牛奶酱，表面撒糖炙烤出脆壳，配松露果酱、柠檬凝乳奶油、抹茶黄油、伯爵奶油、鲜奶油、焦糖香蕉与当季水果。",
-   "fr": "Un french toast façon dessert, avec la sauce dulce de leche servie à part."
+   "ko": "디저트 방식의 프렌치 토스트. 직접 만든 크렘브륄레 크림을 곁들입니다.",
+   "en": "Dessert-style French toast with house-made crème brûlée cream, torched sugar for a crisp crackle, served with seasonal fruit and truffle compote.",
+   "ja": "デザートスタイルのフレンチトースト。手作りのクレームブリュレクリームに砂糖を炙り、季節のフルーツとトリュフコンポートを添えています。",
+   "zh": "甜点风格法式吐司，配自制焦糖布蕾奶油、炙烤砂糖、当季水果与松露果酱。",
+   "fr": "Un french toast façon dessert, avec une crème brûlée maison, du sucre caramélisé, des fruits de saison et une compotée de truffe."
   },
   "serves": {
    "ko": "1인",

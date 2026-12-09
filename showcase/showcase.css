@@ -235,12 +235,17 @@ button{ font-family:inherit; }
 .btn-ghost:hover{ background:rgba(255,255,255,.14); }
 
 /* ---------- DISH ---------- */
-.dish{
+/* 접시는 떠다니고, 좌우 넘김 버튼은 그 자리에 고정되도록 감싸는 틀 */
+.dish-wrap{
   grid-column:2; grid-row:2;
   align-self:center; justify-self:center;
-  position:relative; z-index:3;
+  position:relative;
   width:min(47vw, 60vh, 660px);
   aspect-ratio:1/1;
+}
+.dish{
+  position:relative; z-index:3;
+  width:100%; height:100%;
   margin:0;
   animation:float 9s ease-in-out infinite;
   will-change:transform;
@@ -284,6 +289,43 @@ button{ font-family:inherit; }
 .d2{ width:26px; height:26px; right:6%; top:14%; opacity:.35; }
 .d3{ width:5px; height:5px; right:14%; bottom:20%; background:currentColor; border:0; opacity:.5; }
 .d4{ width:15px; height:15px; left:14%; bottom:12%; opacity:.32; }
+
+/* 접시 좌우 넘김 버튼 — 옆으로 넘길 수 있음을 한눈에 */
+.dish-nav{
+  position:absolute; top:50%; z-index:4;
+  width:46px; height:46px; margin-top:-23px;
+  display:grid; place-items:center;
+  border-radius:50%;
+  border:1px solid rgba(51,41,31,.18);
+  background:rgba(255,251,242,.94);
+  -webkit-backdrop-filter:blur(10px) saturate(1.1);
+  backdrop-filter:blur(10px) saturate(1.1);
+  color:var(--bg2);
+  font-family:var(--display); font-weight:600;
+  font-size:27px; line-height:1;
+  cursor:pointer;
+  touch-action:manipulation;
+  box-shadow:0 6px 14px -6px rgba(20,10,2,.55), 0 18px 30px -22px rgba(20,10,2,.7), inset 0 1px 0 rgba(255,255,255,.9);
+  transition:transform .28s var(--ease), background .28s var(--ease), opacity .28s;
+}
+.dish-nav span{ display:block; transform:translateY(-2px); }
+.dish-nav:hover{ transform:scale(1.07); background:#FFFDF8; }
+.dish-nav:active{ transform:scale(.95); }
+.dish-nav:focus-visible{ outline:2px solid var(--ink); outline-offset:3px; }
+.dish-nav-prev{ left:0; }
+.dish-nav-next{ right:0; }
+
+/* 처음 몇 초만 살짝 흔들어 ‘넘길 수 있다’를 알린다 */
+.dish-nav-prev span{ animation:chev-nudge-left 2.4s var(--ease) 1.4s 3; }
+.dish-nav-next span{ animation:chev-nudge-right 2.4s var(--ease) 1.4s 3; }
+@keyframes chev-nudge-left{
+  0%, 72%, 100%{ transform:translate(0,-2px); }
+  84%{ transform:translate(-5px,-2px); }
+}
+@keyframes chev-nudge-right{
+  0%, 72%, 100%{ transform:translate(0,-2px); }
+  84%{ transform:translate(5px,-2px); }
+}
 
 /* ---------- RAIL ---------- */
 .rail{
@@ -421,7 +463,7 @@ button{ font-family:inherit; }
     opacity:.12;
   }
 
-  .dish{
+  .dish-wrap{
     order:2;
     width:min(84vw, 380px);
     margin:clamp(2px,1.4vh,14px) auto 0;
@@ -474,7 +516,16 @@ button{ font-family:inherit; }
   .rail-item[aria-current="true"]{ box-shadow:0 12px 24px -14px rgba(0,0,0,.8); }
   .rail-foot{ display:none; }
 
-  .hint{ order:5; justify-content:center; margin:12px 0 0; font-size:9.5px; gap:10px; }
+  .dish-nav{ width:42px; height:42px; margin-top:-21px; font-size:24px; }
+  .dish-nav-prev{ left:2px; }
+  .dish-nav-next{ right:2px; }
+
+  .hint{
+    order:5; justify-content:flex-start; align-items:center;
+    margin:12px 0 0; padding:0 18px; font-size:10px; gap:10px;
+    letter-spacing:.06em;
+  }
+  #hintScroll{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .hint-key{ display:none; }
   .hint-counter{
     display:inline-block; margin-left:auto; font-weight:500;
@@ -495,5 +546,6 @@ button{ font-family:inherit; }
 
 @media (prefers-reduced-motion:reduce){
   .dish{ animation:none; }
+  .dish-nav-prev span, .dish-nav-next span{ animation:none; }
   .bg-layer, .watermark, .wm-line, .rail-item, .top-cta{ transition-duration:.01ms; }
 }
