@@ -558,8 +558,22 @@ input:focus,textarea:focus,select:focus{border-color:rgba(216,178,106,.55);backg
         '<div style="font-family:\'Bodoni Moda\',serif;font-size:36px;color:var(--gold)">' + num(j.balance) + 'P</div>' +
         '<div class="note" style="margin:8px 0 14px">누적 적립 ' + num(j.total_earned) + 'P · 사용 ' + num(j.total_used) + 'P</div>' +
         '<ul class="ledger" style="text-align:left">' + (rows || '<li style="justify-content:center">내역 없음</li>') + '</ul>' +
-        '<button class="btn ghost" data-close="1" style="margin-top:16px">닫기</button>');
+        '<div style="display:flex;gap:8px;margin-top:14px">' +
+          '<button class="btn ghost" data-close="1" style="flex:1">닫기</button>' +
+          '<button class="btn danger" data-del="' + j.phone + '" style="flex:1">회원 삭제</button>' +
+        '</div>');
     });
+  }
+
+  function deleteMember(phone, force){
+    api('/api/admin/delete-member', {admin:true, body:{phone:phone, force:!!force}}).then(function(j){
+      if(!j.ok){
+        if(j.code === 'balance'){ toast(j.error, true); $('#sheet [data-del]').textContent = '그래도 삭제'; $('#sheet [data-del]').dataset.force = '1'; return; }
+        fail(j); return;
+      }
+      toast('회원을 삭제했습니다.');
+      closeSheet(); loadMembers(''); loadDash();
+    }).catch(function(){ toast('삭제에 실패했습니다.', true); });
   }
 
   function voidTxn(id){
@@ -705,6 +719,7 @@ input:focus,textarea:focus,select:focus{border-color:rgba(216,178,106,.55);backg
   document.addEventListener('click', function(e){
     var t = e.target;
     if(t.dataset && t.dataset.void){ voidTxn(Number(t.dataset.void)); return; }
+    if(t.dataset && t.dataset.del){ deleteMember(t.dataset.del, !!t.dataset.force); return; }
     if(t.dataset && t.dataset.close){ closeSheet(); return; }
     if(t === $('#overlay')) closeSheet();
   });
