@@ -196,7 +196,7 @@ input.target{border-color:rgba(216,178,106,.55);background:rgba(216,178,106,.06)
 .keys button.fn{font-size:14px;color:var(--gold);background:rgba(216,178,106,.08);border-color:rgba(216,178,106,.22)}
 .keys button.wide{grid-column:span 2}
 @media(min-width:700px){
-  .two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(206px,272px);gap:14px;align-items:start}
+  .two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(185px,248px);gap:12px;align-items:start}
   .two-col>*{min-width:0}
   .padcard{margin-top:0;position:sticky;top:8px}
   .keys button{height:52px;font-size:21px}
@@ -221,8 +221,9 @@ body.is-admin .mbtn .m1{font-size:11px}
 body.is-admin .mbtn .m2{font-size:11.5px;margin-top:3px}
 body.is-admin .note{font-size:11.5px}
 body.is-admin .section{margin-top:14px}
-body.is-admin .padcard{padding:10px}
+body.is-admin .padcard{padding:9px 8px}
 body.is-admin .padtargets{margin-bottom:8px}
+body.is-admin .wrap.wide{padding-left:18px;padding-right:32px}
 @media(min-width:700px) and (max-height:800px){
   body.is-admin .wrap.wide{padding-top:10px}
   body.is-admin .keys button{height:46px;font-size:20px}
@@ -259,6 +260,9 @@ body.is-admin .padtargets{margin-bottom:8px}
 .benefits .bt span{font-size:11.5px;color:var(--muted)}
 .benefits .bv{font-family:'DM Serif Display',serif;font-size:20px;color:var(--gold)}
 .padside .foot{margin-top:20px;font-size:11.5px;color:#5f756c;line-height:1.7}
+.padbrand{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-bottom:14px}
+.padlogo{display:block;height:clamp(44px,11dvh,84px);width:auto}
+.padbranch{font-family:'Bodoni Moda',serif;letter-spacing:.32em;color:var(--gold);font-size:13px;text-transform:uppercase}
 .padmain{flex:1;display:flex;flex-direction:column;justify-content:center;padding:26px 26px calc(26px + var(--safe));max-width:560px;margin:0 auto;width:100%}
 .padlabel{font-size:11.5px;letter-spacing:.18em;color:var(--gold-dim);text-transform:uppercase;text-align:center;margin-bottom:6px}
 .padnum{font-family:'DM Serif Display',serif;font-size:clamp(26px,4.2vw,40px);text-align:center;letter-spacing:.06em;
@@ -290,8 +294,8 @@ body.is-admin .padtargets{margin-bottom:8px}
   .keys-pad button{height:clamp(46px,6.4vh,64px)}
 }
 
-/* ---------- 가로(태블릿·공기계): 주소창까지 포함한 실제 높이(dvh)에 맞춰 컴팩트 ---------- */
-@media (orientation:landscape){
+/* ---------- 가로(작은 공기계): 주소창까지 포함한 실제 높이(dvh)에 맞춰 컴팩트 ---------- */
+@media (orientation:landscape) and (max-width:719.98px){
   .padwrap{min-height:100vh;min-height:100dvh}
   .padside{padding:clamp(12px,2.4dvh,28px) clamp(16px,2.2vw,30px)}
   .padside h1{font-size:clamp(18px,2.3vw,23px);line-height:1.25;margin:0 0 6px}
@@ -313,6 +317,124 @@ body.is-admin .padtargets{margin-bottom:8px}
   .padfoot{margin-top:clamp(3px,0.9dvh,9px);font-size:11px}
   .pad-foot-note{margin-top:clamp(3px,0.9dvh,9px);font-size:10.5px;line-height:1.45}
 }
+
+/* ---------- 가로 태블릿(?pad=1 손님용): 화면 끝까지 꽉 채우는 대형 적립 화면 ---------- */
+@media (orientation:landscape) and (min-width:720px){
+  html{height:100%}
+  body.is-pad{height:100%;overflow:hidden;overscroll-behavior:none}
+  .padwrap{width:100%;height:100vh;height:100dvh;min-height:0;overflow:hidden;align-items:stretch}
+
+  /* 왼쪽 안내판 — 화면 45%, 세로 높이 전체 사용 */
+  .padside{
+    flex:0 0 45%;max-width:none;min-width:0;overflow:hidden;
+    padding:clamp(16px,3.2dvh,46px) clamp(18px,2.8vw,54px);
+    justify-content:space-between;gap:clamp(6px,1.4dvh,18px);
+  }
+  .padbrand{gap:clamp(3px,.6dvh,8px);margin-bottom:0}
+  .padlogo{height:clamp(46px,min(6.6vw,12.4dvh),100px)}
+  .padbranch{font-size:clamp(12px,min(1vw,1.8dvh),19px);letter-spacing:.3em}
+  .padside h1{font-size:clamp(25px,min(3.05vw,5.1dvh),48px);line-height:1.2;margin:0}
+  .padside .lead{font-size:clamp(12.5px,min(1.05vw,1.9dvh),18px);line-height:1.55;
+    margin:clamp(8px,1.6dvh,16px) 0 0;max-width:36ch}
+  .benefits{flex:1 1 auto;min-height:0;margin-top:clamp(10px,2.2dvh,26px);gap:clamp(6px,1.3dvh,15px)}
+  .benefits li{flex:1 1 0;min-height:0;overflow:hidden;border-radius:clamp(12px,1.4vw,20px);
+    padding:clamp(8px,1.8dvh,22px) clamp(11px,1.4vw,24px);gap:clamp(8px,1.1vw,20px)}
+  .benefits .bi{font-size:clamp(12px,min(.95vw,1.7dvh),18px);padding:clamp(4px,.8dvh,8px) clamp(6px,.7vw,11px);
+    border-radius:10px;letter-spacing:.06em}
+  .benefits .bt b{font-size:clamp(17px,min(1.55vw,2.8dvh),30px);font-weight:700;line-height:1.25}
+  .benefits .bt span{font-size:clamp(12px,min(.95vw,1.75dvh),18px);line-height:1.3;margin-top:2px}
+  .benefits .bv{font-size:clamp(30px,min(3.9vw,6.4dvh),70px);line-height:1;color:var(--gold)}
+  .padside .foot{margin-top:0;font-size:clamp(10.5px,min(.85vw,1.55dvh),15px);line-height:1.45}
+
+  /* 오른쪽 — 번호 표시 · 4×3 키패드 · 적립 버튼이 세로 100% */
+  .padmain{
+    flex:1 1 55%;max-width:none;width:auto;margin:0;min-width:0;justify-content:stretch;
+    padding:clamp(10px,2.2dvh,32px) clamp(14px,1.9vw,38px) calc(clamp(10px,2.2dvh,32px) + var(--safe));
+  }
+  .padlabel{font-size:clamp(13px,min(1vw,1.9dvh),19px);letter-spacing:.22em;margin-bottom:clamp(3px,.7dvh,9px)}
+  .padnum{
+    font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.1;flex:none;min-height:0;
+    padding:0 0 clamp(7px,1.5dvh,18px);margin-bottom:clamp(7px,1.5dvh,18px);
+  }
+  .keys-pad{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(6px,1.2dvh,15px);
+    grid-template-rows:repeat(4,minmax(0,1fr));flex:1 1 auto;min-height:0;
+  }
+  .keys-pad button{height:auto;min-height:0;border-radius:clamp(12px,1.2vw,20px);
+    font-size:clamp(26px,5.1dvh,50px);font-weight:600}
+  .keys-pad button.fn{font-size:clamp(15px,min(1.5vw,2.5dvh),25px);letter-spacing:.05em}
+  .pad-go{
+    flex:none;margin-top:clamp(7px,1.5dvh,18px);min-height:64px;
+    padding:clamp(14px,2dvh,24px) 20px;border-radius:clamp(14px,1.3vw,22px);
+    font-size:clamp(24px,min(2.6vw,4.2dvh),36px);font-weight:800;letter-spacing:.06em;
+  }
+  .padfoot{flex:none;margin-top:clamp(4px,.9dvh,11px);font-size:clamp(12px,min(.9vw,1.7dvh),16px)}
+  .pad-foot-note{flex:none;margin-top:clamp(6px,1.2dvh,14px);font-size:clamp(12.5px,min(1.05vw,2dvh),18px);line-height:1.4}
+}
+/* 아주 낮은 가로 화면(1024×600 등): 보조 안내문을 접어 키패드 높이를 지킨다 */
+@media (orientation:landscape) and (min-width:720px) and (max-height:560px){
+  .pad-foot-note{display:none}
+  .padside .lead{display:none}
+}
+
+/* ---------- 패드 모드 라이트 테마: 화이트/아이보리 바탕 + 브런치나인 청록 ---------- */
+body.is-pad{
+  background:#fafaf8;
+  background-image:radial-gradient(75% 60% at 0% 0%,#edf4f3 0%,rgba(237,244,243,0) 62%),
+                   radial-gradient(70% 55% at 100% 100%,#f4efe4 0%,rgba(244,239,228,0) 60%);
+  color:#17323c;
+}
+body.is-pad::before{display:none}
+
+body.is-pad .padside{
+  background:linear-gradient(165deg,#ffffff 0%,#fbf9f3 50%,#f4f0e5 100%);
+  border-right:1px solid #e7e1d4;
+}
+body.is-pad .padside h1{color:#12303a}
+body.is-pad .padside .lead{color:#5c6f74}
+body.is-pad .padside .lead b{color:#235d6b!important}
+body.is-pad .benefits li{
+  background:#ffffff;border:1px solid #e7e1d4;
+  box-shadow:0 1px 2px rgba(23,50,60,.04),0 12px 26px -22px rgba(23,50,60,.6);
+}
+body.is-pad .benefits .bi{color:#235d6b;border-color:#cfe1e1;background:#eef5f4}
+body.is-pad .benefits .bt b{color:#17323c}
+body.is-pad .benefits .bt span{color:#74868a}
+body.is-pad .benefits .bv{color:#235d6b}
+body.is-pad .padside .foot{color:#8c8578}
+body.is-pad .padbranch{color:#235d6b}
+
+body.is-pad .padmain{background:transparent}
+body.is-pad .padlabel{color:#8b9b9d}
+body.is-pad .padnum{color:#17323c;border-bottom-color:#d6e2e1}
+body.is-pad .padnum .pre{color:#235d6b}
+body.is-pad .padnum .ph{color:#c3d1d2}
+body.is-pad .keys-pad button{
+  background:#ffffff;border:1px solid #e3ded3;color:#17323c;
+  box-shadow:0 1px 0 #fff inset,0 2px 0 #ece7dc,0 14px 24px -20px rgba(23,50,60,.55);
+}
+body.is-pad .keys-pad button:active{background:#e9f2f1;border-color:#bdd6d7;transform:scale(.985)}
+body.is-pad .keys-pad button.fn{color:#235d6b;background:#f3f7f6;border-color:#dce8e7}
+body.is-pad .pad-go{
+  background:linear-gradient(180deg,#2e7381 0%,#235d6b 48%,#1b4d3e 100%);
+  color:#ffffff;border:none;
+  box-shadow:0 12px 26px -16px rgba(27,77,62,.8);
+}
+body.is-pad .pad-go:active{background:linear-gradient(180deg,#255f6d 0%,#1b4d3e 100%)}
+body.is-pad .pad-go[disabled]{opacity:1;box-shadow:none}
+body.is-pad .padfoot{color:#7d8d90}
+body.is-pad .pad-foot-note{color:#9aa5a3}
+
+body.is-pad .toast{background:#ffffff;border-color:#cfe1e1;color:#17323c;box-shadow:0 20px 44px -22px rgba(23,50,60,.5)}
+body.is-pad .toast.err{border-color:#dcb2ab;background:#fdf5f3;color:#7c3b34}
+
+body.is-pad .padok{background:radial-gradient(80% 60% at 50% 40%,rgba(35,93,107,.10),transparent 70%),#fafaf8}
+body.is-pad .padok .ck{border-color:#235d6b;background:#eef5f4;color:#1b4d3e}
+body.is-pad .padok h2{color:#12303a}
+body.is-pad .padok p{color:#5c6f74}
+body.is-pad .padok .q{color:#235d6b}
+body.is-pad .padok .bar{background:#e3e8e5}
+body.is-pad .padok .bar i{background:#235d6b}
 
 /* ---------- toast / modal ---------- */
 .toast{
@@ -392,19 +514,16 @@ body.is-admin .padtargets{margin-bottom:8px}
 <!-- ================= 패드 모드 (태블릿 · 공기계 손님용) ================= -->
 <div class="padwrap hidden" id="v-pad">
   <aside class="padside">
-    <div class="brand left">
-      <div class="mark">9</div>
-      <div>
-        <div class="en">Brunch Nine</div>
-        <div class="ko">마곡 · POINT</div>
-      </div>
-    </div>
+    <header class="padbrand">
+      <img class="padlogo" src="/assets/logo-lockup-teal.png" alt="BRUNCH9 브런치나인" width="692" height="246">
+      <div class="padbranch" id="padBranch">POINT</div>
+    </header>
     <h1>적립 받으실<br>휴대폰 번호를<br>눌러 주세요</h1>
     <p class="lead">번호를 입력하고 <b style="color:var(--gold)">적립</b>을 누르면 카운터로 바로 전달됩니다. 결제를 확인한 직원이 즉시 적립해 드립니다.</p>
     <ul class="benefits">
       <li><span class="bi">CARD</span><span class="bt"><b>카드 결제</b><span>1% 적립</span></span><span class="bv">1%</span></li>
       <li><span class="bi">CASH</span><span class="bt"><b>현금 결제</b><span>2% 적립</span></span><span class="bv">2%</span></li>
-      <li><span class="bi">MIN</span><span class="bt"><b>최소 사용</b><span>3,000P부터</span></span><span class="bv">3천P</span></li>
+      <li><span class="bi">MIN</span><span class="bt"><b>최소 사용</b><span>적립금 사용 기준</span></span><span class="bv">3,000P</span></li>
     </ul>
     <p class="foot" id="padBenefitFoot">1P = 1원 · 적립금은 다음 방문부터 사용하실 수 있습니다.</p>
   </aside>
@@ -419,8 +538,8 @@ body.is-admin .padtargets{margin-bottom:8px}
       <button data-k="clr" class="fn">CLEAR</button><button data-k="0">0</button><button data-k="del" class="fn">⌫</button>
     </div>
     <button id="padGo" class="btn pad-go">적립</button>
+    <p class="pad-foot-note">개인정보 수집·이용에 동의하시면 버튼을 눌러주세요.</p>
     <p class="padfoot" id="padHint">뒤 8자리를 눌러 주세요</p>
-    <p class="pad-foot-note">번호는 적립 목적으로만 사용됩니다.<br>카운터에서 바로 적립해 드립니다.</p>
   </section>
 </div>
 
@@ -539,6 +658,8 @@ body.is-admin .padtargets{margin-bottom:8px}
             <div class="field"><label class="lbl">최소 사용 포인트 (P)</label><input id="setMin" type="number" min="0" step="100"></div>
             <div class="field"><label class="lbl">적립 요청 유효시간 (분)</label><input id="setTtl" type="number" min="1" max="60" step="1"></div>
           </div>
+          <div class="field"><label class="lbl">지점명 (선택)</label><input id="setBranch" type="text" placeholder="마곡" maxlength="12"></div>
+          <p class="note" style="margin:-4px 0 12px">비우면 태블릿 화면에 <b>POINT</b>만 표시됩니다. 입력하면 <b>마곡점 · POINT</b>처럼 표시됩니다. (기본 브런치나인은 비움)
           <div class="field"><label class="lbl">손님 화면에 보이는 안내 문구</label><textarea id="setNotice" rows="2" maxlength="200"></textarea></div>
           <button class="btn" id="setSave">저장</button>
         </div>
@@ -607,7 +728,7 @@ body.is-admin .padtargets{margin-bottom:8px}
   var API = /workers\.dev$/.test(location.hostname) ? '' : 'https://brunch9-points.0516jinlove.workers.dev';
   var $ = function(s,r){ return (r||document).querySelector(s); };
   var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
-  var cfg = {rateCard:1, rateCash:2, minRedeem:3000, queueTtlMin:10, notice:'', shop:'브런치나인'};
+  var cfg = {rateCard:1, rateCash:2, minRedeem:3000, queueTtlMin:10, notice:'', shop:'브런치나인', branch:''};
   function SS(k,v){ try{ if(v===undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k,v); }catch(e){} return null; }
   function SSdel(k){ try{ sessionStorage.removeItem(k); }catch(e){} }
   function LS(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){} return null; }
@@ -687,6 +808,7 @@ body.is-admin .padtargets{margin-bottom:8px}
     if(j.minRedeem !== undefined) cfg.minRedeem = Number(j.minRedeem);
     if(j.queueTtlMin !== undefined) cfg.queueTtlMin = Number(j.queueTtlMin);
     if(j.notice !== undefined) cfg.notice = j.notice || '';
+    if(j.branch !== undefined) cfg.branch = j.branch || '';
     if(j.shop) cfg.shop = j.shop;
   }
   function loadCfg(){
@@ -698,10 +820,16 @@ body.is-admin .padtargets{margin-bottom:8px}
       if(r) r.textContent = '연결이 잠시 원활하지 않습니다. 매장 카운터에 문의해 주세요.';
     });
   }
+  function paintBranch(){
+    var el = $('#padBranch'); if(!el) return;
+    var br = String(cfg.branch || LS('b9branch') || '').trim().replace(/\s*점$/, '');
+    el.textContent = br ? (br + '점 · POINT') : 'POINT';
+  }
   function paintRuleTexts(){
     var r = $('#cRule'); if(r) r.innerHTML = ruleText();
     var pf = $('#padBenefitFoot');
     if(pf) pf.innerHTML = '카드 ' + cfg.rateCard + '% · 현금 ' + cfg.rateCash + '% · 최소 사용 ' + num(cfg.minRedeem) + 'P<br>1P = 1원 · 적립금은 다음 방문부터 사용하실 수 있습니다.';
+    paintBranch();
     var c1 = $('#earnCard .m1'), c2 = $('#earnCash .m1');
     if(c1) c1.textContent = '카드 결제';
     if(c2) c2.textContent = '현금 결제';
@@ -1109,14 +1237,18 @@ body.is-admin .padtargets{margin-bottom:8px}
     $('#setMin').value = cfg.minRedeem;
     $('#setTtl').value = cfg.queueTtlMin;
     $('#setNotice').value = cfg.notice || '';
+    $('#setBranch').value = cfg.branch || LS('b9branch') || '';
   }
   function saveSettings(){
+    var branch = ($('#setBranch').value || '').trim();
+    LS('b9branch', branch); cfg.branch = branch; paintBranch();
     var body = {
       rateCard: Number($('#setRateCard').value),
       rateCash: Number($('#setRateCash').value),
       minRedeem: Number($('#setMin').value),
       queueTtlMin: Number($('#setTtl').value),
-      notice: $('#setNotice').value
+      notice: $('#setNotice').value,
+      branch: branch
     };
     api('/api/admin/settings', {admin:true, body:body}).then(function(j){
       if(!j.ok){ fail(j); return; }
@@ -1234,12 +1366,12 @@ body.is-admin .padtargets{margin-bottom:8px}
     var d = padDigits;
     var a = d.slice(0,4), b = d.slice(4);
     function seg(v, filled){
-      var s = v + '····'.slice(v.length);
+      var s = v + '0000'.slice(v.length);
       return '<span class="' + (filled ? 'num' : 'ph') + '" style="' + (filled ? 'color:var(--cream)' : '') + '">' + s + '</span>';
     }
     el.innerHTML = '<span class="pre">010-</span>' + seg(a, !!a) + '-' + seg(b, !!b);
-    $('#padGo').disabled = d.length !== 8;
-    $('#padGo').style.opacity = d.length === 8 ? 1 : .55;
+    $('#padGo').disabled = false;
+    $('#padGo').style.opacity = '';
     $('#padHint').textContent = d.length === 8 ? '확인 후 적립을 눌러 주세요' : ('뒤 8자리 중 ' + (8 - d.length) + '자리 남았습니다');
   }
   function padKey(k){
@@ -1255,6 +1387,7 @@ body.is-admin .padtargets{margin-bottom:8px}
     padDigits = ''; padBusy = false; paintPad(); closePadOk();
   }
   function padGo(){
+    if(padBusy) return;
     if(padDigits.length !== 8){
       toast('휴대폰 번호 8자리를 모두 눌러 주세요.', true);
       return;
@@ -1412,10 +1545,12 @@ body.is-admin .padtargets{margin-bottom:8px}
   var isPad = /[?&]pad=1/.test(q) || /[?&]pad$/.test(q);
   var isAdmin = /[?&]admin/.test(q);
   $('body').classList.toggle('is-admin', isAdmin);
+  $('body').classList.toggle('is-pad', isPad);
 
   if(isPad){
     $('#v-cust').classList.add('hidden');
     $('#v-pad').classList.remove('hidden');
+    paintBranch();
     loadCfg();
     paintPad();
   } else {
