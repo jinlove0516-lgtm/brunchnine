@@ -8,7 +8,7 @@
 <meta name="description" content="브런치나인 적립금 조회 — 휴대폰 번호로 내 포인트를 확인하세요.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=DM+Serif+Display&display=swap">
 <style>
 :root{
   --bg:#07110e; --bg-2:#0a1712; --card:#0d241c; --card-2:#123027;
@@ -59,9 +59,9 @@ h1{font-size:21px;margin:0 0 6px;letter-spacing:-.01em;font-weight:700}
 .pass .name b{color:var(--cream);font-weight:600;font-size:15px;letter-spacing:.01em;display:block;margin-top:3px}
 .pass .whose{font-size:10.5px;letter-spacing:.22em;color:var(--gold-dim);text-transform:uppercase;padding-top:3px}
 .bal{display:flex;align-items:baseline;gap:6px;margin:16px 0 2px}
-.bal .num{font-family:'Bodoni Moda',serif;font-size:54px;line-height:.94;letter-spacing:-.02em;font-variant-numeric:tabular-nums;
+.bal .num{font-family:'DM Serif Display',serif;font-size:52px;line-height:1;letter-spacing:.005em;font-variant-numeric:tabular-nums;
   background:linear-gradient(180deg,#f7e7c4,#d8b26a 62%,#b08c4e);-webkit-background-clip:text;background-clip:text;color:transparent}
-.bal .p{font-family:'Bodoni Moda',serif;font-size:22px;color:var(--gold);opacity:.9}
+.bal .p{font-family:'DM Serif Display',serif;font-size:22px;color:var(--gold);opacity:.9}
 .pass .hint{font-size:12px;color:var(--muted);margin-top:9px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .pill{border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:11px;color:var(--gold);letter-spacing:.04em}
 .pill.ok{border-color:rgba(63,174,122,.45);color:#8fe0b7;background:rgba(63,174,122,.10)}
@@ -118,7 +118,7 @@ input:focus,textarea:focus,select:focus{border-color:rgba(216,178,106,.55);backg
 .chip{border:1px solid rgba(255,255,255,.11);background:transparent;color:var(--muted);border-radius:999px;padding:8px 13px;font-size:13px;font-family:inherit;cursor:pointer;font-variant-numeric:tabular-nums}
 .chip.on{border-color:rgba(216,178,106,.5);color:var(--gold);background:rgba(216,178,106,.10)}
 .calc{display:flex;justify-content:space-between;align-items:center;background:rgba(216,178,106,.07);border:1px dashed rgba(216,178,106,.3);border-radius:13px;padding:12px 14px;margin-top:12px;font-size:13px;color:var(--muted)}
-.calc b{font-size:19px;color:var(--gold);font-variant-numeric:tabular-nums;font-family:'Bodoni Moda',serif}
+.calc b{font-size:19px;color:var(--gold);font-variant-numeric:tabular-nums;font-family:'DM Serif Display',serif}
 .statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}
 .stat{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:12px 10px;text-align:center}
 .stat .n{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--cream)}
@@ -144,7 +144,7 @@ input:focus,textarea:focus,select:focus{border-color:rgba(216,178,106,.55);backg
 .overlay{position:fixed;inset:0;background:rgba(4,10,8,.74);backdrop-filter:blur(6px);z-index:70;display:none;place-items:center;padding:24px}
 .overlay.on{display:grid}
 .sheet{width:100%;max-width:360px;background:linear-gradient(160deg,#12332a,#0b211a);border:1px solid rgba(216,178,106,.4);border-radius:22px;padding:24px;text-align:center;box-shadow:0 30px 80px -30px #000}
-.sheet .big{font-family:'Bodoni Moda',serif;font-size:44px;color:var(--gold);line-height:1;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.sheet .big{font-family:'DM Serif Display',serif;font-size:42px;color:var(--gold);line-height:1.1;margin:6px 0 4px;font-variant-numeric:tabular-nums}
 .sheet .t1{font-size:13px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
 .sheet .t2{font-size:15px;margin:10px 0 18px;color:var(--cream)}
 .pinpad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}
@@ -285,6 +285,13 @@ input:focus,textarea:focus,select:focus{border-color:rgba(216,178,106,.55);backg
         </div>
 
         <div class="card" style="margin-top:12px">
+          <label class="lbl">손님용 QR코드</label>
+          <p class="note" style="margin:0 0 12px">카운터나 테이블에 놓아 두면 손님이 스캔해서 바로 적립금을 확인합니다.</p>
+          <img src="qr-points.png" alt="brunch9.kr/points QR" style="width:100%;max-width:230px;display:block;border-radius:14px">
+          <p class="note" style="margin:10px 0 0">brunch9.kr/points</p>
+        </div>
+
+        <div class="card" style="margin-top:12px">
           <label class="lbl">회원 전체 내보내기</label>
           <button class="btn dark" id="csvOut">CSV 파일로 저장</button>
         </div>
@@ -389,7 +396,7 @@ input:focus,textarea:focus,select:focus{border-color:rgba(216,178,106,.55);backg
         '<div class="row1"><div class="name">' + (j.name || '고객') + ' 님<b>' + fmtPhone(phone) + '</b></div><div class="whose">Member</div></div>' +
         '<div class="bal"><span class="num">' + num(j.balance) + '</span><span class="p">P</span></div>' +
         '<div class="hint">' + (canUse ? '<span class="pill ok">지금 사용 가능</span>' : '<span class="pill">' + num(Math.max(0, Number(cfg.minRedeem) - j.balance)) + 'P 더 모으면 사용</span>') +
-          '<span>' + ruleText().split('<br>')[0] + '</span></div>' +
+          '<span>결제 금액의 ' + cfg.rate + '% 적립</span></div>' +
         '<div class="rule">누적 적립 ' + num(j.totalEarned) + 'P · 사용 ' + num(j.totalUsed) + 'P · 방문 ' + (j.visits||0) + '회</div>' +
       '</div>' +
       '<div class="section"><h2>이용 내역</h2>' +
