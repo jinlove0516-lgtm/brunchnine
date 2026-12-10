@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>브런치나인 포인트</title>
 <meta name="theme-color" content="#07110e">
-<meta name="description" content="브런치나인 적립금 조회 — 휴대폰 번호로 내 포인트를 확인하세요.">
+<meta name="description" content="브런치나인 적립금 — 카드 1% · 현금 2% 적립, 휴대폰 번호로 바로 확인하세요.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=DM+Serif+Display&display=swap">
@@ -25,6 +25,7 @@ body{
   background-image:radial-gradient(120% 60% at 50% -10%,rgba(216,178,106,.10),transparent 60%),radial-gradient(90% 50% at 100% 100%,rgba(35,110,80,.22),transparent 60%);
   background-attachment:fixed;
   -webkit-font-smoothing:antialiased;
+  overscroll-behavior:none;
 }
 body::before{
   content:""; position:fixed; inset:0; pointer-events:none; opacity:.35; z-index:0;
@@ -32,16 +33,19 @@ body::before{
 }
 .wrap{position:relative;z-index:1;max-width:430px;margin:0 auto;padding:22px 18px calc(34px + var(--safe))}
 @media(min-width:760px){.wrap{max-width:560px;padding-top:38px}}
+.wrap.wide{max-width:1120px}
 
 /* ---------- brand ---------- */
 .brand{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:18px}
 .brand .mark{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-family:'Bodoni Moda',serif;font-size:14px;color:var(--gold)}
 .brand .en{font-family:'Bodoni Moda',serif;letter-spacing:.34em;font-size:13px;color:var(--gold);text-transform:uppercase}
 .brand .ko{font-size:11px;letter-spacing:.18em;color:var(--muted)}
+.brand.left{justify-content:flex-start;margin-bottom:14px}
 
 /* ---------- headings ---------- */
 h1{font-size:21px;margin:0 0 6px;letter-spacing:-.01em;font-weight:700}
 .sub{color:var(--muted);font-size:13.5px;line-height:1.55;margin:0 0 18px}
+.sub b{color:var(--gold);font-weight:700}
 
 /* ---------- pass card ---------- */
 .pass{
@@ -76,6 +80,7 @@ input[type=text],input[type=tel],input[type=number],textarea,select{
 }
 input::placeholder,textarea::placeholder{color:#5f756c}
 input:focus,textarea:focus,select:focus{border-color:rgba(216,178,106,.55);background:rgba(216,178,106,.06)}
+input.target{border-color:rgba(216,178,106,.55);background:rgba(216,178,106,.06)}
 .phone{font-size:20px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
 .btn{
   width:100%;border:none;border-radius:14px;padding:16px;font-size:16px;font-weight:700;font-family:inherit;
@@ -107,31 +112,139 @@ input:focus,textarea:focus,select:focus{border-color:rgba(216,178,106,.55);backg
 .ledger .v.use{color:#e0a29a}
 .ledger .v small{display:block;font-weight:400;font-size:10.5px;color:var(--muted);text-align:right;margin-top:2px}
 .empty{padding:26px 16px;text-align:center;color:var(--muted);font-size:13px;border:1px dashed rgba(255,255,255,.09);border-radius:16px}
+.note{font-size:12px;color:var(--muted);line-height:1.6}
+.card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:15px}
+.divide{height:1px;background:rgba(255,255,255,.07);margin:16px 0}
+
+/* ---------- 적립 요청 상태 ---------- */
+.reqstate{margin-top:16px;border-radius:18px;padding:18px;border:1px solid rgba(63,174,122,.4);background:rgba(63,174,122,.09)}
+.reqstate .t{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:700;color:#a9ecc6}
+.reqstate .t i{width:22px;height:22px;border-radius:50%;background:rgba(63,174,122,.22);display:grid;place-items:center;font-style:normal;font-size:13px;color:#8fe0b7}
+.reqstate .d{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:8px}
+.reqstate .q{font-family:'DM Serif Display',serif;font-size:26px;color:var(--gold);margin-top:10px;font-variant-numeric:tabular-nums}
+.reqstate.wait{border-color:rgba(216,178,106,.4);background:rgba(216,178,106,.08)}
+.reqstate.wait .t{color:var(--gold)}
 
 /* ---------- admin ---------- */
-.adminbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.adminbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .adminbar .tag{font-size:11px;letter-spacing:.2em;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+
+/* 대기열 */
+.qbar{position:sticky;top:0;z-index:20;margin:0 0 14px;padding:12px;border-radius:16px;
+  background:rgba(9,26,21,.92);border:1px solid rgba(216,178,106,.22);backdrop-filter:blur(10px);
+  box-shadow:0 16px 34px -26px #000}
+.qbar.hot{border-color:rgba(216,178,106,.62);box-shadow:0 0 0 1px rgba(216,178,106,.25),0 16px 34px -22px #000}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.qhead b{font-size:12.5px;letter-spacing:.1em;color:var(--gold-dim);text-transform:uppercase;font-weight:600}
+.qcount{font-size:11px;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-variant-numeric:tabular-nums}
+.qcount.on{background:rgba(216,178,106,.18)}
+.qlist{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.qempty{font-size:12px;color:#6f8479}
+.qchip{display:flex;align-items:center;gap:10px;border-radius:13px;padding:10px 12px;cursor:pointer;font-family:inherit;
+  border:1px solid rgba(216,178,106,.5);background:linear-gradient(180deg,rgba(216,178,106,.20),rgba(216,178,106,.08));
+  color:var(--cream);animation:qin .35s ease}
+@keyframes qin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.qchip b{font-size:16px;letter-spacing:.03em;font-variant-numeric:tabular-nums}
+.qchip s{text-decoration:none;font-size:11px;color:var(--gold-dim)}
+.qchip em{font-style:normal;font-size:11px;font-weight:700;color:#241a08;background:var(--gold);border-radius:8px;padding:4px 9px}
+.qfresh{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(216,178,106,.35)}50%{box-shadow:0 0 0 6px rgba(216,178,106,0)}}
+.qclear{border:none;background:none;color:#6f8479;font-family:inherit;font-size:11px;cursor:pointer;text-decoration:underline dotted}
+
 .tabs{display:flex;gap:4px;background:rgba(255,255,255,.05);border-radius:13px;padding:4px;margin-bottom:18px}
 .tabs button{flex:1;border:none;background:transparent;color:var(--muted);font-family:inherit;font-size:13.5px;font-weight:600;padding:10px 4px;border-radius:10px;cursor:pointer;transition:.15s}
 .tabs button.on{background:rgba(216,178,106,.14);color:var(--gold);box-shadow:inset 0 0 0 1px rgba(216,178,106,.25)}
 .chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
 .chip{border:1px solid rgba(255,255,255,.11);background:transparent;color:var(--muted);border-radius:999px;padding:8px 13px;font-size:13px;font-family:inherit;cursor:pointer;font-variant-numeric:tabular-nums}
 .chip.on{border-color:rgba(216,178,106,.5);color:var(--gold);background:rgba(216,178,106,.10)}
-.calc{display:flex;justify-content:space-between;align-items:center;background:rgba(216,178,106,.07);border:1px dashed rgba(216,178,106,.3);border-radius:13px;padding:12px 14px;margin-top:12px;font-size:13px;color:var(--muted)}
-.calc b{font-size:19px;color:var(--gold);font-variant-numeric:tabular-nums;font-family:'DM Serif Display',serif}
-.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}
-.stat{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:12px 10px;text-align:center}
-.stat .n{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--cream)}
-.stat .l{font-size:10.5px;color:var(--muted);margin-top:4px;letter-spacing:.02em}
+.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:6px}
+@media(max-width:520px){.statgrid{grid-template-columns:repeat(2,1fr)}}
+.stat{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:11px 8px;text-align:center}
+.stat .n{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--cream)}
+.stat .l{font-size:10px;color:var(--muted);margin-top:4px;letter-spacing:.02em}
 .memrow{display:flex;align-items:center;gap:11px;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.05);cursor:pointer}
 .memrow:last-child{border-bottom:none}
 .memrow .nm{flex:1;min-width:0}
 .memrow .nm b{font-size:14px;font-weight:600;display:block}
 .memrow .nm span{font-size:11.5px;color:var(--muted)}
 .memrow .b{font-variant-numeric:tabular-nums;color:var(--gold);font-size:14px;font-weight:600}
-.note{font-size:12px;color:var(--muted);line-height:1.6}
-.card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:15px}
-.divide{height:1px;background:rgba(255,255,255,.07);margin:16px 0}
+
+/* 좌우 2컬럼 (데스크톱) */
+.two-col{display:block}
+.padcard{margin-top:14px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:12px}
+.padtargets{display:flex;gap:6px;background:rgba(0,0,0,.25);border-radius:11px;padding:3px;margin-bottom:10px}
+.padtargets button{flex:1;border:none;background:transparent;color:var(--muted);font-family:inherit;font-size:12px;font-weight:600;padding:8px 4px;border-radius:9px;cursor:pointer}
+.padtargets button.on{background:rgba(216,178,106,.16);color:var(--gold)}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.keys button{border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.05);color:var(--cream);
+  font-family:inherit;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;border-radius:12px;
+  padding:0;height:58px;cursor:pointer;transition:.1s;user-select:none}
+.keys button:active{background:rgba(216,178,106,.26);transform:scale(.97)}
+.keys button.fn{font-size:14px;color:var(--gold);background:rgba(216,178,106,.08);border-color:rgba(216,178,106,.22)}
+.keys button.wide{grid-column:span 2}
+@media(min-width:900px){
+  .two-col{display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:16px;align-items:start}
+  .padcard{margin-top:0;position:sticky;top:8px}
+  .keys button{height:52px;font-size:21px}
+}
+
+/* 적립 방식 큰 버튼 */
+.methods{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.mbtn{position:relative;border-radius:16px;padding:14px 14px 13px;cursor:pointer;font-family:inherit;text-align:left;transition:.12s;
+  border:1px solid rgba(216,178,106,.35);color:var(--cream)}
+.mbtn:active{transform:translateY(1px)}
+.mbtn.card{background:linear-gradient(160deg,#17463a,#0f2e25)}
+.mbtn.cash{background:linear-gradient(160deg,#4a3a17,#2a2210);border-color:rgba(216,178,106,.55)}
+.mbtn .m1{display:block;font-size:11.5px;letter-spacing:.06em;color:var(--muted)}
+.mbtn b{display:block;font-family:'DM Serif Display',serif;font-size:23px;line-height:1.15;margin-top:2px;
+  background:linear-gradient(180deg,#f7e7c4,#d8b26a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mbtn .m2{display:block;font-size:12px;color:#8fe0b7;margin-top:5px;font-variant-numeric:tabular-nums}
+.mbtn[disabled]{opacity:.55}
+
+/* ---------- pad mode (손님용 태블릿 / 공기계) ---------- */
+.padwrap{position:relative;z-index:1;display:flex;min-height:100vh;min-height:100dvh}
+.padside{flex:0 0 40%;max-width:470px;padding:34px 32px;display:flex;flex-direction:column;justify-content:center;
+  border-right:1px solid rgba(216,178,106,.16);background:linear-gradient(180deg,rgba(18,51,42,.55),rgba(7,17,14,0))}
+.padside h1{font-size:26px;line-height:1.28;margin:0 0 8px}
+.padside .lead{font-size:13.5px;color:var(--muted);line-height:1.6;margin:0 0 20px}
+.benefits{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.benefits li{display:flex;align-items:center;gap:12px;border:1px solid rgba(216,178,106,.2);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.03)}
+.benefits .bi{font-family:'Bodoni Moda',serif;font-size:13px;color:var(--gold);border:1px solid rgba(216,178,106,.3);border-radius:10px;padding:4px 8px;flex:none}
+.benefits .bt{flex:1;min-width:0}
+.benefits .bt b{display:block;font-size:13.5px;font-weight:600}
+.benefits .bt span{font-size:11.5px;color:var(--muted)}
+.benefits .bv{font-family:'DM Serif Display',serif;font-size:20px;color:var(--gold)}
+.padside .foot{margin-top:20px;font-size:11.5px;color:#5f756c;line-height:1.7}
+.padmain{flex:1;display:flex;flex-direction:column;justify-content:center;padding:26px 26px calc(26px + var(--safe));max-width:560px;margin:0 auto;width:100%}
+.padlabel{font-size:11.5px;letter-spacing:.18em;color:var(--gold-dim);text-transform:uppercase;text-align:center;margin-bottom:6px}
+.padnum{font-family:'DM Serif Display',serif;font-size:clamp(26px,4.2vw,40px);text-align:center;letter-spacing:.06em;
+  font-variant-numeric:tabular-nums;color:var(--cream);padding:10px 0 14px;border-bottom:1px dashed rgba(216,178,106,.3);margin-bottom:16px;
+  min-height:1.6em;white-space:nowrap;overflow:hidden}
+.padnum .pre{color:var(--gold)}
+.padnum .ph{color:#3f5348}
+.keys-pad{grid-template-columns:repeat(3,1fr);gap:9px}
+.keys-pad button{height:clamp(52px,7.2vh,74px);font-size:clamp(20px,2.4vh,26px)}
+.keys-pad button.fn{font-size:14px}
+.pad-go{margin-top:14px;padding:20px;font-size:19px;letter-spacing:.04em}
+.padfoot{text-align:center;font-size:12px;color:var(--muted);margin-top:12px}
+.pad-foot-note{font-size:11.5px;color:#5f756c;text-align:center;margin-top:14px;line-height:1.6}
+.padside-link{position:absolute;right:14px;bottom:10px;font-size:11px;color:#4f6459;text-decoration:none;z-index:2}
+
+@media (orientation:portrait){
+  .padwrap{flex-direction:column}
+  .padside{flex:none;max-width:none;border-right:none;border-bottom:1px solid rgba(216,178,106,.16);padding:22px 20px 16px;justify-content:flex-start;background:linear-gradient(180deg,rgba(18,51,42,.5),rgba(7,17,14,0))}
+  .padside h1{font-size:21px}
+  .padside .lead{display:none}
+  .benefits{flex-direction:row;gap:7px;flex-wrap:wrap}
+  .benefits li{flex:1 1 30%;padding:9px 10px;gap:7px;flex-direction:column;align-items:flex-start}
+  .benefits .bt b{font-size:11.5px}
+  .benefits .bt span{font-size:10px}
+  .benefits .bv{display:none}
+  .padside .foot{display:none}
+  .padmain{padding:16px 18px calc(16px + var(--safe));justify-content:flex-start}
+  .padnum{padding:6px 0 10px;margin-bottom:12px}
+  .keys-pad button{height:clamp(46px,6.4vh,64px)}
+}
 
 /* ---------- toast / modal ---------- */
 .toast{
@@ -156,10 +269,25 @@ input:focus,textarea:focus,select:focus{border-color:rgba(216,178,106,.55);backg
 .foot{text-align:center;margin-top:26px;font-size:11.5px;color:#4f6459;line-height:1.8}
 .foot a{color:#7f938a;text-decoration:none;border-bottom:1px dotted #4f6459;cursor:pointer}
 .hidden{display:none!important}
+
+/* 패드 완료 화면 */
+.padok{position:fixed;inset:0;z-index:80;display:none;place-items:center;text-align:center;padding:30px;
+  background:radial-gradient(80% 60% at 50% 40%,rgba(63,174,122,.20),transparent 70%),#07110e}
+.padok.on{display:grid}
+.padok .ck{width:96px;height:96px;border-radius:50%;margin:0 auto 22px;display:grid;place-items:center;
+  border:2px solid rgba(63,174,122,.6);background:rgba(63,174,122,.12);font-size:44px;color:#8fe0b7}
+.padok h2{font-size:clamp(22px,3.4vw,32px);margin:0 0 10px}
+.padok p{font-size:14px;color:var(--muted);line-height:1.7;margin:0 0 6px}
+.padok .q{font-family:'DM Serif Display',serif;font-size:22px;color:var(--gold);margin:14px 0 4px;font-variant-numeric:tabular-nums}
+.padok .bar{width:min(320px,70vw);height:3px;border-radius:2px;background:rgba(255,255,255,.12);margin:26px auto 0;overflow:hidden}
+.padok .bar i{display:block;height:100%;width:100%;background:var(--gold);transform-origin:left;animation:drain 2s linear forwards}
+@keyframes drain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 </style>
 </head>
 <body>
-<div class="wrap">
+
+<!-- ================= 손님 모드 ================= -->
+<div class="wrap" id="v-cust">
   <div class="brand">
     <div class="mark">9</div>
     <div>
@@ -168,16 +296,18 @@ input:focus,textarea:focus,select:focus{border-color:rgba(216,178,106,.55);backg
     </div>
   </div>
 
-  <!-- ================= 손님 모드 ================= -->
-  <main id="cust">
+  <main>
     <h1>내 적립금</h1>
-    <p class="sub">결제하실 때 남긴 휴대폰 번호를 입력해 주세요.<br>적립 내역과 사용 가능한 포인트를 바로 확인하실 수 있습니다.</p>
+    <p class="sub">카드 결제 <b>1%</b> · 현금 결제 <b>2%</b> 적립.<br>결제하실 때 휴대폰 번호를 남기시면 다음 방문부터 쌓입니다.</p>
 
     <div class="field">
       <input id="cPhone" class="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13">
     </div>
-    <button id="cGo" class="btn">적립금 조회</button>
+    <button id="cReq" class="btn">적립 요청하기</button>
+    <div style="height:8px"></div>
+    <button id="cGo" class="btn ghost">내 적립금 조회</button>
 
+    <div id="cReqState" class="reqstate wait hidden"></div>
     <div id="cResult" class="section hidden"></div>
 
     <div class="section">
@@ -186,20 +316,77 @@ input:focus,textarea:focus,select:focus{border-color:rgba(216,178,106,.55);backg
     </div>
   </main>
 
-  <!-- ================= 관리자 모드 ================= -->
-  <main id="admin" class="hidden">
+  <div class="foot" id="footSwitch">
+    <a id="toAdmin">직원용 화면 열기</a>
+  </div>
+</div>
+
+<!-- ================= 패드 모드 (태블릿 · 공기계 손님용) ================= -->
+<div class="padwrap hidden" id="v-pad">
+  <aside class="padside">
+    <div class="brand left">
+      <div class="mark">9</div>
+      <div>
+        <div class="en">Brunch Nine</div>
+        <div class="ko">마곡 · POINT</div>
+      </div>
+    </div>
+    <h1>적립 받으실<br>휴대폰 번호를<br>눌러 주세요</h1>
+    <p class="lead">번호를 입력하고 <b style="color:var(--gold)">적립</b>을 누르면 카운터로 바로 전달됩니다. 결제를 확인한 직원이 즉시 적립해 드립니다.</p>
+    <ul class="benefits">
+      <li><span class="bi">CARD</span><span class="bt"><b>카드 결제</b><span>1% 적립</span></span><span class="bv">1%</span></li>
+      <li><span class="bi">CASH</span><span class="bt"><b>현금 결제</b><span>2% 적립</span></span><span class="bv">2%</span></li>
+      <li><span class="bi">MIN</span><span class="bt"><b>최소 사용</b><span>3,000P부터</span></span><span class="bv">3천P</span></li>
+    </ul>
+    <p class="foot" id="padBenefitFoot">1P = 1원 · 적립금은 다음 방문부터 사용하실 수 있습니다.</p>
+  </aside>
+
+  <section class="padmain">
+    <div class="padlabel">휴대폰 번호</div>
+    <div class="padnum" id="padNum"><span class="pre">010-</span><span class="ph">0000-0000</span></div>
+    <div class="keys keys-pad" id="padKeys">
+      <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+      <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+      <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+      <button data-k="clr" class="fn">CLEAR</button><button data-k="0">0</button><button data-k="del" class="fn">⌫</button>
+    </div>
+    <button id="padGo" class="btn pad-go">적립</button>
+    <p class="padfoot" id="padHint">뒤 8자리를 눌러 주세요</p>
+    <p class="pad-foot-note">번호는 적립 목적으로만 사용됩니다.<br>카운터에서 바로 적립해 드립니다.</p>
+  </section>
+</div>
+
+<!-- ================= 관리자 모드 ================= -->
+<div class="wrap wide hidden" id="v-admin">
+  <main>
     <div id="pinGate">
-      <h1>직원용 화면</h1>
-      <p class="sub">카운터에서 포인트를 적립·사용할 때 씁니다.<br>4자리 PIN을 입력해 주세요.</p>
+      <div class="brand">
+        <div class="mark">9</div>
+        <div><div class="en">Brunch Nine</div><div class="ko">카운터</div></div>
+      </div>
+      <h1 style="text-align:center">직원용 화면</h1>
+      <p class="sub" style="text-align:center">카운터에서 포인트를 적립·사용할 때 씁니다.<br>4자리 PIN을 입력해 주세요.</p>
       <div class="pindots" id="pinDots"><i></i><i></i><i></i><i></i></div>
       <div class="pinpad" id="pinPad"></div>
-      <p class="note" style="text-align:center;margin-top:16px">처음 설정된 PIN은 대표님께 따로 안내드렸습니다.</p>
+      <p class="note" style="text-align:center;margin-top:16px">PIN은 대표님께 따로 안내드렸습니다.</p>
     </div>
 
     <div id="adminMain" class="hidden">
       <div class="adminbar">
         <div><span class="tag">COUNTER</span></div>
         <button class="btn sm dark" id="logout">잠금</button>
+      </div>
+
+      <!-- 손님 적립 요청 대기열 -->
+      <div class="qbar" id="qbar">
+        <div class="qhead">
+          <b>손님 적립 요청</b>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="qcount" id="qcount">0</span>
+            <button class="qclear hidden" id="qclear">전체 비우기</button>
+          </div>
+        </div>
+        <div class="qlist" id="qlist"><div class="qempty">대기 중인 손님이 없습니다 · 2초마다 자동 확인</div></div>
       </div>
 
       <div class="tabs" id="tabs">
@@ -211,44 +398,67 @@ input:focus,textarea:focus,select:focus{border-color:rgba(216,178,106,.55);backg
 
       <!-- 적립 -->
       <section id="tab-earn">
-        <div class="statgrid" id="stats"></div>
-        <div class="field" style="margin-top:14px">
-          <label class="lbl">손님 휴대폰 번호</label>
-          <input id="aPhone" class="phone" type="tel" inputmode="numeric" placeholder="010-0000-0000" maxlength="13">
-        </div>
-        <div class="row">
-          <div class="field"><label class="lbl">이름 (선택)</label><input id="aName" type="text" placeholder="김나인" maxlength="20"></div>
-          <div class="field"><label class="lbl">결제 금액</label><input id="aAmount" type="number" inputmode="numeric" placeholder="12000"></div>
-        </div>
-        <div class="chips" id="amtChips">
-          <button class="chip" data-amt="8000">8,000</button>
-          <button class="chip" data-amt="12000">12,000</button>
-          <button class="chip" data-amt="15000">15,000</button>
-          <button class="chip" data-amt="20000">20,000</button>
-          <button class="chip" data-amt="30000">30,000</button>
-        </div>
-        <div class="calc"><span>적립 예정</span><b id="earnPreview">0P</b></div>
-        <div style="margin-top:12px"><button class="btn" id="earnGo">적립하기</button></div>
+        <div class="two-col">
+          <div>
+            <div class="statgrid" id="stats"></div>
 
-        <div class="section">
-          <h2>최근 처리</h2>
-          <ul class="ledger" id="recent"></ul>
+            <div class="field" style="margin-top:14px">
+              <label class="lbl">손님 휴대폰 번호</label>
+              <input id="aPhone" class="phone" type="tel" inputmode="numeric" placeholder="010-0000-0000" maxlength="13">
+            </div>
+            <div class="row">
+              <div class="field"><label class="lbl">이름 (선택)</label><input id="aName" type="text" placeholder="김나인" maxlength="20"></div>
+              <div class="field"><label class="lbl">결제 금액</label><input id="aAmount" type="text" inputmode="numeric" autocomplete="off" placeholder="12000"></div>
+            </div>
+            <div class="chips" id="amtChips">
+              <button class="chip" data-amt="8000">8,000</button>
+              <button class="chip" data-amt="12000">12,000</button>
+              <button class="chip" data-amt="15000">15,000</button>
+              <button class="chip" data-amt="20000">20,000</button>
+              <button class="chip" data-amt="30000">30,000</button>
+            </div>
+
+            <div class="methods">
+              <button class="mbtn card" data-m="card" id="earnCard">
+                <span class="m1">카드 결제</span>
+                <b>1% 적립</b>
+                <span class="m2" data-preview="card">+0P</span>
+              </button>
+              <button class="mbtn cash" data-m="cash" id="earnCash">
+                <span class="m1">현금 결제</span>
+                <b>2% 적립</b>
+                <span class="m2" data-preview="cash">+0P</span>
+              </button>
+            </div>
+            <p class="note" id="earnHint" style="margin:10px 0 0">번호와 금액을 넣고 <b style="color:var(--gold)">카드 1%</b> 또는 <b style="color:var(--gold)">현금 2%</b>를 누르면 바로 적립됩니다.</p>
+
+            <div class="section">
+              <h2>최근 처리</h2>
+              <ul class="ledger" id="recent"></ul>
+            </div>
+          </div>
+          <div class="padcard" id="padEarn"></div>
         </div>
       </section>
 
       <!-- 사용 -->
       <section id="tab-use" class="hidden">
-        <div class="field">
-          <label class="lbl">손님 휴대폰 번호</label>
-          <div class="row"><input id="uPhone" class="phone" type="tel" inputmode="numeric" placeholder="010-0000-0000" maxlength="13"><button class="btn sm ghost" id="uFind" style="flex:0 0 92px">조회</button></div>
+        <div class="two-col">
+          <div>
+            <div class="field">
+              <label class="lbl">손님 휴대폰 번호</label>
+              <div class="row"><input id="uPhone" class="phone" type="tel" inputmode="numeric" placeholder="010-0000-0000" maxlength="13"><button class="btn sm ghost" id="uFind" style="flex:0 0 92px">조회</button></div>
+            </div>
+            <div id="uInfo" class="card hidden" style="margin-bottom:14px"></div>
+            <div class="field">
+              <label class="lbl">사용할 포인트</label>
+              <input id="uPoints" type="text" inputmode="numeric" autocomplete="off" placeholder="3000">
+            </div>
+            <div class="chips" id="useChips"></div>
+            <div style="margin-top:14px"><button class="btn" id="useGo" disabled>포인트 사용</button></div>
+          </div>
+          <div class="padcard" id="padUse"></div>
         </div>
-        <div id="uInfo" class="card hidden" style="margin-bottom:14px"></div>
-        <div class="field">
-          <label class="lbl">사용할 포인트</label>
-          <input id="uPoints" type="number" inputmode="numeric" placeholder="1000">
-        </div>
-        <div class="chips" id="useChips"></div>
-        <div style="margin-top:14px"><button class="btn" id="useGo" disabled>포인트 사용</button></div>
       </section>
 
       <!-- 고객 -->
@@ -260,8 +470,14 @@ input:focus,textarea:focus,select:focus{border-color:rgba(216,178,106,.55);backg
       <!-- 설정 -->
       <section id="tab-set" class="hidden">
         <div class="card">
-          <div class="field"><label class="lbl">적립률 (%)</label><input id="setRate" type="number" step="0.5" min="0" max="30"></div>
-          <div class="field"><label class="lbl">최소 사용 포인트 (P)</label><input id="setMin" type="number" min="0" step="100"></div>
+          <div class="row">
+            <div class="field"><label class="lbl">카드 적립률 (%)</label><input id="setRateCard" type="number" step="0.5" min="0" max="30"></div>
+            <div class="field"><label class="lbl">현금 적립률 (%)</label><input id="setRateCash" type="number" step="0.5" min="0" max="30"></div>
+          </div>
+          <div class="row">
+            <div class="field"><label class="lbl">최소 사용 포인트 (P)</label><input id="setMin" type="number" min="0" step="100"></div>
+            <div class="field"><label class="lbl">적립 요청 유효시간 (분)</label><input id="setTtl" type="number" min="1" max="60" step="1"></div>
+          </div>
           <div class="field"><label class="lbl">손님 화면에 보이는 안내 문구</label><textarea id="setNotice" rows="2" maxlength="200"></textarea></div>
           <button class="btn" id="setSave">저장</button>
         </div>
@@ -286,9 +502,16 @@ input:focus,textarea:focus,select:focus{border-color:rgba(216,178,106,.55);backg
 
         <div class="card" style="margin-top:12px">
           <label class="lbl">손님용 QR코드</label>
-          <p class="note" style="margin:0 0 12px">카운터나 테이블에 놓아 두면 손님이 스캔해서 바로 적립금을 확인합니다.</p>
+          <p class="note" style="margin:0 0 12px">카운터나 테이블에 놓아 두면 손님이 스캔해서 바로 적립을 요청하거나 적립금을 확인합니다.</p>
           <img src="qr-points.png" alt="brunch9.kr/points QR" style="width:100%;max-width:230px;display:block;border-radius:14px">
           <p class="note" style="margin:10px 0 0">brunch9.kr/points</p>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <label class="lbl">태블릿 · 공기계 키패드 화면</label>
+          <p class="note" style="margin:0 0 10px">매장 공기계(SM-G986N)나 태블릿을 세워 두면 손님이 번호만 눌러 적립을 요청합니다. 브라우저에서 아래 주소를 열고 <b>홈 화면에 추가</b>해 두세요.</p>
+          <div class="row"><input id="padUrl" type="text" readonly value="https://brunch9.kr/points/?pad=1" style="font-size:13px"><button class="btn sm ghost" id="padUrlCopy" style="flex:0 0 84px">복사</button></div>
+          <button class="btn dark" id="padOpen" style="margin-top:10px">키패드 화면 열기</button>
         </div>
 
         <div class="card" style="margin-top:12px">
@@ -301,9 +524,16 @@ input:focus,textarea:focus,select:focus{border-color:rgba(216,178,106,.55);backg
       </section>
     </div>
   </main>
+</div>
 
-  <div class="foot" id="footSwitch">
-    <a id="toAdmin">직원용 화면 열기</a>
+<!-- 패드 완료 -->
+<div class="padok" id="padOk">
+  <div>
+    <div class="ck">✓</div>
+    <h2 id="padOkTitle">적립 요청 완료</h2>
+    <p id="padOkMsg">카운터에서 결제를 확인하고<br>바로 적립해 드립니다.</p>
+    <div class="q" id="padOkQ"></div>
+    <div class="bar"><i></i></div>
   </div>
 </div>
 
@@ -316,12 +546,14 @@ input:focus,textarea:focus,select:focus{border-color:rgba(216,178,106,.55);backg
   var API = /workers\.dev$/.test(location.hostname) ? '' : 'https://brunch9-points.0516jinlove.workers.dev';
   var $ = function(s,r){ return (r||document).querySelector(s); };
   var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
-  var cfg = {rate:5, minRedeem:1000, notice:'', shop:'브런치나인'};
+  var cfg = {rateCard:1, rateCash:2, minRedeem:3000, queueTtlMin:10, notice:'', shop:'브런치나인'};
   function SS(k,v){ try{ if(v===undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k,v); }catch(e){} return null; }
   function SSdel(k){ try{ sessionStorage.removeItem(k); }catch(e){} }
   function LS(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){} return null; }
   var pin = SS('b9pin') || '';
   var lastMember = null;
+  var pendingReq = null;   // {id, phone}
+  var queueSeen = {};
 
   /* ---------- utils ---------- */
   function fmtPhone(v){
@@ -333,6 +565,12 @@ input:focus,textarea:focus,select:focus{border-color:rgba(216,178,106,.55);backg
   }
   function digits(v){ return String(v||'').replace(/[^0-9]/g,''); }
   function num(n){ return (Number(n)||0).toLocaleString('ko-KR'); }
+  function agoText(s){
+    if(s < 10) return '방금 전';
+    if(s < 60) return s + '초 전';
+    if(s < 3600) return Math.floor(s/60) + '분 전';
+    return Math.floor(s/3600) + '시간 전';
+  }
   function when(iso){
     if(!iso) return '';
     var d = new Date(iso);
@@ -343,7 +581,7 @@ input:focus,textarea:focus,select:focus{border-color:rgba(216,178,106,.55);backg
   var toastTimer;
   function toast(msg, isErr){
     var t = $('#toast'); t.textContent = msg; t.className = 'toast on' + (isErr?' err':'');
-    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.className = 'toast'; }, 2400);
+    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.className = 'toast'; }, 2600);
   }
   function api(path, opts){
     opts = opts || {};
@@ -366,22 +604,47 @@ input:focus,textarea:focus,select:focus{border-color:rgba(216,178,106,.55);backg
 
   /* ---------- config ---------- */
   function ruleText(){
-    var rate = Number(cfg.rate)||0, min = Number(cfg.minRedeem)||0;
-    var base = '결제 금액의 ' + rate + '%가 포인트로 적립됩니다. ' + num(min) + 'P부터 사용할 수 있고, 1P = 1원입니다.';
-    return base + (cfg.notice ? '<br><span style="color:#7f938a">' + cfg.notice + '</span>' : '');
+    var c = Number(cfg.rateCard)||0, h = Number(cfg.rateCash)||0, min = Number(cfg.minRedeem)||0;
+    return '카드 결제 <b style="color:#e7c88c">' + c + '%</b> · 현금 결제 <b style="color:#e7c88c">' + h + '%</b> 가 포인트로 적립됩니다.<br>' +
+      num(min) + 'P부터 사용할 수 있고, 1P = 1원입니다.' +
+      (cfg.notice ? '<br><span style="color:#7f938a">' + cfg.notice + '</span>' : '');
+  }
+  function applyCfg(j){
+    if(!j) return;
+    if(j.rateCard !== undefined) cfg.rateCard = Number(j.rateCard);
+    if(j.rateCash !== undefined) cfg.rateCash = Number(j.rateCash);
+    if(j.minRedeem !== undefined) cfg.minRedeem = Number(j.minRedeem);
+    if(j.queueTtlMin !== undefined) cfg.queueTtlMin = Number(j.queueTtlMin);
+    if(j.notice !== undefined) cfg.notice = j.notice || '';
+    if(j.shop) cfg.shop = j.shop;
   }
   function loadCfg(){
     return api('/api/config').then(function(j){
-      if(j && j.ok){ cfg.rate = j.rate; cfg.minRedeem = j.minRedeem; cfg.notice = j.notice||''; cfg.shop = j.shop||'브런치나인'; }
-      $('#cRule').innerHTML = ruleText();
-    }).catch(function(){ $('#cRule').textContent = '연결이 잠시 원활하지 않습니다. 매장 카운터에 문의해 주세요.'; });
+      if(j && j.ok){ applyCfg(j); }
+      paintRuleTexts();
+    }).catch(function(){
+      var r = $('#cRule');
+      if(r) r.textContent = '연결이 잠시 원활하지 않습니다. 매장 카운터에 문의해 주세요.';
+    });
+  }
+  function paintRuleTexts(){
+    var r = $('#cRule'); if(r) r.innerHTML = ruleText();
+    var pf = $('#padBenefitFoot');
+    if(pf) pf.innerHTML = '카드 ' + cfg.rateCard + '% · 현금 ' + cfg.rateCash + '% · 최소 사용 ' + num(cfg.minRedeem) + 'P<br>1P = 1원 · 적립금은 다음 방문부터 사용하실 수 있습니다.';
+    var c1 = $('#earnCard .m1'), c2 = $('#earnCash .m1');
+    if(c1) c1.textContent = '카드 결제';
+    if(c2) c2.textContent = '현금 결제';
+    var b1 = $('#earnCard b'), b2 = $('#earnCash b');
+    if(b1) b1.textContent = cfg.rateCard + '% 적립';
+    if(b2) b2.textContent = cfg.rateCash + '% 적립';
+    earnPreview();
   }
 
   /* ---------- customer ---------- */
   function renderCust(j, phone){
     var el = $('#cResult'); el.classList.remove('hidden');
     if(!j.found){
-      el.innerHTML = '<div class="empty">이 번호로 적립된 내역이 없습니다.<br><span style="color:#7f938a;font-size:12px">결제하실 때 번호를 남기시면 다음 방문부터 적립됩니다.</span></div>';
+      el.innerHTML = '<div class="empty">이 번호로 적립된 내역이 없습니다.<br><span style="color:#7f938a;font-size:12px">결제 후 <b>적립 요청하기</b>를 누르시면 카운터에서 바로 적립해 드립니다.</span></div>';
       return;
     }
     var canUse = j.balance >= Number(cfg.minRedeem);
@@ -399,7 +662,7 @@ input:focus,textarea:focus,select:focus{border-color:rgba(216,178,106,.55);backg
         '<div class="row1"><div class="name">' + (j.name || '고객') + ' 님<b>' + fmtPhone(phone) + '</b></div><div class="whose">Member</div></div>' +
         '<div class="bal"><span class="num">' + num(j.balance) + '</span><span class="p">P</span></div>' +
         '<div class="hint">' + (canUse ? '<span class="pill ok">지금 사용 가능</span>' : '<span class="pill">' + num(Math.max(0, Number(cfg.minRedeem) - j.balance)) + 'P 더 모으면 사용</span>') +
-          '<span>결제 금액의 ' + cfg.rate + '% 적립</span></div>' +
+          '<span>카드 ' + cfg.rateCard + '% · 현금 ' + cfg.rateCash + '% 적립</span></div>' +
         '<div class="rule">누적 적립 ' + num(j.totalEarned) + 'P · 사용 ' + num(j.totalUsed) + 'P · 방문 ' + (j.visits||0) + '회</div>' +
       '</div>' +
       '<div class="section"><h2>이용 내역</h2>' +
@@ -414,9 +677,50 @@ input:focus,textarea:focus,select:focus{border-color:rgba(216,178,106,.55);backg
     var b = $('#cGo'); b.disabled = true; b.textContent = '조회 중…';
     api('/api/me', {body:{phone:phone}}).then(function(j){
       if(!j.ok){ fail(j); return; }
-      renderCust(j, phone);
+      applyCfg(j); renderCust(j, phone);
     }).catch(function(){ toast('연결이 원활하지 않습니다. 잠시 뒤 다시 시도해 주세요.', true); })
-      .then(function(){ b.disabled = false; b.textContent = '적립금 조회'; });
+      .then(function(){ b.disabled = false; b.textContent = '내 적립금 조회'; });
+  }
+
+  var custPoll = null, custPhone = '';
+  function showReqState(html, waiting){
+    var el = $('#cReqState'); el.className = 'reqstate' + (waiting ? ' wait' : '');
+    el.innerHTML = html; el.classList.remove('hidden');
+  }
+  function custRequest(){
+    var phone = digits($('#cPhone').value);
+    if(phone.length < 10){ toast('휴대폰 번호를 정확히 입력해 주세요.', true); return; }
+    var b = $('#cReq'); b.disabled = true; b.textContent = '보내는 중…';
+    api('/api/request', {body:{phone:phone, source:'web'}}).then(function(j){
+      if(!j.ok){ fail(j); return; }
+      LS('b9last', phone); custPhone = phone;
+      showReqState('<div class="t"><i>✓</i> 적립 요청을 보냈습니다</div>' +
+        '<div class="q">대기 ' + j.waiting + '번째</div>' +
+        '<div class="d">카운터에서 결제를 확인한 뒤 적립해 드립니다.<br>' + j.ttlMin + '분 안에 처리되며, 끝나면 아래에 잔액이 표시됩니다.</div>', true);
+      startCustPoll();
+    }).catch(function(){ toast('연결이 원활하지 않습니다.', true); })
+      .then(function(){ b.disabled=false; b.textContent='적립 요청하기'; });
+  }
+  function startCustPoll(){
+    if(custPoll) clearInterval(custPoll);
+    var t = 0;
+    custPoll = setInterval(function(){
+      if(document.hidden) return;
+      api('/api/request/status', {body:{phone:custPhone}}).then(function(j){
+        if(!j.ok) return;
+        if(j.state === 'done' || j.state === 'claimed'){
+          clearInterval(custPoll); custPoll = null;
+          showReqState('<div class="t"><i>✓</i> 적립이 완료되었습니다</div><div class="d">잔액을 확인해 주세요.</div>', false);
+          custGo();
+        } else if(j.state === 'none' || j.state === 'expired' || j.state === 'removed'){
+          clearInterval(custPoll); custPoll = null;
+        } else {
+          t++;
+          var el = $('#cReqState .d');
+          if(el) el.innerHTML = '카운터에서 결제를 확인한 뒤 적립해 드립니다.<br>남은 시간 ' + Math.floor(j.left/60) + '분 ' + (j.left%60) + '초';
+        }
+      }).catch(function(){});
+    }, 4000);
   }
 
   /* ---------- admin: pin ---------- */
@@ -433,7 +737,7 @@ input:focus,textarea:focus,select:focus{border-color:rgba(216,178,106,.55);backg
       if(j.ok){
         SS('b9pin', pin);
         $('#pinGate').classList.add('hidden'); $('#adminMain').classList.remove('hidden');
-        cfg.rate = j.rate; cfg.minRedeem = j.minRedeem; cfg.notice = j.notice||''; cfg.shop = j.shop||cfg.shop;
+        applyCfg(j);
         bootAdmin();
       } else {
         pinBuf = ''; pin = ''; paintDots();
@@ -444,21 +748,139 @@ input:focus,textarea:focus,select:focus{border-color:rgba(216,178,106,.55);backg
   function lock(){
     pin = ''; pinBuf = ''; SSdel('b9pin'); paintDots();
     $('#adminMain').classList.add('hidden'); $('#pinGate').classList.remove('hidden');
+    stopQueue();
+  }
+
+  /* ---------- admin: queue ---------- */
+  var qTimer = null, qFail = 0;
+  function startQueue(){
+    stopQueue();
+    pollQueue();
+    qTimer = setInterval(function(){ if(!document.hidden) pollQueue(); }, 2000);
+  }
+  function stopQueue(){ if(qTimer){ clearInterval(qTimer); qTimer = null; } }
+  function pollQueue(){
+    api('/api/admin/queue', {admin:true}).then(function(j){
+      if(!j.ok){ if(j._status === 401){ lock(); } return; }
+      qFail = 0;
+      renderQueue(j.items || []);
+    }).catch(function(){ qFail++; });
+  }
+  function renderQueue(items){
+    var box = $('#qlist'), cnt = $('#qcount'), bar = $('#qbar');
+    cnt.textContent = items.length ? items.length + '명 대기' : '0';
+    cnt.className = 'qcount' + (items.length ? ' on' : '');
+    bar.className = 'qbar' + (items.length ? ' hot' : '');
+    $('#qclear').classList.toggle('hidden', !items.length);
+    if(!items.length){
+      box.innerHTML = '<div class="qempty">대기 중인 손님이 없습니다 · 2초마다 자동 확인</div>';
+      return;
+    }
+    box.innerHTML = items.map(function(it){
+      var fresh = !queueSeen[it.id];
+      queueSeen[it.id] = 1;
+      return '<button class="qchip' + (fresh?' qfresh':'') + '" data-q="' + it.id + '" data-phone="' + it.phone + '">' +
+        '<b>' + it.phoneFmt + '</b><s>' + agoText(it.ago) + '</s><em>선택</em></button>';
+    }).join('');
+  }
+  function claimRequest(id, phone){
+    // 손님이 누른 번호는 이미 알고 있으니 화면에 먼저 넣고, 서버에는 가져갔다고 알린다
+    pendingReq = {id:id, phone:phone};
+    $$('#tabs button').forEach(function(x){ x.classList.remove('on'); });
+    $('#tabs button[data-tab="earn"]').classList.add('on');
+    ['earn','use','cust','set'].forEach(function(k){ $('#tab-'+k).classList.toggle('hidden', k !== 'earn'); });
+    $('#aPhone').value = fmtPhone(phone);
+    $('#aAmount').focus();
+    toast(fmtPhone(phone) + ' 번호를 불러왔습니다. 금액을 넣고 결제 방식을 눌러 주세요.');
+    api('/api/admin/queue/claim', {admin:true, body:{id:id}}).then(function(j){
+      if(!j.ok){ toast(j.error || '요청을 가져오지 못했습니다.', true); }
+      pollQueue();
+    }).catch(function(){ pollQueue(); });
+  }
+
+  /* ---------- admin: keypad ---------- */
+  function makeKeypad(host, fields, opts){
+    opts = opts || {};
+    var cur = 0;
+    var keys = [
+      {k:'1'},{k:'2'},{k:'3'},{k:'del',label:'⌫',cls:'fn'},
+      {k:'4'},{k:'5'},{k:'6'},{k:'00',cls:'fn'},
+      {k:'7'},{k:'8'},{k:'9'},{k:'000',cls:'fn'},
+      {k:'clr',label:'초기화',cls:'fn wide'},{k:'0'},{k:'0000',cls:'fn'}
+    ];
+    host.innerHTML = '<div class="padtargets">' + fields.map(function(f,i){
+        return '<button type="button" data-t="' + i + '"' + (i===0?' class="on"':'') + '>' + f.label + '</button>';
+      }).join('') + '</div>' +
+      '<div class="keys">' + keys.map(function(o){
+        return '<button type="button" data-k="' + o.k + '"' + (o.cls?' class="'+o.cls+'"':'') + '>' + (o.label || o.k) + '</button>';
+      }).join('') + '</div>';
+    var tBtns = $$('.padtargets button', host);
+    function select(i){
+      cur = i;
+      tBtns.forEach(function(b, k){ b.classList.toggle('on', k === i); });
+      fields.forEach(function(f, k){
+        var el = $(f.sel); if(el && el.classList) el.classList.toggle('target', k === i);
+      });
+    }
+    function apply(f, raw){
+      var el = $(f.sel);
+      var d = digits(raw).slice(0, f.max);
+      if(f.fmt === 'phone') el.value = fmtPhone(d);
+      else if(f.fmt === 'comma') el.value = d ? Number(d).toLocaleString('ko-KR') : '';
+      else el.value = d;
+      el.dispatchEvent(new Event('input', {bubbles:true}));
+    }
+    host.addEventListener('click', function(e){
+      var tb = e.target.closest('.padtargets button');
+      if(tb){ select(Number(tb.dataset.t)); return; }
+      var kb = e.target.closest('.keys button');
+      if(!kb) return;
+      var f = fields[cur], el = $(f.sel);
+      var curDigits = digits(el.value);
+      var k = kb.dataset.k;
+      if(k === 'clr'){ apply(f, ''); return; }
+      if(k === 'del'){ apply(f, curDigits.slice(0, -1)); return; }
+      // 휴대폰 번호가 다 찼으면 다음 칸(금액)으로 자동 이동
+      if(f.fmt === 'phone' && curDigits.length >= f.max && fields[cur+1]){
+        select(cur+1); f = fields[cur]; el = $(f.sel); curDigits = digits(el.value);
+      }
+      if(curDigits.length + k.length > f.max) return;
+      apply(f, curDigits + k);
+      if(f.fmt === 'phone' && digits($(f.sel).value).length >= f.max && fields[cur+1]) select(cur+1);
+    });
+    fields.forEach(function(f, i){
+      var el = $(f.sel);
+      if(el) el.addEventListener('focus', function(){ select(i); });
+    });
+    return { select: select };
   }
 
   /* ---------- admin: main ---------- */
   function bootAdmin(){
-    loadDash(); loadCfg(); fillSettings();
+    loadDash(); loadCfg(); fillSettings(); startQueue();
+    $('#padEarn').innerHTML = '';
+    makeKeypad($('#padEarn'), [
+      {sel:'#aPhone', label:'휴대폰 번호', max:11, fmt:'phone'},
+      {sel:'#aAmount', label:'결제 금액', max:9, fmt:'comma'}
+    ]);
+    $('#padUse').innerHTML = '';
+    makeKeypad($('#padUse'), [
+      {sel:'#uPhone', label:'휴대폰 번호', max:11, fmt:'phone'},
+      {sel:'#uPoints', label:'사용 포인트', max:9, fmt:'comma'}
+    ]);
   }
   function loadDash(){
     api('/api/admin/dashboard', {admin:true}).then(function(j){
       if(!j.ok){ fail(j); return; }
+      applyCfg(j);
       var s = j.stats || {};
       $('#stats').innerHTML =
         '<div class="stat"><div class="n">' + num(s.members) + '</div><div class="l">전체 회원</div></div>' +
-        '<div class="stat"><div class="n">' + num(s.outstanding) + 'P</div><div class="l">미사용 적립금</div></div>' +
-        '<div class="stat"><div class="n">' + num(s.todayEarnPoints) + 'P</div><div class="l">오늘 적립</div></div>';
+        '<div class="stat"><div class="n">' + num(s.outstanding) + '</div><div class="l">미사용 적립금</div></div>' +
+        '<div class="stat"><div class="n">' + num(s.todayEarnPoints) + '</div><div class="l">오늘 적립</div></div>' +
+        '<div class="stat"><div class="n">' + num(s.waiting||0) + '</div><div class="l">대기 요청</div></div>';
       renderRecent(j.recent || []);
+      earnPreview();
     }).catch(function(){ toast('최근 내역을 불러오지 못했습니다.', true); });
   }
   function renderRecent(list){
@@ -469,32 +891,44 @@ input:focus,textarea:focus,select:focus{border-color:rgba(216,178,106,.55);backg
       var who = (t.name || '') ? t.name : fmtPhone(t.phone);
       var canVoid = !t.voided && t.type !== 'void';
       return '<li><span class="dot ' + (t.type==='redeem'?'use':(t.type==='void'?'void':'')) + '"></span>' +
-        '<div class="t"><div class="k">' + who + ' · ' + k + '</div><div class="d">' + when(t.created_at) + (t.voided?' · 취소됨':'') + '</div></div>' +
+        '<div class="t"><div class="k">' + who + ' · ' + k + '</div><div class="d">' + when(t.created_at) + (t.memo?' · '+t.memo:'') + (t.voided?' · 취소됨':'') + '</div></div>' +
         '<div class="v ' + (t.points<0?'use':'') + '">' + (t.points>0?'+':'') + num(t.points) + 'P<small>잔액 ' + num(t.balance_after) + 'P</small></div>' +
         (canVoid ? '<button class="btn sm danger" data-void="' + t.id + '" style="margin-left:8px">취소</button>' : '') + '</li>';
     }).join('');
   }
 
   function earnPreview(){
-    var amt = Number($('#aAmount').value||0);
-    var pts = Math.floor(amt * (Number(cfg.rate)||0) / 100);
-    $('#earnPreview').textContent = num(pts) + 'P';
+    var amtEl = $('#aAmount');
+    if(!amtEl) return;
+    var amt = Number(digits(amtEl.value)||0);
+    var pCard = Math.floor(amt * (Number(cfg.rateCard)||0) / 100);
+    var pCash = Math.floor(amt * (Number(cfg.rateCash)||0) / 100);
+    var a = $('[data-preview="card"]'), b = $('[data-preview="cash"]');
+    if(a) a.textContent = '+' + num(pCard) + 'P';
+    if(b) b.textContent = '+' + num(pCash) + 'P';
   }
 
-  function earnGo(){
+  function earnGo(method){
     var phone = digits($('#aPhone').value);
-    var amount = Number($('#aAmount').value||0);
+    var amount = Number(digits($('#aAmount').value)||0);
     var name = $('#aName').value.trim();
-    if(phone.length < 10){ toast('손님 휴대폰 번호를 입력해 주세요.', true); return; }
-    if(!amount){ toast('결제 금액을 입력해 주세요.', true); return; }
-    var btn = $('#earnGo'); btn.disabled = true; btn.textContent = '처리 중…';
-    api('/api/admin/earn', {admin:true, body:{phone:phone, name:name, amount:amount}}).then(function(j){
+    if(phone.length < 10){ toast('손님 휴대폰 번호를 입력해 주세요.', true); $('#aPhone').focus(); return; }
+    if(!amount){ toast('결제 금액을 입력해 주세요.', true); $('#aAmount').focus(); return; }
+    var btn = method === 'cash' ? $('#earnCash') : $('#earnCard');
+    btn.disabled = true;
+    var body = {phone:phone, name:name, amount:amount, method:method};
+    if(pendingReq && pendingReq.phone === phone) body.requestId = pendingReq.id;
+    api('/api/admin/earn', {admin:true, body:body}).then(function(j){
       if(!j.ok){ fail(j); return; }
-      popup('적립 완료', '+' + num(j.points) + 'P', (j.name||fmtPhone(phone)) + ' 님 · 잔액 ' + num(j.balance) + 'P');
+      var pts = j.points, bal = j.balance, nm = j.name || fmtPhone(phone);
+      popup((method === 'cash' ? '현금 ' : '카드 ') + j.rate + '% 적립 완료',
+            '+' + num(pts) + 'P',
+            nm + ' 님 · 결제 ' + num(amount) + '원 · 잔액 ' + num(bal) + 'P');
+      pendingReq = null;
       $('#aPhone').value=''; $('#aName').value=''; $('#aAmount').value=''; earnPreview();
-      loadDash();
+      loadDash(); pollQueue();
     }).catch(function(){ toast('연결이 원활하지 않습니다.', true); })
-      .then(function(){ btn.disabled=false; btn.textContent='적립하기'; });
+      .then(function(){ btn.disabled=false; });
   }
 
   function useFind(){
@@ -517,15 +951,15 @@ input:focus,textarea:focus,select:focus{border-color:rgba(216,178,106,.55);backg
   }
   function renderUseChips(balance){
     var el = $('#useChips');
-    var opts = [1000, 2000, 3000].filter(function(v){ return v <= balance; });
+    var opts = [3000, 5000, 10000].filter(function(v){ return v <= balance; });
     if(balance >= Number(cfg.minRedeem)) opts.push(balance);
-    el.innerHTML = opts.map(function(v,i){
+    el.innerHTML = opts.length ? opts.map(function(v,i){
       return '<button class="chip" data-use="' + v + '">' + (i===opts.length-1 && v===balance ? '전액 ' : '') + num(v) + 'P</button>';
-    }).join('') || '<span class="note">사용할 수 있는 포인트가 없습니다.</span>';
+    }).join('') : '<span class="note">사용할 수 있는 포인트가 없습니다. (최소 ' + num(cfg.minRedeem) + 'P)</span>';
   }
   function useGo(){
     if(!lastMember || !lastMember.found){ toast('먼저 손님을 조회해 주세요.', true); return; }
-    var pts = Number($('#uPoints').value||0);
+    var pts = Number(digits($('#uPoints').value)||0);
     if(!pts){ toast('사용할 포인트를 입력해 주세요.', true); return; }
     var btn = $('#useGo'); btn.disabled = true; btn.textContent = '처리 중…';
     api('/api/admin/redeem', {admin:true, body:{phone:lastMember.phone, points:pts}}).then(function(j){
@@ -590,13 +1024,23 @@ input:focus,textarea:focus,select:focus{border-color:rgba(216,178,106,.55);backg
 
   /* ---------- settings ---------- */
   function fillSettings(){
-    $('#setRate').value = cfg.rate; $('#setMin').value = cfg.minRedeem; $('#setNotice').value = cfg.notice || '';
+    $('#setRateCard').value = cfg.rateCard;
+    $('#setRateCash').value = cfg.rateCash;
+    $('#setMin').value = cfg.minRedeem;
+    $('#setTtl').value = cfg.queueTtlMin;
+    $('#setNotice').value = cfg.notice || '';
   }
   function saveSettings(){
-    var rate = Number($('#setRate').value), min = Number($('#setMin').value);
-    api('/api/admin/settings', {admin:true, body:{rate:rate, minRedeem:min, notice:$('#setNotice').value}}).then(function(j){
+    var body = {
+      rateCard: Number($('#setRateCard').value),
+      rateCash: Number($('#setRateCash').value),
+      minRedeem: Number($('#setMin').value),
+      queueTtlMin: Number($('#setTtl').value),
+      notice: $('#setNotice').value
+    };
+    api('/api/admin/settings', {admin:true, body:body}).then(function(j){
       if(!j.ok){ fail(j); return; }
-      cfg.rate = j.rate; cfg.minRedeem = j.minRedeem; cfg.notice = j.notice||'';
+      applyCfg(j);
       $('#cRule').innerHTML = ruleText(); loadCfg(); earnPreview();
       toast('설정을 저장했습니다.');
     }).catch(function(){ toast('저장에 실패했습니다.', true); });
@@ -693,29 +1137,66 @@ input:focus,textarea:focus,select:focus{border-color:rgba(216,178,106,.55);backg
   }
 
   /* ---------- sheet ---------- */
-  function openSheet(html){ $('#sheet').innerHTML = html; $('#overlay').classList.add('on'); }
-  function closeSheet(){ $('#overlay').classList.remove('on'); }
+  var popTimer = null;
+  function openSheet(html){ clearTimeout(popTimer); $('#sheet').innerHTML = html; $('#overlay').classList.add('on'); }
+  function closeSheet(){ clearTimeout(popTimer); $('#overlay').classList.remove('on'); }
   function popup(title, big, sub){
     openSheet('<div class="t1">' + title + '</div><div class="big">' + big + '</div><div class="t2">' + sub + '</div>' +
       '<button class="btn" data-close="1">확인</button>');
-    setTimeout(closeSheet, 3200);
+    popTimer = setTimeout(closeSheet, 3200);
   }
 
-  /* ---------- mode ---------- */
-  function showAdmin(){
-    $('#cust').classList.add('hidden'); $('#admin').classList.remove('hidden');
-    $('#footSwitch').classList.add('hidden');
-    window.scrollTo(0,0);
-    if(pin){
-      api('/api/admin/ping', {admin:true}).then(function(j){
-        if(j.ok){ $('#pinGate').classList.add('hidden'); $('#adminMain').classList.remove('hidden'); bootAdmin(); }
-        else { lock(); }
-      }).catch(function(){ lock(); });
+  /* ---------- pad mode ---------- */
+  var padDigits = '', padBusy = false, padResetTimer = null;
+  function paintPad(){
+    var el = $('#padNum');
+    if(!el) return;
+    var d = padDigits;
+    var a = d.slice(0,4), b = d.slice(4);
+    function seg(v, filled){
+      var s = v + '····'.slice(v.length);
+      return '<span class="' + (filled ? 'num' : 'ph') + '" style="' + (filled ? 'color:var(--cream)' : '') + '">' + s + '</span>';
     }
+    el.innerHTML = '<span class="pre">010-</span>' + seg(a, !!a) + '-' + seg(b, !!b);
+    $('#padGo').disabled = d.length !== 8;
+    $('#padGo').style.opacity = d.length === 8 ? 1 : .55;
+    $('#padHint').textContent = d.length === 8 ? '확인 후 적립을 눌러 주세요' : ('뒤 8자리 중 ' + (8 - d.length) + '자리 남았습니다');
   }
-  function showCust(){
-    $('#admin').classList.add('hidden'); $('#cust').classList.remove('hidden');
-    $('#footSwitch').classList.remove('hidden');
+  function padKey(k){
+    if(padBusy) return;
+    if(padResetTimer){ clearTimeout(padResetTimer); padResetTimer = null; closePadOk(); }
+    if(k === 'clr'){ padDigits = ''; }
+    else if(k === 'del'){ padDigits = padDigits.slice(0, -1); }
+    else if(padDigits.length < 8){ padDigits += k; }
+    paintPad();
+  }
+  function closePadOk(){ $('#padOk').classList.remove('on'); }
+  function resetPad(){
+    padDigits = ''; padBusy = false; paintPad(); closePadOk();
+  }
+  function padGo(){
+    if(padDigits.length !== 8){
+      toast('휴대폰 번호 8자리를 모두 눌러 주세요.', true);
+      return;
+    }
+    var phone = '010' + padDigits;
+    padBusy = true;
+    $('#padGo').disabled = true;
+    api('/api/request', {body:{phone:phone, source:'pad'}}).then(function(j){
+      if(!j.ok){
+        padBusy = false; paintPad();
+        toast((j.error || '요청을 보내지 못했습니다.'), true);
+        return;
+      }
+      $('#padOkQ').textContent = '대기 ' + j.waiting + '번째';
+      $('#padOk').classList.add('on');
+      var bar = $('#padOk .bar i');
+      if(bar){ bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = 'drain 2s linear forwards'; }
+      padResetTimer = setTimeout(resetPad, 2000);
+    }).catch(function(){
+      padBusy = false; paintPad();
+      toast('연결이 원활하지 않습니다. 직원에게 말씀해 주세요.', true);
+    });
   }
 
   /* ---------- events ---------- */
@@ -729,6 +1210,7 @@ input:focus,textarea:focus,select:focus{border-color:rgba(216,178,106,.55);backg
   $('#cPhone').addEventListener('input', function(){ this.value = fmtPhone(this.value); });
   $('#cPhone').addEventListener('keydown', function(e){ if(e.key === 'Enter') custGo(); });
   $('#cGo').addEventListener('click', custGo);
+  $('#cReq').addEventListener('click', custRequest);
   $('#toAdmin').addEventListener('click', function(){ showAdmin(); });
   $('#logout').addEventListener('click', function(){ lock(); });
 
@@ -751,15 +1233,33 @@ input:focus,textarea:focus,select:focus{border-color:rgba(216,178,106,.55);backg
       });
       if(b.dataset.tab === 'cust') loadMembers('');
       if(b.dataset.tab === 'set') fillSettings();
+      if(b.dataset.tab === 'earn') loadDash();
+    });
+  });
+
+  $('#qlist').addEventListener('click', function(e){
+    var c = e.target.closest('.qchip'); if(!c) return;
+    claimRequest(Number(c.dataset.q), c.dataset.phone);
+  });
+  $('#qclear').addEventListener('click', function(){
+    if(!confirm('대기 중인 적립 요청을 모두 비울까요? (손님 화면에는 영향 없음)')) return;
+    api('/api/admin/queue/remove', {admin:true, body:{all:true}}).then(function(j){
+      if(!j.ok){ fail(j); return; }
+      queueSeen = {}; pollQueue(); toast('대기열을 비웠습니다.');
     });
   });
 
   $('#aPhone').addEventListener('input', function(){ this.value = fmtPhone(this.value); });
-  $('#aAmount').addEventListener('input', earnPreview);
-  $('#earnGo').addEventListener('click', earnGo);
+  $('#aAmount').addEventListener('input', function(){
+    var d = digits(this.value).slice(0,9);
+    this.value = d ? Number(d).toLocaleString('ko-KR') : '';
+    earnPreview();
+  });
+  $('#earnCard').addEventListener('click', function(){ earnGo('card'); });
+  $('#earnCash').addEventListener('click', function(){ earnGo('cash'); });
   $('#amtChips').addEventListener('click', function(e){
     var b = e.target.closest('.chip'); if(!b) return;
-    $('#aAmount').value = b.dataset.amt; earnPreview();
+    $('#aAmount').value = Number(b.dataset.amt).toLocaleString('ko-KR'); earnPreview();
     $$('#amtChips .chip').forEach(function(x){ x.classList.toggle('on', x === b); });
   });
 
@@ -767,9 +1267,13 @@ input:focus,textarea:focus,select:focus{border-color:rgba(216,178,106,.55);backg
   $('#uPhone').addEventListener('keydown', function(e){ if(e.key === 'Enter') useFind(); });
   $('#uFind').addEventListener('click', useFind);
   $('#useGo').addEventListener('click', useGo);
+  $('#uPoints').addEventListener('input', function(){
+    var d = digits(this.value).slice(0,9);
+    this.value = d ? Number(d).toLocaleString('ko-KR') : '';
+  });
   $('#useChips').addEventListener('click', function(e){
     var b = e.target.closest('.chip'); if(!b) return;
-    $('#uPoints').value = b.dataset.use;
+    $('#uPoints').value = Number(b.dataset.use).toLocaleString('ko-KR');
   });
 
   $('#search').addEventListener('input', function(){ loadMembers(this.value); });
@@ -789,13 +1293,58 @@ input:focus,textarea:focus,select:focus{border-color:rgba(216,178,106,.55);backg
   });
   $('#csvGo').addEventListener('click', runImport);
   $('#csvOut').addEventListener('click', exportCsv);
+  $('#padOpen').addEventListener('click', function(){ location.href = '?pad=1'; });
+  $('#padUrlCopy').addEventListener('click', function(){
+    var v = $('#padUrl').value;
+    (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(function(){
+      toast('주소를 복사했습니다.');
+    }).catch(function(){ $('#padUrl').select(); toast('주소를 길게 눌러 복사해 주세요.'); });
+  });
+
+  /* pad mode events */
+  $('#padKeys').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    padKey(b.dataset.k);
+  });
+  $('#padGo').addEventListener('click', padGo);
+
+  document.addEventListener('visibilitychange', function(){
+    if(!document.hidden && pin && qTimer) pollQueue();
+  });
+
+  /* ---------- mode ---------- */
+  function showAdmin(){
+    $('#v-cust').classList.add('hidden'); $('#v-admin').classList.remove('hidden');
+    window.scrollTo(0,0);
+    if(pin){
+      api('/api/admin/ping', {admin:true}).then(function(j){
+        if(j.ok){ $('#pinGate').classList.add('hidden'); $('#adminMain').classList.remove('hidden'); applyCfg(j); bootAdmin(); }
+        else { lock(); }
+      }).catch(function(){ lock(); });
+    }
+  }
+  function showCust(){
+    $('#v-admin').classList.add('hidden'); $('#v-cust').classList.remove('hidden');
+  }
 
   /* ---------- boot ---------- */
-  renderPinPad(); paintDots();
-  loadCfg();
-  var last = LS('b9last');
-  if(last){ $('#cPhone').value = fmtPhone(last); }
-  if(/[?&#]admin/.test(location.href) || /admin/.test(location.hash)) showAdmin();
+  var q = location.search.toLowerCase();
+  var isPad = /[?&]pad=1/.test(q) || /[?&]pad$/.test(q);
+  var isAdmin = /[?&]admin/.test(q);
+  $('body').classList.toggle('is-admin', isAdmin);
+
+  if(isPad){
+    $('#v-cust').classList.add('hidden');
+    $('#v-pad').classList.remove('hidden');
+    loadCfg();
+    paintPad();
+  } else {
+    renderPinPad(); paintDots();
+    loadCfg();
+    var last = LS('b9last');
+    if(last){ $('#cPhone').value = fmtPhone(last); }
+    if(isAdmin) showAdmin();
+  }
 })();
 </script>
 </body>
