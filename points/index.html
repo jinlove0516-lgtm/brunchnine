@@ -708,10 +708,13 @@ input.target{border-color:rgba(216,178,106,.55);background:rgba(216,178,106,.06)
       if(document.hidden) return;
       api('/api/request/status', {body:{phone:custPhone}}).then(function(j){
         if(!j.ok) return;
-        if(j.state === 'done' || j.state === 'claimed'){
+        if(j.state === 'done'){
           clearInterval(custPoll); custPoll = null;
           showReqState('<div class="t"><i>✓</i> 적립이 완료되었습니다</div><div class="d">잔액을 확인해 주세요.</div>', false);
           custGo();
+        } else if(j.state === 'claimed'){
+          var elc = $('#cReqState .d');
+          if(elc) elc.innerHTML = '카운터에서 확인하고 있습니다.<br>잠시만 기다려 주세요.';
         } else if(j.state === 'none' || j.state === 'expired' || j.state === 'removed'){
           clearInterval(custPoll); custPoll = null;
         } else {
