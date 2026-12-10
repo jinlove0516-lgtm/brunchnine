@@ -18,6 +18,7 @@
 | `index.html` | 본문 · SEO 메타태그 · Schema.org `Restaurant`/`WebSite`/`FAQPage` JSON-LD |
 | `styles.css` | 크림·테라코타·네이비 톤 반응형 스타일 + 2026 크리스마스 시즌 레이어(HOLIDAY 2026) + `SCROLL POUR`(스크롤 드립 커피 장면) |
 | `script.js` | 모바일 메뉴, 그룹별 스크롤 등장 효과, **스크롤 드립 커피 스테이지 · 패럴랙스**(`requestAnimationFrame`), **서울 시간 기준 영업중 표시**, 캐릭터 버전 전환, 눈 내림 |
+| `assets/signature-stage.js` | **홈 첫 화면 시그니처 스테이지** — 상황·기분 칩 → 그 접시가 화면 가득, 좌우 넘김·자동 전환·키보드·스와이프, 5개 언어. 데이터는 `showcase/menu.js` 하나만 고치면 됩니다 |
 | `robots.txt` | 전체 허용 + 사이트맵 위치 |
 | `sitemap.xml` | 색인용 사이트맵 |
 | `404.html` | 없는 주소 접근 시 홈으로 안내 |
@@ -28,7 +29,7 @@
 | `game/` | 1탄 짝맞추기(럭키 매치) + 즉시 할인 복권 |
 | `game2/` | 2탄 틀린그림찾기 (매장 사진 5곳) |
 | `game3/` | 3탄 사진 퍼즐맞추기 (조각 탭 교환 · 9~16조각) |
-| `assets/i18n.js`, `assets/i18n/{en,ja,zh}.js` | 다국어 레이어 — 한국어 원문은 HTML에 두고 `?lang=`·저장값에 따라 바꿔 그립니다 |
+| `assets/i18n.js`, `assets/i18n/{en,ja,zh,fr}.js` | 다국어 레이어 — 한국어 원문은 HTML에 두고 `?lang=`·저장값에 따라 바꿔 그립니다 |
 | `menu-data/*.json` | 3.1 전체 메뉴판 원본 데이터(카테고리 19개·메뉴 136개, 4개 언어) |
 | `build_menu.py` | `menu-data/*.json` → `assets/menu-data.js` + `index.html`의 한국어 정적 메뉴판 생성 |
 | `assets/menu-board.js` | 메뉴판 카테고리 탭 + 영·일·중일 때 메뉴 데이터 렌더 |
@@ -39,7 +40,7 @@
 - 기본 접속 `https://brunch9.kr/` 은 **한국어**입니다.
 - 상단 시즌 바 오른쪽의 `한국어 | EN | 日本語 | 中文` 또는 모바일 메뉴 상단의 같은 바를 누르면 전체 페이지가 바뀝니다.
 - 바로 공유하는 주소: `https://brunch9.kr/?lang=en` · `?lang=ja` · `?lang=zh`
-- 한 번 고른 언어는 `localStorage`(`b9-lang`)에 저장되어 새로고침·재방문에도 유지됩니다.
+- 주소에 `?lang=` 이 없으면 언제나 한국어로 엽니다(이전 선택을 되살리지 않음). 언어를 누르면 주소에 `?lang=` 이 붙습니다.
 - 문구 수정: 한국어는 `index.html`, 다른 언어는 `assets/i18n/{en,ja,zh}.js` 의 같은 키(`data-i18n`)를 고칩니다.
 - 일본어·중국어 폰트(Noto Sans/Serif JP·SC)는 해당 언어로 볼 때만 내려받습니다.
 
