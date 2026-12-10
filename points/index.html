@@ -1207,7 +1207,7 @@ body.is-pad .padok .bar i{background:#235d6b}
     var keys = ['1','2','3','4','5','6','7','8','9','←','0','✓'];
     pad.innerHTML = keys.map(function(k){ return '<button data-k="' + k + '"' + (k === '✓' ? ' class="ok"' : '') + '>' + k + '</button>'; }).join('');
   }
-  var pinBuf = '';
+  var pinBuf = '', pinHold = false;
   function pinNeed(){ return Math.min(8, Math.max(4, Number(cfg.pinLen) || 4)); }
   function paintDots(){
     var need = pinNeed(), show = Math.max(need, pinBuf.length);
@@ -1223,16 +1223,24 @@ body.is-pad .padok .bar i{background:#235d6b}
     api('/api/admin/ping', {admin:true}).then(function(j){
       if(j.ok){
         SS('b9pin', pin);
+        pinHold = false;
         $('#pinGate').classList.add('hidden'); $('#adminMain').classList.remove('hidden');
         applyCfg(j);
         paintDots();
         bootAdmin();
       } else {
-        pinBuf = ''; pin = ''; paintDots();
-        var base = j._status===429 ? j.error : 'PIN이 맞지 않습니다.';
-        toast(base + (typed === 4 && j._status !== 429 ? ' 4자리보다 길게 정하셨다면 끝까지 누르고 ✓를 눌러 주세요.' : ''), true);
+        pin = '';
+        // 4자리로 실패했는데 실제 PIN이 더 길 수 있으니, 입력을 지우지 않고 이어서 누르게 한다
+        if(typed === 4 && pinNeed() === 4 && j._status === 401){
+          pinHold = true;
+          paintDots();
+          toast('PIN이 맞지 않습니다. 4자리보다 길게 정하셨다면 이어서 누르고 ✓를 눌러 주세요.', true);
+          return;
+        }
+        pinBuf = ''; pinHold = false; paintDots();
+        toast(j._status===429 ? j.error : 'PIN이 맞지 않습니다.', true);
       }
-    }).catch(function(){ toast('연결이 원활하지 않습니다.', true); pinBuf=''; pin=''; paintDots(); });
+    }).catch(function(){ toast('연결이 원활하지 않습니다.', true); pinBuf=''; pin=''; pinHold=false; paintDots(); });
   }
   function lock(){
     pin = ''; pinBuf = ''; SSdel('b9pin'); paintDots();
@@ -2266,12 +2274,12 @@ body.is-pad .padok .bar i{background:#235d6b}
   var pinTap = dedupeTap(80);
   bindTap($('#pinPad'), function(b){
     var k = b.dataset.k;
-    if(k === '←') pinBuf = pinBuf.slice(0,-1);
+    if(k === '←'){ pinBuf = pinBuf.slice(0,-1); pinHold = false; }
     else if(k === '✓'){ if(pinBuf.length >= 4) submitPin(); return; }
     else if(pinBuf.length < 8) pinBuf += k;
     paintDots();
     // 4자리(PIN 자릿수)를 다 누르면 바로 확인 — 예전 5자리 이상 PIN은 ✓로 제출
-    if(pinBuf.length === pinNeed() || pinBuf.length === 8) setTimeout(submitPin, 120);
+    if(!pinHold && (pinBuf.length === pinNeed() || pinBuf.length === 8)) setTimeout(submitPin, 120);
   });
 
   function activateTab(key){
