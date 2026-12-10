@@ -18,7 +18,10 @@
   --safe:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+button,input,textarea,select{touch-action:manipulation}
+button{-webkit-user-select:none;user-select:none}
 html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{
   font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   background:var(--bg); color:var(--cream); min-height:100vh;
@@ -94,7 +97,7 @@ input.target{border-color:rgba(216,178,106,.55);background:rgba(216,178,106,.06)
 .btn.sm{padding:11px 14px;font-size:13.5px;width:auto;border-radius:11px}
 .btn.danger{background:transparent;border:1px solid rgba(212,115,106,.4);color:#e8a49c;box-shadow:none}
 .row{display:flex;gap:8px}
-.row>*{flex:1}
+.row>*{flex:1;min-width:0}
 
 /* ---------- sections ---------- */
 .section{margin-top:26px}
@@ -157,11 +160,15 @@ input.target{border-color:rgba(216,178,106,.55);background:rgba(216,178,106,.06)
 .chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
 .chip{border:1px solid rgba(255,255,255,.11);background:transparent;color:var(--muted);border-radius:999px;padding:8px 13px;font-size:13px;font-family:inherit;cursor:pointer;font-variant-numeric:tabular-nums}
 .chip.on{border-color:rgba(216,178,106,.5);color:var(--gold);background:rgba(216,178,106,.10)}
-.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:6px}
-@media(max-width:520px){.statgrid{grid-template-columns:repeat(2,1fr)}}
-.stat{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:11px 8px;text-align:center}
-.stat .n{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--cream)}
-.stat .l{font-size:10px;color:var(--muted);margin-top:4px;letter-spacing:.02em}
+/* 통계: 얇은 1줄 요약 바 */
+.statbar{display:flex;align-items:center;flex-wrap:nowrap;overflow:hidden;min-width:0;
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);border-radius:11px;
+  padding:6px 2px;margin-bottom:10px}
+.statbar .st{display:flex;align-items:baseline;gap:5px;padding:0 11px;min-width:0;white-space:nowrap;flex:0 1 auto;overflow:hidden}
+.statbar .st+.st{border-left:1px solid rgba(255,255,255,.07)}
+.statbar em{font-style:normal;font-size:11px;color:var(--muted);letter-spacing:.02em}
+.statbar b{font-size:13px;font-weight:700;color:var(--cream);font-variant-numeric:tabular-nums}
+@media(max-width:560px){.statbar{flex-wrap:wrap;row-gap:3px}.statbar .st{flex:1 1 42%}}
 .memrow{display:flex;align-items:center;gap:11px;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.05);cursor:pointer}
 .memrow:last-child{border-bottom:none}
 .memrow .nm{flex:1;min-width:0}
@@ -182,21 +189,52 @@ input.target{border-color:rgba(216,178,106,.55);background:rgba(216,178,106,.06)
 .keys button:active{background:rgba(216,178,106,.26);transform:scale(.97)}
 .keys button.fn{font-size:14px;color:var(--gold);background:rgba(216,178,106,.08);border-color:rgba(216,178,106,.22)}
 .keys button.wide{grid-column:span 2}
-@media(min-width:900px){
-  .two-col{display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:16px;align-items:start}
+@media(min-width:700px){
+  .two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(206px,272px);gap:14px;align-items:start}
+  .two-col>*{min-width:0}
   .padcard{margin-top:0;position:sticky;top:8px}
   .keys button{height:52px;font-size:21px}
 }
 
+/* ---------- POS(카운터) 화면: 1024x768 터치 모니터에서 한 화면에 ---------- */
+body.is-admin .adminbar{margin-bottom:8px}
+body.is-admin .qbar{padding:8px 10px;border-radius:13px;margin-bottom:10px}
+body.is-admin .qhead b{font-size:11.5px}
+body.is-admin .qlist{margin-top:6px}
+body.is-admin .qempty{font-size:11px}
+body.is-admin .tabs{margin-bottom:10px}
+body.is-admin .tabs button{padding:8px 4px;font-size:13px}
+body.is-admin .field{margin-bottom:8px}
+body.is-admin label.lbl{margin-bottom:5px;font-size:11.5px}
+body.is-admin input[type=text],body.is-admin input[type=tel],body.is-admin input[type=number],body.is-admin textarea,body.is-admin select{padding:11px 13px;font-size:16px;border-radius:12px}
+body.is-admin input.phone{font-size:19px}
+body.is-admin .methods{margin-top:10px;gap:8px}
+body.is-admin .mbtn{padding:11px 12px 10px;border-radius:14px}
+body.is-admin .mbtn b{font-size:21px}
+body.is-admin .mbtn .m1{font-size:11px}
+body.is-admin .mbtn .m2{font-size:11.5px;margin-top:3px}
+body.is-admin .note{font-size:11.5px}
+body.is-admin .section{margin-top:14px}
+body.is-admin .padcard{padding:10px}
+body.is-admin .padtargets{margin-bottom:8px}
+@media(min-width:700px) and (max-height:800px){
+  body.is-admin .wrap.wide{padding-top:10px}
+  body.is-admin .keys button{height:46px;font-size:20px}
+  body.is-admin .mbtn b{font-size:20px}
+  body.is-admin .qempty{font-size:10.5px}
+  body.is-admin .section{margin-top:10px}
+}
+
 /* 적립 방식 큰 버튼 */
 .methods{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.methods>*{min-width:0}
 .mbtn{position:relative;border-radius:16px;padding:14px 14px 13px;cursor:pointer;font-family:inherit;text-align:left;transition:.12s;
   border:1px solid rgba(216,178,106,.35);color:var(--cream)}
 .mbtn:active{transform:translateY(1px)}
 .mbtn.card{background:linear-gradient(160deg,#17463a,#0f2e25)}
 .mbtn.cash{background:linear-gradient(160deg,#4a3a17,#2a2210);border-color:rgba(216,178,106,.55)}
 .mbtn .m1{display:block;font-size:11.5px;letter-spacing:.06em;color:var(--muted)}
-.mbtn b{display:block;font-family:'DM Serif Display',serif;font-size:23px;line-height:1.15;margin-top:2px;
+.mbtn b{display:block;font-family:'DM Serif Display',serif;font-size:23px;line-height:1.15;margin-top:2px;white-space:nowrap;
   background:linear-gradient(180deg,#f7e7c4,#d8b26a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .mbtn .m2{display:block;font-size:12px;color:#8fe0b7;margin-top:5px;font-variant-numeric:tabular-nums}
 .mbtn[disabled]{opacity:.55}
@@ -244,6 +282,30 @@ input.target{border-color:rgba(216,178,106,.55);background:rgba(216,178,106,.06)
   .padmain{padding:16px 18px calc(16px + var(--safe));justify-content:flex-start}
   .padnum{padding:6px 0 10px;margin-bottom:12px}
   .keys-pad button{height:clamp(46px,6.4vh,64px)}
+}
+
+/* ---------- 가로(태블릿·공기계): 주소창까지 포함한 실제 높이(dvh)에 맞춰 컴팩트 ---------- */
+@media (orientation:landscape){
+  .padwrap{min-height:100vh;min-height:100dvh}
+  .padside{padding:clamp(12px,2.4dvh,28px) clamp(16px,2.2vw,30px)}
+  .padside h1{font-size:clamp(18px,2.3vw,23px);line-height:1.25;margin:0 0 6px}
+  .padside .lead{font-size:12.5px;line-height:1.5;margin:0 0 clamp(8px,1.6dvh,14px)}
+  .benefits{gap:clamp(5px,1.2dvh,9px)}
+  .benefits li{padding:clamp(6px,1.2dvh,11px) 12px;border-radius:12px;gap:10px}
+  .benefits .bt b{font-size:12.5px}
+  .benefits .bt span{font-size:10.5px}
+  .benefits .bi{font-size:11px;padding:3px 7px}
+  .benefits .bv{font-size:18px}
+  .padside .foot{margin-top:clamp(8px,1.6dvh,14px);font-size:10.5px;line-height:1.5}
+  .padmain{padding:clamp(6px,1.8dvh,20px) 20px calc(clamp(6px,1.8dvh,20px) + var(--safe))}
+  .padlabel{font-size:11px;margin-bottom:2px}
+  .padnum{font-size:clamp(22px,3.2vw,32px);padding:0 0 clamp(5px,1.1dvh,12px);margin-bottom:clamp(5px,1.2dvh,14px);min-height:0}
+  .keys-pad{gap:clamp(4px,1dvh,8px)}
+  .keys-pad button{height:clamp(38px,6.2vh,60px);font-size:clamp(18px,2.2vh,24px)}
+  .keys-pad button{height:clamp(38px,6.2dvh,60px);font-size:clamp(18px,2.2dvh,24px)}
+  .pad-go{margin-top:clamp(5px,1.2dvh,11px);padding:clamp(10px,1.9dvh,17px);font-size:clamp(16px,2.1vh,19px)}
+  .padfoot{margin-top:clamp(3px,0.9dvh,9px);font-size:11px}
+  .pad-foot-note{margin-top:clamp(3px,0.9dvh,9px);font-size:10.5px;line-height:1.45}
 }
 
 /* ---------- toast / modal ---------- */
@@ -400,22 +462,15 @@ input.target{border-color:rgba(216,178,106,.55);background:rgba(216,178,106,.06)
       <section id="tab-earn">
         <div class="two-col">
           <div>
-            <div class="statgrid" id="stats"></div>
+            <div class="statbar" id="stats"></div>
 
-            <div class="field" style="margin-top:14px">
+            <div class="field" style="margin-top:4px">
               <label class="lbl">손님 휴대폰 번호</label>
               <input id="aPhone" class="phone" type="tel" inputmode="numeric" placeholder="010-0000-0000" maxlength="13">
             </div>
             <div class="row">
               <div class="field"><label class="lbl">이름 (선택)</label><input id="aName" type="text" placeholder="김나인" maxlength="20"></div>
               <div class="field"><label class="lbl">결제 금액</label><input id="aAmount" type="text" inputmode="numeric" autocomplete="off" placeholder="12000"></div>
-            </div>
-            <div class="chips" id="amtChips">
-              <button class="chip" data-amt="8000">8,000</button>
-              <button class="chip" data-amt="12000">12,000</button>
-              <button class="chip" data-amt="15000">15,000</button>
-              <button class="chip" data-amt="20000">20,000</button>
-              <button class="chip" data-amt="30000">30,000</button>
             </div>
 
             <div class="methods">
@@ -430,7 +485,7 @@ input.target{border-color:rgba(216,178,106,.55);background:rgba(216,178,106,.06)
                 <span class="m2" data-preview="cash">+0P</span>
               </button>
             </div>
-            <p class="note" id="earnHint" style="margin:10px 0 0">번호와 금액을 넣고 <b style="color:var(--gold)">카드 1%</b> 또는 <b style="color:var(--gold)">현금 2%</b>를 누르면 바로 적립됩니다.</p>
+            <p class="note" id="earnHint" style="margin:8px 0 0">금액을 넣으면 버튼에 받으실 포인트가 바로 표시됩니다.<br>결제 방식(<b style="color:var(--gold)">카드 1%</b> 또는 <b style="color:var(--gold)">현금 2%</b>)을 누르면 그 자리에서 적립 완료됩니다.</p>
 
             <div class="section">
               <h2>최근 처리</h2>
@@ -600,6 +655,16 @@ input.target{border-color:rgba(216,178,106,.55);background:rgba(216,178,106,.06)
     if(j && j._status === 401){ lock(); toast('PIN이 만료되었습니다. 다시 입력해 주세요.', true); return true; }
     toast((j && j.error) || '문제가 생겼습니다. 잠시 뒤 다시 시도해 주세요.', true);
     return true;
+  }
+  /* 터치 모니터(Windows Chrome)에서 한 번 눌러도 click이 두 번 들어오는 경우를 막는다.
+     키패드는 click 리스너 하나만 쓰고, 같은 버튼이 80ms 안에 또 들어오면 무시한다. */
+  function dedupeTap(ms){
+    var lastKey = '', lastAt = 0, win = ms || 80;
+    return function(key){
+      var now = Date.now();
+      if(key === lastKey && (now - lastAt) < win) return false;
+      lastKey = key; lastAt = now; return true;
+    };
   }
 
   /* ---------- config ---------- */
@@ -833,11 +898,13 @@ input.target{border-color:rgba(216,178,106,.55);background:rgba(216,178,106,.06)
       else el.value = d;
       el.dispatchEvent(new Event('input', {bubbles:true}));
     }
+    var tapOnce = dedupeTap(80);
     host.addEventListener('click', function(e){
       var tb = e.target.closest('.padtargets button');
-      if(tb){ select(Number(tb.dataset.t)); return; }
+      if(tb){ if(tapOnce('t' + tb.dataset.t)) select(Number(tb.dataset.t)); return; }
       var kb = e.target.closest('.keys button');
       if(!kb) return;
+      if(!tapOnce('k' + kb.dataset.k)) return;   // 두 번 들어온 한 번의 터치 무시
       var f = fields[cur], el = $(f.sel);
       var curDigits = digits(el.value);
       var k = kb.dataset.k;
@@ -878,10 +945,10 @@ input.target{border-color:rgba(216,178,106,.55);background:rgba(216,178,106,.06)
       applyCfg(j);
       var s = j.stats || {};
       $('#stats').innerHTML =
-        '<div class="stat"><div class="n">' + num(s.members) + '</div><div class="l">전체 회원</div></div>' +
-        '<div class="stat"><div class="n">' + num(s.outstanding) + '</div><div class="l">미사용 적립금</div></div>' +
-        '<div class="stat"><div class="n">' + num(s.todayEarnPoints) + '</div><div class="l">오늘 적립</div></div>' +
-        '<div class="stat"><div class="n">' + num(s.waiting||0) + '</div><div class="l">대기 요청</div></div>';
+        '<span class="st"><em>전체 회원</em><b>' + num(s.members) + '</b></span>' +
+        '<span class="st"><em>미사용 적립금</em><b>' + num(s.outstanding) + 'P</b></span>' +
+        '<span class="st"><em>오늘 적립</em><b>' + num(s.todayEarnPoints) + 'P</b></span>' +
+        '<span class="st"><em>대기</em><b>' + num(s.waiting||0) + '</b></span>';
       renderRecent(j.recent || []);
       earnPreview();
     }).catch(function(){ toast('최근 내역을 불러오지 못했습니다.', true); });
@@ -907,8 +974,8 @@ input.target{border-color:rgba(216,178,106,.55);background:rgba(216,178,106,.06)
     var pCard = Math.floor(amt * (Number(cfg.rateCard)||0) / 100);
     var pCash = Math.floor(amt * (Number(cfg.rateCash)||0) / 100);
     var a = $('[data-preview="card"]'), b = $('[data-preview="cash"]');
-    if(a) a.textContent = '+' + num(pCard) + 'P';
-    if(b) b.textContent = '+' + num(pCash) + 'P';
+    if(a) a.textContent = amt > 0 ? '+' + num(pCard) + 'P' : '금액 입력';
+    if(b) b.textContent = amt > 0 ? '+' + num(pCash) + 'P' : '금액 입력';
   }
 
   function earnGo(method){
@@ -1218,9 +1285,11 @@ input.target{border-color:rgba(216,178,106,.55);background:rgba(216,178,106,.06)
   $('#toAdmin').addEventListener('click', function(){ showAdmin(); });
   $('#logout').addEventListener('click', function(){ lock(); });
 
+  var pinTap = dedupeTap(80);
   $('#pinPad').addEventListener('click', function(e){
     var b = e.target.closest('button'); if(!b) return;
     var k = b.dataset.k;
+    if(!pinTap(k)) return;
     if(k === '←') pinBuf = pinBuf.slice(0,-1);
     else if(k === 'C') pinBuf = '';
     else if(pinBuf.length < 4) pinBuf += k;
@@ -1261,11 +1330,6 @@ input.target{border-color:rgba(216,178,106,.55);background:rgba(216,178,106,.06)
   });
   $('#earnCard').addEventListener('click', function(){ earnGo('card'); });
   $('#earnCash').addEventListener('click', function(){ earnGo('cash'); });
-  $('#amtChips').addEventListener('click', function(e){
-    var b = e.target.closest('.chip'); if(!b) return;
-    $('#aAmount').value = Number(b.dataset.amt).toLocaleString('ko-KR'); earnPreview();
-    $$('#amtChips .chip').forEach(function(x){ x.classList.toggle('on', x === b); });
-  });
 
   $('#uPhone').addEventListener('input', function(){ this.value = fmtPhone(this.value); });
   $('#uPhone').addEventListener('keydown', function(e){ if(e.key === 'Enter') useFind(); });
@@ -1306,8 +1370,10 @@ input.target{border-color:rgba(216,178,106,.55);background:rgba(216,178,106,.06)
   });
 
   /* pad mode events */
+  var padTap = dedupeTap(80);
   $('#padKeys').addEventListener('click', function(e){
     var b = e.target.closest('button'); if(!b) return;
+    if(!padTap(b.dataset.k)) return;
     padKey(b.dataset.k);
   });
   $('#padGo').addEventListener('click', padGo);
@@ -1318,6 +1384,7 @@ input.target{border-color:rgba(216,178,106,.55);background:rgba(216,178,106,.06)
 
   /* ---------- mode ---------- */
   function showAdmin(){
+    $('body').classList.add('is-admin');
     $('#v-cust').classList.add('hidden'); $('#v-admin').classList.remove('hidden');
     window.scrollTo(0,0);
     if(pin){
