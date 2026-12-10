@@ -3326,6 +3326,11 @@ body.stage-view .floating-actions{
   box-shadow:0 10px 24px -14px rgba(0,0,0,.8);
 }
 .sh-chip:focus-visible{ outline:2px solid var(--sh-accent); outline-offset:3px; }
+/* 데이터 스크립트가 늦거나 실패해도 빈 껍데기가 보이지 않게 */
+.sh-chips:empty{ display:none; }
+.sh-rail-list:empty{ display:none; }
+.sh-rail:has(.sh-rail-list:empty){ display:none; }
+.sh-ticks:empty{ display:none; }
 
 /* ---------- 아래 : 접시 이름 · 가격 · CTA ---------- */
 .sh-kicker{
