@@ -1017,6 +1017,7 @@ input.target{border-color:rgba(216,178,106,.55);background:rgba(216,178,106,.06)
   }
 
   function voidTxn(id){
+    if(!confirm('이 내역을 취소할까요?\n적립·사용이 바로 되돌려집니다.')) return;
     api('/api/admin/void', {admin:true, body:{txnId:id, reason:'카운터 취소'}}).then(function(j){
       if(!j.ok){ fail(j); return; }
       toast('취소 처리했습니다. 잔액 ' + num(j.balance) + 'P');
