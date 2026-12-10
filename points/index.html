@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>브런치나인 포인트</title>
+<meta name="theme-color" content="#07110e">
+<meta name="description" content="브런치나인 적립금 조회 — 휴대폰 번호로 내 포인트를 확인하세요.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&display=swap">
+<style>
+:root{
+  --bg:#07110e; --bg-2:#0a1712; --card:#0d241c; --card-2:#123027;
+  --gold:#d8b26a; --gold-dim:#a5844a; --cream:#f5efe2; --muted:#93a89e;
+  --line:rgba(216,178,106,.20); --green:#3fae7a; --red:#d4736a;
+  --r:18px;
+  --safe:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  background:var(--bg); color:var(--cream); min-height:100vh;
+  background-image:radial-gradient(120% 60% at 50% -10%,rgba(216,178,106,.10),transparent 60%),radial-gradient(90% 50% at 100% 100%,rgba(35,110,80,.22),transparent 60%);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; opacity:.35; z-index:0;
+  background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.014) 0 1px,transparent 1px 3px);
+}
+.wrap{position:relative;z-index:1;max-width:430px;margin:0 auto;padding:22px 18px calc(34px + var(--safe))}
+@media(min-width:760px){.wrap{max-width:560px;padding-top:38px}}
+
+/* ---------- brand ---------- */
+.brand{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:18px}
+.brand .mark{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-family:'Bodoni Moda',serif;font-size:14px;color:var(--gold)}
+.brand .en{font-family:'Bodoni Moda',serif;letter-spacing:.34em;font-size:13px;color:var(--gold);text-transform:uppercase}
+.brand .ko{font-size:11px;letter-spacing:.18em;color:var(--muted)}
+
+/* ---------- headings ---------- */
+h1{font-size:21px;margin:0 0 6px;letter-spacing:-.01em;font-weight:700}
+.sub{color:var(--muted);font-size:13.5px;line-height:1.55;margin:0 0 18px}
+
+/* ---------- pass card ---------- */
+.pass{
+  position:relative;border-radius:22px;padding:20px 20px 18px;overflow:hidden;
+  background:linear-gradient(150deg,#12332a 0%,#0c261e 46%,#0a1d17 100%);
+  border:1px solid rgba(216,178,106,.38);
+  box-shadow:0 24px 60px -30px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06);
+}
+.pass::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(70% 120% at 90% -30%,rgba(216,178,106,.20),transparent 55%);
+}
+.pass .row1{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.pass .name{font-size:13px;color:var(--muted);letter-spacing:.02em}
+.pass .name b{color:var(--cream);font-weight:600;font-size:15px;letter-spacing:.01em;display:block;margin-top:3px}
+.pass .whose{font-size:10.5px;letter-spacing:.22em;color:var(--gold-dim);text-transform:uppercase;padding-top:3px}
+.bal{display:flex;align-items:baseline;gap:6px;margin:16px 0 2px}
+.bal .num{font-family:'Bodoni Moda',serif;font-size:54px;line-height:.94;letter-spacing:-.02em;font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,#f7e7c4,#d8b26a 62%,#b08c4e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bal .p{font-family:'Bodoni Moda',serif;font-size:22px;color:var(--gold);opacity:.9}
+.pass .hint{font-size:12px;color:var(--muted);margin-top:9px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.pill{border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:11px;color:var(--gold);letter-spacing:.04em}
+.pill.ok{border-color:rgba(63,174,122,.45);color:#8fe0b7;background:rgba(63,174,122,.10)}
+.rule{margin-top:14px;padding-top:12px;border-top:1px dashed rgba(216,178,106,.24);font-size:11.5px;color:var(--muted);line-height:1.5}
+
+/* ---------- form ---------- */
+.field{margin-bottom:12px}
+label.lbl{display:block;font-size:12px;color:var(--muted);margin:0 0 7px;letter-spacing:.04em}
+input[type=text],input[type=tel],input[type=number],textarea,select{
+  width:100%;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.10);border-radius:14px;
+  color:var(--cream);font-size:17px;font-family:inherit;padding:14px 15px;outline:none;transition:.16s;
+}
+input::placeholder,textarea::placeholder{color:#5f756c}
+input:focus,textarea:focus,select:focus{border-color:rgba(216,178,106,.55);background:rgba(216,178,106,.06)}
+.phone{font-size:20px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.btn{
+  width:100%;border:none;border-radius:14px;padding:16px;font-size:16px;font-weight:700;font-family:inherit;
+  background:linear-gradient(180deg,#e6c88a,#cfa75f);color:#241a08;cursor:pointer;transition:.16s;
+  box-shadow:0 12px 26px -14px rgba(216,178,106,.7);
+}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.5}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--cream);box-shadow:none;font-weight:600}
+.btn.dark{background:rgba(255,255,255,.06);color:var(--cream);box-shadow:none}
+.btn.sm{padding:11px 14px;font-size:13.5px;width:auto;border-radius:11px}
+.btn.danger{background:transparent;border:1px solid rgba(212,115,106,.4);color:#e8a49c;box-shadow:none}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+
+/* ---------- sections ---------- */
+.section{margin-top:26px}
+.section h2{font-size:12.5px;letter-spacing:.16em;color:var(--gold-dim);text-transform:uppercase;margin:0 0 12px;font-weight:600}
+.ledger{list-style:none;margin:0;padding:0;border:1px solid rgba(255,255,255,.07);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.022)}
+.ledger li{display:flex;align-items:center;gap:12px;padding:13px 15px;border-bottom:1px solid rgba(255,255,255,.05)}
+.ledger li:last-child{border-bottom:none}
+.ledger .dot{width:7px;height:7px;border-radius:50%;flex:none;background:var(--gold)}
+.ledger .dot.use{background:var(--red)}
+.ledger .dot.void{background:#607a6f}
+.ledger .t{flex:1;min-width:0}
+.ledger .t .k{font-size:13.5px;color:var(--cream)}
+.ledger .t .d{font-size:11.5px;color:var(--muted);margin-top:2px}
+.ledger .v{font-variant-numeric:tabular-nums;font-size:15px;font-weight:600;color:#e7c88c;white-space:nowrap}
+.ledger .v.use{color:#e0a29a}
+.ledger .v small{display:block;font-weight:400;font-size:10.5px;color:var(--muted);text-align:right;margin-top:2px}
+.empty{padding:26px 16px;text-align:center;color:var(--muted);font-size:13px;border:1px dashed rgba(255,255,255,.09);border-radius:16px}
+
+/* ---------- admin ---------- */
+.adminbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.adminbar .tag{font-size:11px;letter-spacing:.2em;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.tabs{display:flex;gap:4px;background:rgba(255,255,255,.05);border-radius:13px;padding:4px;margin-bottom:18px}
+.tabs button{flex:1;border:none;background:transparent;color:var(--muted);font-family:inherit;font-size:13.5px;font-weight:600;padding:10px 4px;border-radius:10px;cursor:pointer;transition:.15s}
+.tabs button.on{background:rgba(216,178,106,.14);color:var(--gold);box-shadow:inset 0 0 0 1px rgba(216,178,106,.25)}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.chip{border:1px solid rgba(255,255,255,.11);background:transparent;color:var(--muted);border-radius:999px;padding:8px 13px;font-size:13px;font-family:inherit;cursor:pointer;font-variant-numeric:tabular-nums}
+.chip.on{border-color:rgba(216,178,106,.5);color:var(--gold);background:rgba(216,178,106,.10)}
+.calc{display:flex;justify-content:space-between;align-items:center;background:rgba(216,178,106,.07);border:1px dashed rgba(216,178,106,.3);border-radius:13px;padding:12px 14px;margin-top:12px;font-size:13px;color:var(--muted)}
+.calc b{font-size:19px;color:var(--gold);font-variant-numeric:tabular-nums;font-family:'Bodoni Moda',serif}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}
+.stat{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:12px 10px;text-align:center}
+.stat .n{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--cream)}
+.stat .l{font-size:10.5px;color:var(--muted);margin-top:4px;letter-spacing:.02em}
+.memrow{display:flex;align-items:center;gap:11px;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.05);cursor:pointer}
+.memrow:last-child{border-bottom:none}
+.memrow .nm{flex:1;min-width:0}
+.memrow .nm b{font-size:14px;font-weight:600;display:block}
+.memrow .nm span{font-size:11.5px;color:var(--muted)}
+.memrow .b{font-variant-numeric:tabular-nums;color:var(--gold);font-size:14px;font-weight:600}
+.note{font-size:12px;color:var(--muted);line-height:1.6}
+.card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:15px}
+.divide{height:1px;background:rgba(255,255,255,.07);margin:16px 0}
+
+/* ---------- toast / modal ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(22px + var(--safe));transform:translate(-50%,20px);z-index:60;
+  background:#12332a;border:1px solid rgba(216,178,106,.45);color:var(--cream);border-radius:14px;
+  padding:13px 18px;font-size:14px;box-shadow:0 20px 50px -18px #000;opacity:0;transition:.22s;pointer-events:none;max-width:88vw;text-align:center;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.err{border-color:rgba(212,115,106,.5);background:#2a1614}
+.overlay{position:fixed;inset:0;background:rgba(4,10,8,.74);backdrop-filter:blur(6px);z-index:70;display:none;place-items:center;padding:24px}
+.overlay.on{display:grid}
+.sheet{width:100%;max-width:360px;background:linear-gradient(160deg,#12332a,#0b211a);border:1px solid rgba(216,178,106,.4);border-radius:22px;padding:24px;text-align:center;box-shadow:0 30px 80px -30px #000}
+.sheet .big{font-family:'Bodoni Moda',serif;font-size:44px;color:var(--gold);line-height:1;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.sheet .t1{font-size:13px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+.sheet .t2{font-size:15px;margin:10px 0 18px;color:var(--cream)}
+.pinpad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}
+.pinpad button{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:var(--cream);font-family:'Bodoni Moda',serif;font-size:22px;padding:15px 0;border-radius:14px;cursor:pointer}
+.pinpad button:active{background:rgba(216,178,106,.18)}
+.pindots{display:flex;gap:11px;justify-content:center;margin:14px 0 4px}
+.pindots i{width:11px;height:11px;border-radius:50%;border:1px solid var(--gold-dim);display:block}
+.pindots i.on{background:var(--gold);border-color:var(--gold)}
+.foot{text-align:center;margin-top:26px;font-size:11.5px;color:#4f6459;line-height:1.8}
+.foot a{color:#7f938a;text-decoration:none;border-bottom:1px dotted #4f6459;cursor:pointer}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <div class="mark">9</div>
+    <div>
+      <div class="en">Brunch Nine</div>
+      <div class="ko">마곡 · POINT</div>
+    </div>
+  </div>
+
+  <!-- ================= 손님 모드 ================= -->
+  <main id="cust">
+    <h1>내 적립금</h1>
+    <p class="sub">결제하실 때 남긴 휴대폰 번호를 입력해 주세요.<br>적립 내역과 사용 가능한 포인트를 바로 확인하실 수 있습니다.</p>
+
+    <div class="field">
+      <input id="cPhone" class="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13">
+    </div>
+    <button id="cGo" class="btn">적립금 조회</button>
+
+    <div id="cResult" class="section hidden"></div>
+
+    <div class="section">
+      <h2>적립 안내</h2>
+      <div class="card note" id="cRule">불러오는 중…</div>
+    </div>
+  </main>
+
+  <!-- ================= 관리자 모드 ================= -->
+  <main id="admin" class="hidden">
+    <div id="pinGate">
+      <h1>직원용 화면</h1>
+      <p class="sub">카운터에서 포인트를 적립·사용할 때 씁니다.<br>4자리 PIN을 입력해 주세요.</p>
+      <div class="pindots" id="pinDots"><i></i><i></i><i></i><i></i></div>
+      <div class="pinpad" id="pinPad"></div>
+      <p class="note" style="text-align:center;margin-top:16px">처음 설정된 PIN은 대표님께 따로 안내드렸습니다.</p>
+    </div>
+
+    <div id="adminMain" class="hidden">
+      <div class="adminbar">
+        <div><span class="tag">COUNTER</span></div>
+        <button class="btn sm dark" id="logout">잠금</button>
+      </div>
+
+      <div class="tabs" id="tabs">
+        <button data-tab="earn" class="on">적립</button>
+        <button data-tab="use">사용</button>
+        <button data-tab="cust">고객</button>
+        <button data-tab="set">설정</button>
+      </div>
+
+      <!-- 적립 -->
+      <section id="tab-earn">
+        <div class="statgrid" id="stats"></div>
+        <div class="field" style="margin-top:14px">
+          <label class="lbl">손님 휴대폰 번호</label>
+          <input id="aPhone" class="phone" type="tel" inputmode="numeric" placeholder="010-0000-0000" maxlength="13">
+        </div>
+        <div class="row">
+          <div class="field"><label class="lbl">이름 (선택)</label><input id="aName" type="text" placeholder="김나인" maxlength="20"></div>
+          <div class="field"><label class="lbl">결제 금액</label><input id="aAmount" type="number" inputmode="numeric" placeholder="12000"></div>
+        </div>
+        <div class="chips" id="amtChips">
+          <button class="chip" data-amt="8000">8,000</button>
+          <button class="chip" data-amt="12000">12,000</button>
+          <button class="chip" data-amt="15000">15,000</button>
+          <button class="chip" data-amt="20000">20,000</button>
+          <button class="chip" data-amt="30000">30,000</button>
+        </div>
+        <div class="calc"><span>적립 예정</span><b id="earnPreview">0P</b></div>
+        <div style="margin-top:12px"><button class="btn" id="earnGo">적립하기</button></div>
+
+        <div class="section">
+          <h2>최근 처리</h2>
+          <ul class="ledger" id="recent"></ul>
+        </div>
+      </section>
+
+      <!-- 사용 -->
+      <section id="tab-use" class="hidden">
+        <div class="field">
+          <label class="lbl">손님 휴대폰 번호</label>
+          <div class="row"><input id="uPhone" class="phone" type="tel" inputmode="numeric" placeholder="010-0000-0000" maxlength="13"><button class="btn sm ghost" id="uFind" style="flex:0 0 92px">조회</button></div>
+        </div>
+        <div id="uInfo" class="card hidden" style="margin-bottom:14px"></div>
+        <div class="field">
+          <label class="lbl">사용할 포인트</label>
+          <input id="uPoints" type="number" inputmode="numeric" placeholder="1000">
+        </div>
+        <div class="chips" id="useChips"></div>
+        <div style="margin-top:14px"><button class="btn" id="useGo" disabled>포인트 사용</button></div>
+      </section>
+
+      <!-- 고객 -->
+      <section id="tab-cust" class="hidden">
+        <div class="field"><input id="search" type="text" placeholder="이름 또는 번호 검색"></div>
+        <div id="memList" class="ledger" style="border-radius:16px"></div>
+      </section>
+
+      <!-- 설정 -->
+      <section id="tab-set" class="hidden">
+        <div class="card">
+          <div class="field"><label class="lbl">적립률 (%)</label><input id="setRate" type="number" step="0.5" min="0" max="30"></div>
+          <div class="field"><label class="lbl">최소 사용 포인트 (P)</label><input id="setMin" type="number" min="0" step="100"></div>
+          <div class="field"><label class="lbl">손님 화면에 보이는 안내 문구</label><textarea id="setNotice" rows="2" maxlength="200"></textarea></div>
+          <button class="btn" id="setSave">저장</button>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <label class="lbl">관리자 PIN 변경 (숫자 4자리)</label>
+          <div class="row"><input id="setPin" type="tel" inputmode="numeric" maxlength="4" placeholder="새 PIN"><button class="btn sm ghost" id="setPinSave" style="flex:0 0 84px">변경</button></div>
+          <p class="note" style="margin:10px 0 0">PIN을 바꾸면 이 화면은 다시 잠깁니다.</p>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <label class="lbl">기존 회원 가져오기 (카솔 엑셀 → CSV)</label>
+          <p class="note" style="margin:0 0 10px">엑셀에서 <b>다른 이름으로 저장 → CSV</b> 로 내보낸 파일을 그대로 올리면 됩니다. 열 이름이 ‘휴대폰·이름·포인트’면 자동으로 인식합니다.</p>
+          <input type="file" id="csvFile" accept=".csv,text/csv,text/plain" style="font-size:13px;color:var(--muted)">
+          <div class="chips" style="margin-top:10px">
+            <button class="chip on" data-mode="set">잔액 그대로 덮어쓰기</button>
+            <button class="chip" data-mode="add">기존 잔액에 더하기</button>
+          </div>
+          <div id="csvPreview" class="note" style="margin-top:10px"></div>
+          <button class="btn dark" id="csvGo" style="margin-top:10px" disabled>가져오기 실행</button>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <label class="lbl">회원 전체 내보내기</label>
+          <button class="btn dark" id="csvOut">CSV 파일로 저장</button>
+        </div>
+
+        <div class="divide"></div>
+        <p class="foot">브런치나인 포인트 · brunch9.kr/points<br>문의는 매장 카운터로 부탁드립니다.</p>
+      </section>
+    </div>
+  </main>
+
+  <div class="foot" id="footSwitch">
+    <a id="toAdmin">직원용 화면 열기</a>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="overlay" id="overlay"><div class="sheet" id="sheet"></div></div>
+
+<script>
+(function(){
+  'use strict';
+  var API = /workers\.dev$/.test(location.hostname) ? '' : 'https://brunch9-points.0516jinlove.workers.dev';
+  var $ = function(s,r){ return (r||document).querySelector(s); };
+  var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  var cfg = {rate:5, minRedeem:1000, notice:'', shop:'브런치나인'};
+  var pin = sessionStorage.getItem('b9pin') || '';
+  var lastMember = null;
+
+  /* ---------- utils ---------- */
+  function fmtPhone(v){
+    var d = String(v||'').replace(/[^0-9]/g,'').slice(0,11);
+    if(d.length<=3) return d;
+    if(d.length<=7) return d.slice(0,3)+'-'+d.slice(3);
+    if(d.length<=10) return d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6);
+    return d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7);
+  }
+  function digits(v){ return String(v||'').replace(/[^0-9]/g,''); }
+  function num(n){ return (Number(n)||0).toLocaleString('ko-KR'); }
+  function when(iso){
+    if(!iso) return '';
+    var d = new Date(iso);
+    if(isNaN(d)) return '';
+    var f = new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
+    return f.format(d);
+  }
+  var toastTimer;
+  function toast(msg, isErr){
+    var t = $('#toast'); t.textContent = msg; t.className = 'toast on' + (isErr?' err':'');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.className = 'toast'; }, 2400);
+  }
+  function api(path, opts){
+    opts = opts || {};
+    var headers = {'Content-Type':'application/json'};
+    if(opts.admin && pin) headers['X-Pin'] = pin;
+    return fetch(API + path, {
+      method: opts.method || (opts.body ? 'POST' : 'GET'),
+      headers: headers,
+      body: opts.body ? JSON.stringify(opts.body) : undefined
+    }).then(function(r){
+      return r.json().catch(function(){ return {ok:false,error:'응답을 읽지 못했습니다.'}; })
+        .then(function(j){ j._status = r.status; return j; });
+    });
+  }
+  function fail(j){
+    if(j && j._status === 401){ lock(); toast('PIN이 만료되었습니다. 다시 입력해 주세요.', true); return true; }
+    toast((j && j.error) || '문제가 생겼습니다. 잠시 뒤 다시 시도해 주세요.', true);
+    return true;
+  }
+
+  /* ---------- config ---------- */
+  function ruleText(){
+    var rate = Number(cfg.rate)||0, min = Number(cfg.minRedeem)||0;
+    var base = '결제 금액의 ' + rate + '%가 포인트로 적립됩니다. ' + num(min) + 'P부터 사용할 수 있고, 1P = 1원입니다.';
+    return base + (cfg.notice ? '<br><span style="color:#7f938a">' + cfg.notice + '</span>' : '');
+  }
+  function loadCfg(){
+    return api('/api/config').then(function(j){
+      if(j && j.ok){ cfg.rate = j.rate; cfg.minRedeem = j.minRedeem; cfg.notice = j.notice||''; cfg.shop = j.shop||'브런치나인'; }
+      $('#cRule').innerHTML = ruleText();
+    }).catch(function(){ $('#cRule').textContent = '연결이 잠시 원활하지 않습니다. 매장 카운터에 문의해 주세요.'; });
+  }
+
+  /* ---------- customer ---------- */
+  function renderCust(j, phone){
+    var el = $('#cResult'); el.classList.remove('hidden');
+    if(!j.found){
+      el.innerHTML = '<div class="empty">이 번호로 적립된 내역이 없습니다.<br><span style="color:#7f938a;font-size:12px">결제하실 때 번호를 남기시면 다음 방문부터 적립됩니다.</span></div>';
+      return;
+    }
+    var canUse = j.balance >= Number(cfg.minRedeem);
+    var hist = (j.history||[]).map(function(t){
+      var k = t.type === 'redeem' ? '사용' : (t.type === 'void' ? '취소' : (t.type === 'migrate' ? '이관 적립' : '적립'));
+      var memo = t.memo ? ' · ' + t.memo : (t.amount ? ' · 결제 ' + num(t.amount) + '원' : '');
+      return '<li><span class="dot ' + (t.type==='redeem'?'use':(t.type==='void'?'void':'')) + '"></span>' +
+        '<div class="t"><div class="k">' + k + (t.voided ? ' <span style="color:#7f938a">(취소됨)</span>' : '') + '</div>' +
+        '<div class="d">' + when(t.at) + memo + '</div></div>' +
+        '<div class="v ' + (t.points<0?'use':'') + '">' + (t.points>0?'+':'') + num(t.points) + 'P<small>잔액 ' + num(t.balanceAfter) + 'P</small></div></li>';
+    }).join('');
+
+    el.innerHTML =
+      '<div class="pass">' +
+        '<div class="row1"><div class="name">' + (j.name || '고객') + ' 님<b>' + fmtPhone(phone) + '</b></div><div class="whose">Member</div></div>' +
+        '<div class="bal"><span class="num">' + num(j.balance) + '</span><span class="p">P</span></div>' +
+        '<div class="hint">' + (canUse ? '<span class="pill ok">지금 사용 가능</span>' : '<span class="pill">' + num(Math.max(0, Number(cfg.minRedeem) - j.balance)) + 'P 더 모으면 사용</span>') +
+          '<span>' + ruleText().split('<br>')[0] + '</span></div>' +
+        '<div class="rule">누적 적립 ' + num(j.totalEarned) + 'P · 사용 ' + num(j.totalUsed) + 'P · 방문 ' + (j.visits||0) + '회</div>' +
+      '</div>' +
+      '<div class="section"><h2>이용 내역</h2>' +
+      (hist ? '<ul class="ledger">' + hist + '</ul>' : '<div class="empty">아직 내역이 없습니다.</div>') +
+      '</div>';
+  }
+
+  function custGo(){
+    var phone = digits($('#cPhone').value);
+    if(phone.length < 10){ toast('휴대폰 번호를 정확히 입력해 주세요.', true); return; }
+    localStorage.setItem('b9last', phone);
+    var b = $('#cGo'); b.disabled = true; b.textContent = '조회 중…';
+    api('/api/me', {body:{phone:phone}}).then(function(j){
+      if(!j.ok){ fail(j); return; }
+      renderCust(j, phone);
+    }).catch(function(){ toast('연결이 원활하지 않습니다. 잠시 뒤 다시 시도해 주세요.', true); })
+      .then(function(){ b.disabled = false; b.textContent = '적립금 조회'; });
+  }
+
+  /* ---------- admin: pin ---------- */
+  function renderPinPad(){
+    var pad = $('#pinPad');
+    var keys = ['1','2','3','4','5','6','7','8','9','←','0','C'];
+    pad.innerHTML = keys.map(function(k){ return '<button data-k="' + k + '">' + k + '</button>'; }).join('');
+  }
+  var pinBuf = '';
+  function paintDots(){ $$('#pinDots i').forEach(function(el,i){ el.className = i < pinBuf.length ? 'on' : ''; }); }
+  function submitPin(){
+    pin = pinBuf;
+    api('/api/admin/ping', {admin:true}).then(function(j){
+      if(j.ok){
+        sessionStorage.setItem('b9pin', pin);
+        $('#pinGate').classList.add('hidden'); $('#adminMain').classList.remove('hidden');
+        cfg.rate = j.rate; cfg.minRedeem = j.minRedeem; cfg.notice = j.notice||''; cfg.shop = j.shop||cfg.shop;
+        bootAdmin();
+      } else {
+        pinBuf = ''; pin = ''; paintDots();
+        toast(j._status===429 ? j.error : 'PIN이 맞지 않습니다.', true);
+      }
+    }).catch(function(){ toast('연결이 원활하지 않습니다.', true); pinBuf=''; pin=''; paintDots(); });
+  }
+  function lock(){
+    pin = ''; pinBuf = ''; sessionStorage.removeItem('b9pin'); paintDots();
+    $('#adminMain').classList.add('hidden'); $('#pinGate').classList.remove('hidden');
+  }
+
+  /* ---------- admin: main ---------- */
+  function bootAdmin(){
+    loadDash(); loadCfg(); fillSettings();
+  }
+  function loadDash(){
+    api('/api/admin/dashboard', {admin:true}).then(function(j){
+      if(!j.ok){ fail(j); return; }
+      var s = j.stats || {};
+      $('#stats').innerHTML =
+        '<div class="stat"><div class="n">' + num(s.members) + '</div><div class="l">전체 회원</div></div>' +
+        '<div class="stat"><div class="n">' + num(s.outstanding) + 'P</div><div class="l">미사용 적립금</div></div>' +
+        '<div class="stat"><div class="n">' + num(s.todayEarnPoints) + 'P</div><div class="l">오늘 적립</div></div>';
+      renderRecent(j.recent || []);
+    }).catch(function(){ toast('최근 내역을 불러오지 못했습니다.', true); });
+  }
+  function renderRecent(list){
+    var el = $('#recent');
+    if(!list.length){ el.innerHTML = '<li style="justify-content:center;color:#7f938a;font-size:13px">아직 처리 내역이 없습니다.</li>'; return; }
+    el.innerHTML = list.map(function(t){
+      var k = t.type === 'redeem' ? '사용' : (t.type === 'void' ? '취소' : (t.type === 'migrate' ? '이관' : '적립'));
+      var who = (t.name || '') ? t.name : fmtPhone(t.phone);
+      var canVoid = !t.voided && t.type !== 'void';
+      return '<li><span class="dot ' + (t.type==='redeem'?'use':(t.type==='void'?'void':'')) + '"></span>' +
+        '<div class="t"><div class="k">' + who + ' · ' + k + '</div><div class="d">' + when(t.created_at) + (t.voided?' · 취소됨':'') + '</div></div>' +
+        '<div class="v ' + (t.points<0?'use':'') + '">' + (t.points>0?'+':'') + num(t.points) + 'P<small>잔액 ' + num(t.balance_after) + 'P</small></div>' +
+        (canVoid ? '<button class="btn sm danger" data-void="' + t.id + '" style="margin-left:8px">취소</button>' : '') + '</li>';
+    }).join('');
+  }
+
+  function earnPreview(){
+    var amt = Number($('#aAmount').value||0);
+    var pts = Math.floor(amt * (Number(cfg.rate)||0) / 100);
+    $('#earnPreview').textContent = num(pts) + 'P';
+  }
+
+  function earnGo(){
+    var phone = digits($('#aPhone').value);
+    var amount = Number($('#aAmount').value||0);
+    var name = $('#aName').value.trim();
+    if(phone.length < 10){ toast('손님 휴대폰 번호를 입력해 주세요.', true); return; }
+    if(!amount){ toast('결제 금액을 입력해 주세요.', true); return; }
+    var btn = $('#earnGo'); btn.disabled = true; btn.textContent = '처리 중…';
+    api('/api/admin/earn', {admin:true, body:{phone:phone, name:name, amount:amount}}).then(function(j){
+      if(!j.ok){ fail(j); return; }
+      popup('적립 완료', '+' + num(j.points) + 'P', (j.name||fmtPhone(phone)) + ' 님 · 잔액 ' + num(j.balance) + 'P');
+      $('#aPhone').value=''; $('#aName').value=''; $('#aAmount').value=''; earnPreview();
+      loadDash();
+    }).catch(function(){ toast('연결이 원활하지 않습니다.', true); })
+      .then(function(){ btn.disabled=false; btn.textContent='적립하기'; });
+  }
+
+  function useFind(){
+    var phone = digits($('#uPhone').value);
+    if(phone.length < 10){ toast('휴대폰 번호를 입력해 주세요.', true); return; }
+    api('/api/admin/lookup', {admin:true, body:{phone:phone}}).then(function(j){
+      if(!j.ok){ fail(j); return; }
+      lastMember = j;
+      var box = $('#uInfo'); box.classList.remove('hidden');
+      if(!j.found){
+        box.innerHTML = '<b>등록된 고객이 없습니다.</b><div class="note" style="margin-top:6px">먼저 ‘적립’ 탭에서 적립하면 자동으로 등록됩니다.</div>';
+        $('#useGo').disabled = true; renderUseChips(0); return;
+      }
+      box.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px">' +
+        '<div><b>' + (j.name||'고객') + '</b> <span class="note">' + j.phoneFmt + '</span></div>' +
+        '<div style="font-family:\'Bodoni Moda\',serif;font-size:26px;color:var(--gold)">' + num(j.balance) + 'P</div></div>';
+      $('#useGo').disabled = false;
+      renderUseChips(j.balance);
+    }).catch(function(){ toast('조회에 실패했습니다.', true); });
+  }
+  function renderUseChips(balance){
+    var el = $('#useChips');
+    var opts = [1000, 2000, 3000].filter(function(v){ return v <= balance; });
+    if(balance >= Number(cfg.minRedeem)) opts.push(balance);
+    el.innerHTML = opts.map(function(v,i){
+      return '<button class="chip" data-use="' + v + '">' + (i===opts.length-1 && v===balance ? '전액 ' : '') + num(v) + 'P</button>';
+    }).join('') || '<span class="note">사용할 수 있는 포인트가 없습니다.</span>';
+  }
+  function useGo(){
+    if(!lastMember || !lastMember.found){ toast('먼저 손님을 조회해 주세요.', true); return; }
+    var pts = Number($('#uPoints').value||0);
+    if(!pts){ toast('사용할 포인트를 입력해 주세요.', true); return; }
+    var btn = $('#useGo'); btn.disabled = true; btn.textContent = '처리 중…';
+    api('/api/admin/redeem', {admin:true, body:{phone:lastMember.phone, points:pts}}).then(function(j){
+      if(!j.ok){ fail(j); return; }
+      popup('사용 완료', '-' + num(j.used) + 'P', '남은 잔액 ' + num(j.balance) + 'P');
+      $('#uPoints').value=''; useFind(); loadDash();
+    }).catch(function(){ toast('연결이 원활하지 않습니다.', true); })
+      .then(function(){ btn.disabled=false; btn.textContent='포인트 사용'; });
+  }
+
+  function loadMembers(q){
+    api('/api/admin/members?q=' + encodeURIComponent(q||''), {admin:true}).then(function(j){
+      if(!j.ok){ fail(j); return; }
+      var el = $('#memList');
+      if(!j.members.length){ el.innerHTML = '<div class="empty">해당하는 회원이 없습니다.</div>'; return; }
+      el.innerHTML = j.members.map(function(m){
+        return '<div class="memrow" data-phone="' + m.phone + '"><div class="nm"><b>' + (m.name || '이름 없음') + '</b><span>' + m.phoneFmt + ' · 방문 ' + m.visits + '회</span></div><div class="b">' + num(m.balance) + 'P</div></div>';
+      }).join('');
+    }).catch(function(){ toast('목록을 불러오지 못했습니다.', true); });
+  }
+
+  function memberSheet(phone){
+    api('/api/admin/lookup', {admin:true, body:{phone:phone}}).then(function(j){
+      if(!j.ok){ fail(j); return; }
+      if(!j.found){ toast('회원 정보가 없습니다.', true); return; }
+      var rows = (j.history||[]).map(function(t){
+        var k = t.type === 'redeem' ? '사용' : (t.type === 'void' ? '취소' : (t.type === 'migrate' ? '이관' : '적립'));
+        return '<li><div class="t"><div class="k">' + k + (t.voided?' (취소됨)':'') + '</div><div class="d">' + when(t.created_at) + (t.amount?' · '+num(t.amount)+'원':'') + '</div></div>' +
+          '<div class="v ' + (t.points<0?'use':'') + '">' + (t.points>0?'+':'') + num(t.points) + 'P</div>' +
+          (!t.voided && t.type!=='void' ? '<button class="btn sm danger" data-void="' + t.id + '" style="margin-left:6px">취소</button>' : '') + '</li>';
+      }).join('');
+      openSheet('<div class="t1">' + j.phoneFmt + '</div><div class="t2" style="margin:6px 0 4px"><b style="font-size:18px">' + (j.name||'고객') + '</b></div>' +
+        '<div style="font-family:\'Bodoni Moda\',serif;font-size:36px;color:var(--gold)">' + num(j.balance) + 'P</div>' +
+        '<div class="note" style="margin:8px 0 14px">누적 적립 ' + num(j.total_earned) + 'P · 사용 ' + num(j.total_used) + 'P</div>' +
+        '<ul class="ledger" style="text-align:left">' + (rows || '<li style="justify-content:center">내역 없음</li>') + '</ul>' +
+        '<button class="btn ghost" data-close="1" style="margin-top:16px">닫기</button>');
+    });
+  }
+
+  function voidTxn(id){
+    api('/api/admin/void', {admin:true, body:{txnId:id, reason:'카운터 취소'}}).then(function(j){
+      if(!j.ok){ fail(j); return; }
+      toast('취소 처리했습니다. 잔액 ' + num(j.balance) + 'P');
+      loadDash(); if(lastMember && lastMember.phone) useFind();
+      closeSheet();
+    }).catch(function(){ toast('취소에 실패했습니다.', true); });
+  }
+
+  /* ---------- settings ---------- */
+  function fillSettings(){
+    $('#setRate').value = cfg.rate; $('#setMin').value = cfg.minRedeem; $('#setNotice').value = cfg.notice || '';
+  }
+  function saveSettings(){
+    var rate = Number($('#setRate').value), min = Number($('#setMin').value);
+    api('/api/admin/settings', {admin:true, body:{rate:rate, minRedeem:min, notice:$('#setNotice').value}}).then(function(j){
+      if(!j.ok){ fail(j); return; }
+      cfg.rate = j.rate; cfg.minRedeem = j.minRedeem; cfg.notice = j.notice||'';
+      $('#cRule').innerHTML = ruleText(); loadCfg(); earnPreview();
+      toast('설정을 저장했습니다.');
+    }).catch(function(){ toast('저장에 실패했습니다.', true); });
+  }
+  function savePin(){
+    var v = digits($('#setPin').value);
+    if(v.length !== 4){ toast('숫자 4자리로 입력해 주세요.', true); return; }
+    api('/api/admin/settings', {admin:true, body:{newPin:v}}).then(function(j){
+      if(!j.ok){ fail(j); return; }
+      $('#setPin').value = '';
+      toast('PIN을 변경했습니다. 다시 잠급니다.');
+      setTimeout(lock, 700);
+    }).catch(function(){ toast('변경에 실패했습니다.', true); });
+  }
+
+  /* ---------- csv ---------- */
+  var csvRows = [];
+  var csvMode = 'set';
+  function parseCsv(text){
+    text = text.replace(/^\uFEFF/, '');
+    var firstLine = text.split(/\r?\n/)[0] || '';
+    var delim = (firstLine.split('\t').length > firstLine.split(',').length) ? '\t' : ',';
+    var rows = [], row = [], cur = '', q = false;
+    for(var i=0;i<text.length;i++){
+      var c = text[i];
+      if(q){
+        if(c === '"'){ if(text[i+1] === '"'){ cur += '"'; i++; } else q = false; }
+        else cur += c;
+      } else {
+        if(c === '"') q = true;
+        else if(c === delim){ row.push(cur); cur=''; }
+        else if(c === '\n'){ row.push(cur); cur=''; rows.push(row); row=[]; }
+        else if(c === '\r'){}
+        else cur += c;
+      }
+    }
+    if(cur !== '' || row.length){ row.push(cur); rows.push(row); }
+    return rows.filter(function(r){ return r.some(function(v){ return String(v).trim() !== ''; }); });
+  }
+  function pickIdx(header, keys){
+    for(var i=0;i<header.length;i++){
+      var h = String(header[i]).toLowerCase().replace(/\s/g,'');
+      for(var k=0;k<keys.length;k++){ if(h.indexOf(keys[k]) >= 0) return i; }
+    }
+    return -1;
+  }
+  function handleCsv(file){
+    var reader = new FileReader();
+    reader.onload = function(){
+      var buf = reader.result;
+      var text = new TextDecoder('utf-8').decode(buf);
+      if(text.indexOf('\uFFFD') >= 0){ try{ text = new TextDecoder('euc-kr').decode(buf); }catch(e){} }
+      var rows = parseCsv(text);
+      if(rows.length < 2){ $('#csvPreview').textContent = '행을 읽지 못했습니다. CSV 형식을 확인해 주세요.'; $('#csvGo').disabled = true; return; }
+      var header = rows[0];
+      var iP = pickIdx(header, ['휴대폰','휴대전화','핸드폰','전화번호','연락처','phone','mobile','hp']);
+      var iN = pickIdx(header, ['이름','성명','고객명','name','member']);
+      var iB = pickIdx(header, ['포인트','적립금','잔액','잔여','point','balance','mileage']);
+      if(iP < 0 || iB < 0){
+        $('#csvPreview').innerHTML = '열을 찾지 못했습니다. 첫 줄에 <b>휴대폰</b>과 <b>포인트</b> 열이 있어야 합니다.<br>읽은 첫 줄: ' + header.join(' | ');
+        $('#csvGo').disabled = true; return;
+      }
+      csvRows = rows.slice(1).map(function(r){
+        return { phone: r[iP] || '', name: iN >= 0 ? (r[iN]||'') : '', points: Number(String(r[iB]||'0').replace(/[^0-9.-]/g,'')) || 0 };
+      }).filter(function(r){ return r.phone; });
+      var sum = csvRows.reduce(function(a,b){ return a + b.points; }, 0);
+      $('#csvPreview').innerHTML = '읽은 회원 <b>' + num(csvRows.length) + '명</b> · 포인트 합계 <b>' + num(sum) + 'P</b><br>' +
+        (csvRows[0] ? '예: ' + csvRows[0].phone + ' / ' + (csvRows[0].name||'이름없음') + ' / ' + num(csvRows[0].points) + 'P' : '');
+      $('#csvGo').disabled = csvRows.length === 0;
+    };
+    reader.readAsArrayBuffer(file);
+  }
+  function runImport(){
+    if(!csvRows.length) return;
+    var btn = $('#csvGo'); btn.disabled = true; btn.textContent = '가져오는 중…';
+    api('/api/admin/import', {admin:true, body:{rows:csvRows, mode:csvMode}}).then(function(j){
+      if(!j.ok){ fail(j); return; }
+      popup('가져오기 완료', num(j.created) + '명 신규', '기존 회원 ' + num(j.updated) + '명 갱신 · 건너뜀 ' + num(j.skipped));
+      csvRows = []; $('#csvPreview').textContent = ''; loadDash();
+    }).catch(function(){ toast('가져오기에 실패했습니다.', true); })
+      .then(function(){ btn.textContent = '가져오기 실행'; btn.disabled = false; });
+  }
+  function exportCsv(){
+    fetch(API + '/api/admin/export', {headers:{'X-Pin':pin}}).then(function(r){
+      if(!r.ok) throw new Error('fail');
+      return r.blob();
+    }).then(function(blob){
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'brunch9-points-' + new Date().toISOString().slice(0,10) + '.csv';
+      document.body.appendChild(a); a.click(); a.remove();
+      toast('CSV 파일을 저장했습니다.');
+    }).catch(function(){ toast('내보내기에 실패했습니다.', true); });
+  }
+
+  /* ---------- sheet ---------- */
+  function openSheet(html){ $('#sheet').innerHTML = html; $('#overlay').classList.add('on'); }
+  function closeSheet(){ $('#overlay').classList.remove('on'); }
+  function popup(title, big, sub){
+    openSheet('<div class="t1">' + title + '</div><div class="big">' + big + '</div><div class="t2">' + sub + '</div>' +
+      '<button class="btn" data-close="1">확인</button>');
+    setTimeout(closeSheet, 3200);
+  }
+
+  /* ---------- mode ---------- */
+  function showAdmin(){
+    $('#cust').classList.add('hidden'); $('#admin').classList.remove('hidden');
+    $('#footSwitch').classList.add('hidden');
+    window.scrollTo(0,0);
+    if(pin){
+      api('/api/admin/ping', {admin:true}).then(function(j){
+        if(j.ok){ $('#pinGate').classList.add('hidden'); $('#adminMain').classList.remove('hidden'); bootAdmin(); }
+        else { lock(); }
+      }).catch(function(){ lock(); });
+    }
+  }
+  function showCust(){
+    $('#admin').classList.add('hidden'); $('#cust').classList.remove('hidden');
+    $('#footSwitch').classList.remove('hidden');
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if(t.dataset && t.dataset.void){ voidTxn(Number(t.dataset.void)); return; }
+    if(t.dataset && t.dataset.close){ closeSheet(); return; }
+    if(t === $('#overlay')) closeSheet();
+  });
+  $('#cPhone').addEventListener('input', function(){ this.value = fmtPhone(this.value); });
+  $('#cPhone').addEventListener('keydown', function(e){ if(e.key === 'Enter') custGo(); });
+  $('#cGo').addEventListener('click', custGo);
+  $('#toAdmin').addEventListener('click', function(){ showAdmin(); });
+  $('#logout').addEventListener('click', function(){ lock(); });
+
+  $('#pinPad').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    var k = b.dataset.k;
+    if(k === '←') pinBuf = pinBuf.slice(0,-1);
+    else if(k === 'C') pinBuf = '';
+    else if(pinBuf.length < 4) pinBuf += k;
+    paintDots();
+    if(pinBuf.length === 4) setTimeout(submitPin, 120);
+  });
+
+  $$('#tabs button').forEach(function(b){
+    b.addEventListener('click', function(){
+      $$('#tabs button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      ['earn','use','cust','set'].forEach(function(k){
+        $('#tab-' + k).classList.toggle('hidden', k !== b.dataset.tab);
+      });
+      if(b.dataset.tab === 'cust') loadMembers('');
+      if(b.dataset.tab === 'set') fillSettings();
+    });
+  });
+
+  $('#aPhone').addEventListener('input', function(){ this.value = fmtPhone(this.value); });
+  $('#aAmount').addEventListener('input', earnPreview);
+  $('#earnGo').addEventListener('click', earnGo);
+  $('#amtChips').addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if(!b) return;
+    $('#aAmount').value = b.dataset.amt; earnPreview();
+    $$('#amtChips .chip').forEach(function(x){ x.classList.toggle('on', x === b); });
+  });
+
+  $('#uPhone').addEventListener('input', function(){ this.value = fmtPhone(this.value); });
+  $('#uPhone').addEventListener('keydown', function(e){ if(e.key === 'Enter') useFind(); });
+  $('#uFind').addEventListener('click', useFind);
+  $('#useGo').addEventListener('click', useGo);
+  $('#useChips').addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if(!b) return;
+    $('#uPoints').value = b.dataset.use;
+  });
+
+  $('#search').addEventListener('input', function(){ loadMembers(this.value); });
+  $('#memList').addEventListener('click', function(e){
+    var r = e.target.closest('.memrow'); if(!r) return;
+    memberSheet(r.dataset.phone);
+  });
+
+  $('#setSave').addEventListener('click', saveSettings);
+  $('#setPinSave').addEventListener('click', savePin);
+  $('#csvFile').addEventListener('change', function(){ if(this.files[0]) handleCsv(this.files[0]); });
+  $$('[data-mode]').forEach(function(b){
+    b.addEventListener('click', function(){
+      csvMode = b.dataset.mode;
+      $$('[data-mode]').forEach(function(x){ x.classList.toggle('on', x === b); });
+    });
+  });
+  $('#csvGo').addEventListener('click', runImport);
+  $('#csvOut').addEventListener('click', exportCsv);
+
+  /* ---------- boot ---------- */
+  renderPinPad(); paintDots();
+  loadCfg();
+  var last = localStorage.getItem('b9last');
+  if(last){ $('#cPhone').value = fmtPhone(last); }
+  if(/[?&#]admin/.test(location.href) || /admin/.test(location.hash)) showAdmin();
+})();
+</script>
+</body>
+</html>
