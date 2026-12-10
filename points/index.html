@@ -899,7 +899,9 @@ body.is-admin .padtargets{margin-bottom:8px}
       el.dispatchEvent(new Event('input', {bubbles:true}));
     }
     var tapOnce = dedupeTap(80);
-    host.addEventListener('click', function(e){
+    // 화면을 다시 열 때(bootAdmin 재실행) 리스너가 겹쳐 두 글자씩 들어가는 것을 막는다
+    if(host.__keyTap) host.removeEventListener('click', host.__keyTap);
+    host.__keyTap = function(e){
       var tb = e.target.closest('.padtargets button');
       if(tb){ if(tapOnce('t' + tb.dataset.t)) select(Number(tb.dataset.t)); return; }
       var kb = e.target.closest('.keys button');
@@ -917,7 +919,8 @@ body.is-admin .padtargets{margin-bottom:8px}
       if(curDigits.length + k.length > f.max) return;
       apply(f, curDigits + k);
       if(f.fmt === 'phone' && digits($(f.sel).value).length >= f.max && fields[cur+1]) select(cur+1);
-    });
+    };
+    host.addEventListener('click', host.__keyTap);
     fields.forEach(function(f, i){
       var el = $(f.sel);
       if(el) el.addEventListener('focus', function(){ select(i); });

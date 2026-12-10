@@ -151,10 +151,36 @@ function tapTests(d, w){
   ];
   var i = 0;
   (function next(){
-    if(i >= steps.length){ line(''); line('완료'); return; }
+    if(i >= steps.length){ relockTest(d); return; }
     steps[i++]();
     setTimeout(next, 180);
   })();
+}
+function relockTest(d){
+  head('잠금 → PIN 재입장(bootAdmin 재실행) 후에도 한 번 누름 = 한 글자');
+  var logout = d.getElementById('logout');
+  if(!logout){ check('#logout 존재', false); return; }
+  logout.click();
+  setTimeout(function(){
+    var bs = Array.prototype.slice.call(d.querySelectorAll('#pinPad button'));
+    var byKey = {}; bs.forEach(function(b){ byKey[b.dataset.k] = b; });
+    var seq = ['0','5','1','6'], ok = true;
+    seq.forEach(function(k){ if(byKey[k]) byKey[k].click(); else ok = false; });
+    if(!ok){ check('PIN 키패드 버튼', false); return; }
+    setTimeout(function(){
+      var phone = d.getElementById('aPhone');
+      var k5 = d.querySelector('#padEarn .keys button[data-k="5"]');
+      var main = d.getElementById('adminMain');
+      if(!phone || !k5){ check('재입장 후 키패드', false); return; }
+      check('재입장 성공(관리자 화면 표시)', main && !main.classList.contains('hidden'));
+      phone.value = '';
+      k5.click();
+      check('재입장 후 5 한 번 클릭 → "' + phone.value + '"', phone.value === '5', '길이 ' + phone.value.length);
+      phone.value = '';
+      line('');
+      line('완료');
+    }, 1800);
+  }, 700);
 }
 </script>
 </body></html>
