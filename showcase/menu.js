@@ -104,7 +104,7 @@ window.B9_SHOWCASE = {
    "fr": "Assiettes brunch"
   },
   "desc": {
-   "ko": "디저트 방식의 프렌치 토스트. 직접 만든 크렘브륄레 크림을 곁들입니다.",
+   "ko": "디저트 방식의 프렌치 토스트. 직접 만든 크렘브륄레 크림에 설탕을 토치해 바삭하게 깨지는 재미를 더했습니다. 트러플 콩포트, 레몬커드 크림, 말차버터, 얼그레이 크림, 생크림, 바나나 브륄레와 계절 과일을 곁들입니다.",
    "en": "Dessert-style French toast with house-made crème brûlée cream, torched sugar for a crisp crackle, served with seasonal fruit and truffle compote.",
    "ja": "デザートスタイルのフレンチトースト。手作りのクレームブリュレクリームに砂糖を炙り、季節のフルーツとトリュフコンポートを添えています。",
    "zh": "甜点风格法式吐司，配自制焦糖布蕾奶油、炙烤砂糖、当季水果与松露果酱。",
@@ -270,11 +270,11 @@ window.B9_SHOWCASE = {
    "fr": "Assiettes brunch"
   },
   "desc": {
-   "ko": "브런치나인 대표 샘플러. 특제소스를 곁들입니다.",
+   "ko": "브런치나인 대표 샘플러. 허니버터·말차버터·흑임자버터를 두른 브레드에 직접 만든 리코타, 바나나 브륄레, 에그스크램블, 베이컨 2장, 소시지 1/2, 샐러드와 베이크드빈, 방울토마토를 한 접시에 담고 특제소스를 곁들였습니다.",
    "en": "Our signature sampler with house sauce: French toast with honey, matcha and black sesame butters, house-made ricotta, scrambled eggs, two slices of bacon, half a sausage, salad, baked beans, cherry tomatoes and caramelized banana.",
    "ja": "ブランチナインの代表サンプラー。特製ソース付き。はちみつ・抹茶・黒ごまバターのパンに、手作りリコッタ、スクランブルエッグ、ベーコン2枚、ソーセージ1/2、サラダ、ベイクドビーンズ、ミニトマト、バナナブリュレを一皿に。",
    "zh": "早午餐9 招牌拼盘，配特制酱。蜂蜜、抹茶、黑芝麻黄油面包，加自制里科塔、炒蛋、培根2片、半根香肠、沙拉、茄汁豆、小番茄与焦糖香蕉。",
-   "fr": "Le sampler signature de Brunch Nine, servi avec la sauce maison."
+   "fr": "Le sampler signature de Brunch Nine : pain beurré au miel, au matcha et au sésame noir, ricotta maison, banane brûlée, œufs brouillés, bacon, demi-saucisse, salade, baked beans, tomates cerises et sauce maison."
   },
   "serves": {
    "ko": "1~2인",

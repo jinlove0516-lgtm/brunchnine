@@ -677,6 +677,7 @@
     *{animation-duration:.001s !important; transition-duration:.001s !important;}
   }
 </style>
+<link rel="stylesheet" href="../assets/game-bgm.css?v=20261210">
 </head>
 <body>
 
@@ -1997,5 +1998,16 @@
   renderHistory();
 })();
 </script>
+
+<!-- 게임 1탄 전용 BGM · 입장하면 재생, 알약 버튼으로 ON/OFF -->
+<audio id="bgmAudio" src="../assets/game1-bgm.mp3" data-game="match" loop preload="auto"></audio>
+<button class="game-bgm" id="bgmToggle" type="button" aria-pressed="false" aria-label="게임 BGM 켜기" data-state="off">
+  <span class="bgm-ico" aria-hidden="true">
+    <svg class="bgm-ico-on" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 8.6H3.4v6.8h3.1L11 19V5Z"/><path d="M15.2 8.9a4.4 4.4 0 0 1 0 6.2"/><path d="M18 6.2a8.2 8.2 0 0 1 0 11.6"/></svg>
+    <svg class="bgm-ico-off" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 8.6H3.4v6.8h3.1L11 19V5Z"/><path d="m15.6 9.4 5 5"/><path d="m20.6 9.4-5 5"/></svg>
+  </span>
+  <span class="bgm-txt">BGM <b>ON</b></span>
+</button>
+<script src="../assets/game-bgm.js?v=20261210" defer></script>
 </body>
 </html>
