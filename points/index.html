@@ -482,7 +482,7 @@ body.is-pad .padok .bar i{background:#235d6b}
     <div class="mark">9</div>
     <div>
       <div class="en">Brunch Nine</div>
-      <div class="ko">마곡 · POINT</div>
+      <div class="ko" id="custBranch">POINT</div>
     </div>
   </div>
 
@@ -821,9 +821,11 @@ body.is-pad .padok .bar i{background:#235d6b}
     });
   }
   function paintBranch(){
-    var el = $('#padBranch'); if(!el) return;
     var br = String(cfg.branch || LS('b9branch') || '').trim().replace(/\s*점$/, '');
-    el.textContent = br ? (br + '점 · POINT') : 'POINT';
+    var txt = br ? (br + '점 · POINT') : 'POINT';
+    ['#padBranch', '#custBranch'].forEach(function(sel){
+      var el = $(sel); if(el) el.textContent = txt;
+    });
   }
   function paintRuleTexts(){
     var r = $('#cRule'); if(r) r.innerHTML = ruleText();
