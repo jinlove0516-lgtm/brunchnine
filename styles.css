@@ -3693,7 +3693,7 @@ body.stage-view:not(.nav-open) .floating-actions{ opacity:1; visibility:visible;
 
   .sh-name-en{ font-size:clamp(26px,8.2vw,34px); }
   .sh-name-ko{ font-size:.86rem; }
-  .sh-desc{ font-size:.8rem; -webkit-line-clamp:3; }
+  .sh-desc{ font-size:.8rem; -webkit-line-clamp:2; }
   .sh-won{ font-size:1.45rem; }
   .sh-cta{ gap:8px; margin-top:4px; }
   .sh-btn{ flex:1 1 auto; height:46px; padding:0 16px; font-size:.84rem; }
