@@ -1280,7 +1280,7 @@ body.is-pad .padok .bar i{background:#235d6b}
       if(!j.ok){ fail(j); return; }
       toast('기록을 삭제했습니다. ' + (j.phoneFmt ? j.phoneFmt + ' 잔액 ' : '잔액 ') + num(j.balance) + 'P');
       loadDash();
-      if(phone || sheetPhone) memberSheet(phone || sheetPhone);
+      if($('#overlay').classList.contains('on') && (phone || sheetPhone)) memberSheet(phone || sheetPhone);
       if(lastMember && lastMember.phone) useFind();
     }).catch(function(){ toast('삭제에 실패했습니다.', true); });
   }
