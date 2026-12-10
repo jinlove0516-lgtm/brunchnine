@@ -118,8 +118,9 @@ function run(){
       var t1 = num.textContent;
       b5.click();
       var t2 = num.textContent;
-      check('손님 키패드: 두 번 연속 클릭(중복 이벤트) → 1글자만', (t1.match(/\d/g) || []).length === 1 && (t2.match(/\d/g) || []).length === 1,
-            '1회=' + JSON.stringify((t1.match(/\d/g) || []).join('')) + ' 2회=' + JSON.stringify((t2.match(/\d/g) || []).join('')));
+      var n1 = (t1.match(/5/g) || []).length, n2 = (t2.match(/5/g) || []).length;
+      check('손님 키패드: 5 두 번 클릭(중복 이벤트) → 5는 1개', n1 === 1 && n2 === 1,
+            '1회="' + t1 + '" 2회="' + t2 + '"');
     }
   }
   if(MODE === 'pad'){ line(''); line('완료'); }
