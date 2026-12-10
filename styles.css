@@ -1696,37 +1696,35 @@ section[id]{ scroll-margin-top:calc(var(--header-h) + 12px); }
 body.nav-open .floating-actions,
 body.nav-open .to-top{ opacity:0; visibility:hidden; }
 
+/* BGM 토글 — 알약형 텍스트 버튼 · 재생 중 'BGM OFF', 꺼짐 'BGM ON' */
 .bgm-toggle{
   pointer-events:auto;
-  display:inline-flex; align-items:center; gap:9px;
-  height:44px; padding:0 16px 0 14px;
+  display:inline-flex; align-items:center; gap:7px;
+  height:38px; padding:0 15px 0 12px;
   border-radius:999px;
   border:1px solid rgba(30,77,59,.18);
-  background:rgba(255,253,248,.93);
+  background:rgba(255,253,248,.95);
   -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
-  box-shadow:0 10px 26px -14px rgba(51,41,31,.5), 0 2px 6px rgba(51,41,31,.08);
+  box-shadow:0 8px 22px -14px rgba(51,41,31,.5), 0 2px 6px rgba(51,41,31,.08);
   color:var(--ink);
-  font-family:var(--display);
-  font-size:.74rem; font-weight:600; letter-spacing:.16em; line-height:1;
+  font-family:var(--sans);
+  font-size:.72rem; font-weight:700; letter-spacing:.09em; line-height:1;
+  white-space:nowrap;
   cursor:pointer;
-  transition:border-color .3s, box-shadow .3s, color .3s, transform .3s;
+  transition:border-color .3s, box-shadow .3s, color .3s, background .3s, transform .3s, opacity .3s;
 }
 .bgm-toggle:hover{ border-color:rgba(166,38,38,.45); transform:translateY(-1px); }
 .bgm-toggle:focus-visible{ outline:2px solid var(--royal); outline-offset:3px; }
-.bgm-txt b{ color:var(--muted); font-weight:600; margin-left:2px; transition:color .3s; }
+.bgm-txt{ color:inherit; font-weight:600; transition:color .3s; }
+.bgm-txt b{ color:inherit; font-weight:800; margin-left:2px; transition:color .3s; }
 
-.bgm-note{ display:inline-flex; align-items:center; justify-content:center; width:15px; height:15px; color:var(--muted); transition:color .3s, transform .3s; }
-.bgm-note svg{ display:block; }
+.bgm-ico{ display:inline-flex; align-items:center; justify-content:center; width:17px; height:17px; color:inherit; transition:color .3s; }
+.bgm-ico svg{ display:block; }
+.bgm-ico .bgm-ico-on{ display:none; }
+.bgm-toggle.is-on .bgm-ico .bgm-ico-on{ display:block; }
+.bgm-toggle.is-on .bgm-ico .bgm-ico-off{ display:none; }
 
-.bgm-toggle.is-on{ border-color:rgba(166,38,38,.38); color:var(--xmas); }
-.bgm-toggle.is-on .bgm-txt b{ color:var(--xmas); }
-.bgm-toggle.is-on .bgm-note{ color:var(--xmas); animation:bgmNote 2.2s ease-in-out infinite; }
-
-@keyframes bgmNote{
-  0%,100%{ transform:translateY(0) rotate(0deg); }
-  30%    { transform:translateY(-2px) rotate(-6deg); }
-  60%    { transform:translateY(0) rotate(0deg); }
-}
+.bgm-toggle.is-on{ border-color:rgba(166,38,38,.4); color:var(--xmas); }
 
 .to-top{
   pointer-events:none;
@@ -1749,7 +1747,8 @@ body.nav-open .to-top{ opacity:0; visibility:hidden; }
 .to-top:focus-visible{ outline:2px solid var(--royal); outline-offset:3px; }
 
 @media (max-width:680px){
-  .bgm-toggle{ height:42px; padding:0 14px 0 12px; font-size:.7rem; letter-spacing:.13em; }
+  .bgm-toggle{ height:35px; padding:0 12px 0 9px; gap:5px; font-size:.65rem; letter-spacing:.07em; }
+  .bgm-ico{ width:15px; height:15px; }
   .to-top{ width:42px; height:42px; }
 }
 
@@ -1758,7 +1757,6 @@ body.nav-open .to-top{ opacity:0; visibility:hidden; }
 }
 
 @media (prefers-reduced-motion:reduce){
-  .bgm-toggle.is-on .bgm-note{ animation:none; }
   .bgm-toggle:hover{ transform:none; }
 }
 
@@ -2762,10 +2760,8 @@ body.nav-open .to-top{ opacity:0; visibility:hidden; }
   box-shadow:0 14px 30px -18px rgba(0,0,0,.8);
 }
 .bgm-toggle:hover, .to-top:hover{ border-color:var(--champagne-soft); color:#fff; }
-.bgm-txt b{ color:rgba(246,236,216,.7); }
-.bgm-toggle.is-on{ border-color:rgba(200,166,98,.8); color:var(--champagne-soft); }
-.bgm-toggle.is-on .bgm-txt b{ color:var(--champagne-soft); }
-.bgm-toggle.is-on .bgm-note{ color:var(--champagne-soft); }
+.bgm-txt b{ color:inherit; }
+.bgm-toggle.is-on{ border-color:rgba(200,166,98,.8); background:rgba(8,37,27,.94); color:var(--champagne-soft); }
 
 /* ---------- 모바일 내비게이션 ---------- */
 
@@ -2786,14 +2782,13 @@ body.nav-open .to-top{ opacity:0; visibility:hidden; }
   .brand-mark{ width:30px; height:30px; }
 }
 
-/* 모바일: BGM 버튼을 아이콘 원형으로 줄여 본문을 가리지 않게 */
+/* 모바일: BGM 버튼은 글자가 보이는 작은 알약으로 줄여 본문을 가리지 않게 */
 @media (max-width:680px){
   .bgm-toggle{
-    width:44px; height:44px; padding:0;
-    justify-content:center; border-radius:50%;
+    width:auto; height:35px; padding:0 12px 0 9px;
+    border-radius:999px;
   }
-  .bgm-toggle .bgm-txt{ display:none; }
-  .bgm-note{ width:18px; height:18px; }
+  .bgm-ico{ width:15px; height:15px; }
 }
 
 /* =========================================================
@@ -3197,12 +3192,10 @@ button.mbest-name:hover{ color:var(--wine); text-decoration:underline; text-unde
    상황·기분 칩을 고르면 그 접시가 화면 가득 뜨는 인터랙티브 쇼케이스
    ========================================================= */
 
-/* 스테이지가 첫 화면일 때는 떠 있는 BGM 버튼이 가격·예약 버튼을 가리지 않게 잠시 내린다 */
+/* 스테이지가 첫 화면일 때도 BGM은 바로 끌 수 있어야 하므로 버튼은 그대로 띄운다.
+   (예전에는 가격·예약 버튼을 가리지 않게 숨겼지만, 이제 글자가 보이는 작은 알약이라 겹치지 않는다) */
 body .floating-actions{ transition:opacity .3s ease, transform .3s ease, visibility 0s; }
-body.stage-view .floating-actions{
-  opacity:0; visibility:hidden; pointer-events:none; transform:translateY(10px);
-  transition:opacity .3s ease, transform .3s ease, visibility 0s .3s;
-}
+body.stage-view:not(.nav-open) .floating-actions{ opacity:1; visibility:visible; pointer-events:none; transform:none; }
 
 .sr-only{
   position:absolute; width:1px; height:1px; margin:-1px; padding:0;

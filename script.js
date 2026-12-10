@@ -381,22 +381,26 @@
     }
   }
 
-  /* ---------- 카페 BGM (버튼 클릭으로 재생 · 페이드 인/아웃) ---------- */
+  /* ---------- 카페 BGM (입장하면 바로 재생 · 버튼으로만 끄기) ---------- */
   (function bgm() {
     var audio = document.getElementById('bgmAudio');
     var btn = document.getElementById('bgmToggle');
     if (!audio || !btn) return;
 
     var VOL = 0.28;
-    var FADE_MS = 1000;
+    var FADE_MS = 900;
     var stateEl = btn.querySelector('.bgm-txt b');
     var fadeTimer = null;
-    var on = false;
-    var KEY = 'b9-bgm';
+    var on = false;          /* 지금 재생 중인가 */
+    var askedOff = false;    /* 손님이 직접 BGM OFF를 누른 적이 있는가 */
+    var gestureBound = false;
+    var KEY = 'b9-bgm-off';
     var gainCtx = null;
     var gainNode = null;
 
     audio.loop = true;
+
+    try { askedOff = localStorage.getItem(KEY) === '1'; } catch (e) {}
 
     /* iOS 사파리는 audio.volume 변경을 무시하고 항상 1로 재생한다.
        음량을 바꿀 수 없는 기기에서는 Web Audio 게인으로 낮춘다. */
@@ -420,7 +424,6 @@
         gainNode.gain.value = 0;
         gainCtx.createMediaElementSource(audio).connect(gainNode);
         gainNode.connect(gainCtx.destination);
-        audio.volume = 1;
         return true;
       } catch (e) {
         gainCtx = null;
@@ -429,50 +432,55 @@
       }
     }
 
-    /* 재생 직전 음량을 0에서 시작 */
-    function quietStart() {
-      if (!useGain) { audio.volume = 0; return; }
-      if (!initGain()) { useGain = false; audio.volume = 0; return; }
-      if (gainCtx.state === 'suspended' && gainCtx.resume) gainCtx.resume();
-      gainNode.gain.cancelScheduledValues(gainCtx.currentTime);
-      gainNode.gain.setValueAtTime(0, gainCtx.currentTime);
-    }
-
-    if (!useGain) audio.volume = 0;
-
-    function paint(state) {
-      btn.classList.toggle('is-on', state);
-      btn.setAttribute('aria-pressed', state ? 'true' : 'false');
-      btn.setAttribute('aria-label', state ? T('a11y.bgmOff', '카페 BGM 끄기') : T('a11y.bgmOn', '카페 BGM 켜기'));
-      if (stateEl) stateEl.textContent = state ? 'ON' : 'OFF';
-    }
-
-    function remember(state) {
-      try { sessionStorage.setItem(KEY, state ? 'on' : 'off'); } catch (e) {}
+    /* 게인을 이번 재생에 쓸 수 있는지. 컨텍스트가 잠겨 있으면
+       게인을 1로 열어 두고(무음 방지) 엘리먼트 볼륨으로 감쇠한다. */
+    function gainReady() {
+      if (!useGain) return false;
+      if (!initGain()) { useGain = false; return false; }
+      if (gainCtx.state === 'suspended' && gainCtx.resume) {
+        try { gainCtx.resume(); } catch (e) {}
+      }
+      if (gainCtx.state === 'running') return true;
+      try { gainNode.gain.value = 1; } catch (e) {}
+      return false;
     }
 
     function stopFade() {
       if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
     }
 
+    /* 재생 직전 음량을 0에서 시작 */
+    function quietStart() {
+      stopFade();
+      if (gainReady()) {
+        gainNode.gain.cancelScheduledValues(gainCtx.currentTime);
+        gainNode.gain.setValueAtTime(0, gainCtx.currentTime);
+        audio.volume = 1;
+        return;
+      }
+      audio.volume = 0;
+    }
+
     function fadeTo(target, done) {
       stopFade();
-      if (useGain && gainNode) {
+      if (gainReady()) {
         var t = gainCtx.currentTime;
         gainNode.gain.cancelScheduledValues(t);
         gainNode.gain.setValueAtTime(gainNode.gain.value, t);
         gainNode.gain.linearRampToValueAtTime(target, t + FADE_MS / 1000);
+        audio.volume = 1;
         if (done) window.setTimeout(done, FADE_MS + 80);
         return;
       }
       var step = 40;
-      var diff = target - audio.volume;
+      var from = audio.volume;
+      var diff = target - from;
+      if (!diff) { if (done) done(); return; }
       var ticks = Math.max(1, Math.round(FADE_MS / step));
       var i = 0;
       fadeTimer = setInterval(function () {
         i++;
-        var v = audio.volume + diff / ticks;
-        audio.volume = Math.min(1, Math.max(0, v));
+        audio.volume = Math.min(1, Math.max(0, from + diff * (i / ticks)));
         if (i >= ticks) {
           stopFade();
           audio.volume = Math.min(1, Math.max(0, target));
@@ -481,66 +489,97 @@
       }, step);
     }
 
-    function fire(state) {
+    function fire(state, how) {
       if (typeof window.gtag === 'function') {
-        window.gtag('event', 'bgm_toggle', { state: state ? 'on' : 'off' });
+        window.gtag('event', 'bgm_toggle', { state: state ? 'on' : 'off', method: how || 'click' });
       }
     }
 
-    function turnOn() {
-      on = true;
+    /* 버튼 표시: 재생 중이면 '🔊 BGM OFF'(누르면 끔), 꺼져 있으면 '🔇 BGM ON'(누르면 켬) */
+    function paint(state) {
+      on = !!state;
+      btn.classList.toggle('is-on', on);
+      btn.setAttribute('data-state', on ? 'on' : 'off');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var label = on ? T('a11y.bgmOff', '카페 BGM 끄기') : T('a11y.bgmOn', '카페 BGM 켜기');
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+      if (stateEl) stateEl.textContent = on ? 'OFF' : 'ON';
+    }
+
+    function start(how) {
+      if (on || askedOff) return;
       paint(true);
-      remember(true);
       quietStart();
       var p = audio.play();
       if (p && typeof p.then === 'function') {
         p.then(function () {
           fadeTo(VOL);
-          fire(true);
+          fire(true, how);
+          unbindGesture();
         }).catch(function () {
-          on = false;
+          /* 브라우저가 자동 재생을 막았다 — 첫 제스처에서 곧바로 다시 시도한다 */
           paint(false);
-          remember(false);
+          bindGesture();
         });
       } else {
         fadeTo(VOL);
-        fire(true);
+        fire(true, how);
       }
     }
 
     function turnOff() {
-      on = false;
+      askedOff = true;
+      try { localStorage.setItem(KEY, '1'); } catch (e) {}
       paint(false);
-      remember(false);
-      fire(false);
+      fire(false, 'click');
+      unbindGesture();
       fadeTo(0, function () {
         audio.pause();
-        audio.currentTime = 0;
+        try { audio.currentTime = 0; } catch (e) {}
       });
+    }
+
+    function turnOn() {
+      askedOff = false;
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      start('click');
+    }
+
+    /* 자동 재생이 막혔을 때 — 첫 사용자 제스처(탭·클릭·키) 순간에 재생 */
+    var GESTURES = ['pointerdown', 'touchstart', 'mousedown', 'click', 'keydown'];
+    function firstGesture(e) {
+      if (e && e.target && e.target.closest && e.target.closest('#bgmToggle')) return;
+      unbindGesture();
+      start('gesture');
+    }
+    function bindGesture() {
+      if (gestureBound || on || askedOff) return;
+      gestureBound = true;
+      for (var i = 0; i < GESTURES.length; i++) {
+        document.addEventListener(GESTURES[i], firstGesture, { passive: true, capture: true });
+      }
+    }
+    function unbindGesture() {
+      if (!gestureBound) return;
+      gestureBound = false;
+      for (var i = 0; i < GESTURES.length; i++) {
+        document.removeEventListener(GESTURES[i], firstGesture, { capture: true });
+      }
     }
 
     btn.addEventListener('click', function () {
       if (on) turnOff(); else turnOn();
     });
 
-    /* 같은 탭 세션에서 다시 들어오면 이전 상태로 조용히 재시도 (막히면 OFF 유지) */
-    var saved = null;
-    try { saved = sessionStorage.getItem(KEY); } catch (e) {}
-    if (saved === 'on') {
-      quietStart();
-      var resume = audio.play();
-      if (resume && typeof resume.then === 'function') {
-        resume.then(function () {
-          on = true;
-          paint(true);
-          fadeTo(VOL);
-        }).catch(function () { paint(false); });
-      } else {
-        paint(false);
-      }
-    } else {
-      paint(false);
+    /* 입장 즉시 재생 시도 → 막히면 첫 제스처에서 이어서 재생 */
+    paint(false);
+    if (askedOff) {
+      audio.pause();
+      return;
     }
+    start('autoplay');
+    bindGesture();
 
     /* 페이지 이동 · 닫기 전에 리소스 정리 */
     window.addEventListener('pagehide', function () { stopFade(); }, { once: true });
@@ -572,8 +611,10 @@
     }
     var bgmBtn = document.getElementById('bgmToggle');
     if (bgmBtn) {
-      var on = bgmBtn.classList.contains('is-on');
-      bgmBtn.setAttribute('aria-label', on ? T('a11y.bgmOff', '카페 BGM 끄기') : T('a11y.bgmOn', '카페 BGM 켜기'));
+      var bgmOn = bgmBtn.classList.contains('is-on');
+      var bgmLbl = bgmOn ? T('a11y.bgmOff', '카페 BGM 끄기') : T('a11y.bgmOn', '카페 BGM 켜기');
+      bgmBtn.setAttribute('aria-label', bgmLbl);
+      bgmBtn.setAttribute('title', bgmLbl);
     }
   });
 
