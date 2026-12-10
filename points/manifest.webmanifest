@@ -7,11 +7,11 @@
   "dir": "ltr",
   "start_url": "/points/?pad=1",
   "scope": "/points/",
-  "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone", "minimal-ui"],
   "orientation": "any",
-  "background_color": "#0b1a14",
-  "theme_color": "#0b1a14",
+  "background_color": "#fafaf8",
+  "theme_color": "#fafaf8",
   "icons": [
     {
       "src": "/points/icon-192.png",
