@@ -297,6 +297,6 @@ window.B9_DICT.fr = {
   "footer.link6": "🎄 Les 3 jeux",
   "footer.link7": "Naver Place",
   "footer.note": "Classé au Blue Ribbon Survey 2027 de Séoul · SAISON HIVER 2026",
-  "mbest.sub": "Mis à jour chaque matin avec les ventes Easy9 (POS). Nouveau décompte le 1er de chaque mois.",
+  "mbest.sub": "Mise à jour chaque matin avec les commandes réelles du café. Le classement repart de zéro le 1er de chaque mois.",
   "mbest.updated": "Au {date}"
 };

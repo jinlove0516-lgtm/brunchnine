@@ -75,7 +75,7 @@
     { id: 'dual-sampler', label: { ko: '든든한 아침', en: 'Filling breakfast', ja: 'しっかり朝食', zh: '吃饱早餐', fr: 'Petit-déj copieux' } },
     { id: 'truffle-mushroom-gnocchi', label: { ko: '꾸덕한 크림 뇨끼', en: 'Creamy gnocchi', ja: '濃厚クリームニョッキ', zh: '浓郁奶油玉棋', fr: 'Gnocchi crémeux' } },
     { id: 'spicy-rose-linguine', label: { ko: '매콤한 파스타', en: 'Spicy pasta', ja: 'ピリ辛パスタ', zh: '香辣意面', fr: 'Pâtes relevées' } },
-    { id: 'warm-mediterranean-salad', label: { ko: '가볍게 채소', en: 'Light & fresh', ja: '軽めに野菜', zh: '清爽蔬菜', fr: 'Léger & frais' } },
+    { id: 'warm-mediterranean-salad', label: { ko: '색다른 샐러드', en: 'Unique Salad', ja: 'ひと味違うサラダ', zh: '特色沙拉', fr: 'Salade originale' } },
     { id: 'dual-sampler', label: { ko: '데이트·모임', en: 'Date & friends', ja: 'デート・集まり', zh: '约会·聚会', fr: 'Rencontre & amis' } }
   ];
 

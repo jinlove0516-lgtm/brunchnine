@@ -313,6 +313,6 @@ window.B9_DICT.zh = {
   "footer.link6": "🎄 三种游戏",
   "footer.link7": "NAVER Place",
   "footer.note": "入选2027 Blue Ribbon Survey 首尔 · 2026 WINTER SEASON",
-  "mbest.sub": "每天早晨汇总 Easy9（POS）销售数据，每月1日起重新统计。",
+  "mbest.sub": "每天早晨更新真实的门店点单数据，每月1日重新统计。",
   "mbest.updated": "截至 {date}"
 };

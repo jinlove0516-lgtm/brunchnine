@@ -15,7 +15,7 @@
   var box = document.querySelector('[data-monthly-best]');
   if (!box) return;
 
-  var KO_SUB = '이지나인 매출 집계를 매일 아침 더해 올립니다. 1일마다 새로 셉니다.';
+  var KO_SUB = '실제 매장 주문 데이터를 매일 아침 반영합니다. 매월 1일 새롭게 집계합니다.';
   var KO_FOOT = '{date} 집계 기준';
 
   var FR_MONTHS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];

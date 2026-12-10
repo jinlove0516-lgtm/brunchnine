@@ -3070,15 +3070,42 @@ html[lang="ja"] .header-actions .btn-sm{ font-size:.8rem; padding-left:16px; pad
   border-bottom:1px dashed rgba(15,58,44,.14);
 }
 .mbest-item:last-child{ border-bottom:0; }
+/* 순위 배지 — 1~5위가 한눈에 구분되도록 각기 다른 금속 톤 (배지 + 행 라인) */
+.mbest-item{
+  --mb-bg:rgba(15,58,44,.07); --mb-ink:var(--forest);
+  --mb-line:rgba(15,58,44,.12); --mb-rgb:200,166,98; --mb-glow:rgba(15,58,44,.18);
+}
+.mbest-item.mbest-rank-1{
+  --mb-bg:linear-gradient(150deg,#FBF0D8 0%,#EBD3A2 46%,#C9A45F 100%); --mb-ink:#2A1A06;
+  --mb-line:rgba(200,166,98,.55); --mb-rgb:214,178,116; --mb-glow:rgba(176,138,74,.45);
+}
+.mbest-item.mbest-rank-2{
+  --mb-bg:linear-gradient(150deg,#F9FCFB 0%,#DEE7E6 46%,#AEBAB9 100%); --mb-ink:#15241E;
+  --mb-line:rgba(160,178,176,.55); --mb-rgb:174,186,185; --mb-glow:rgba(120,140,138,.40);
+}
+.mbest-item.mbest-rank-3{
+  --mb-bg:linear-gradient(150deg,#F9DAB2 0%,#E1A260 46%,#B26C2C 100%); --mb-ink:#2C1604;
+  --mb-line:rgba(196,124,56,.50); --mb-rgb:206,136,66; --mb-glow:rgba(176,107,44,.40);
+}
+.mbest-item.mbest-rank-4{
+  --mb-bg:linear-gradient(150deg,#EAF3DE 0%,#C6DAB2 46%,#8FB07B 100%); --mb-ink:#12281C;
+  --mb-line:rgba(168,200,150,.60); --mb-rgb:158,190,132; --mb-glow:rgba(143,176,123,.48);
+}
+.mbest-item.mbest-rank-5{
+  --mb-bg:linear-gradient(150deg,#A94A5D 0%,#7C2437 52%,#5A1727 100%); --mb-ink:#FCEADF;
+  --mb-line:rgba(196,96,112,.50); --mb-rgb:196,96,112; --mb-glow:rgba(124,36,55,.48);
+}
 .mbest-rank{
   flex:0 0 auto; width:34px; height:34px; border-radius:10px;
   display:flex; align-items:center; justify-content:center;
   font-family:var(--display); font-size:1.02rem; font-weight:600;
-  background:rgba(15,58,44,.07); color:var(--forest);
+  font-variant-numeric:tabular-nums;
+  background:var(--mb-bg); color:var(--mb-ink);
 }
-.mbest-rank-1 .mbest-rank{ background:linear-gradient(150deg,#8E2536,#6B1826); color:#FFF7E8; }
-.mbest-rank-2 .mbest-rank{ background:rgba(200,166,98,.32); color:#5C1420; }
-.mbest-rank-3 .mbest-rank{ background:rgba(200,166,98,.18); color:var(--forest); }
+.mbest-item .mbest-rank{
+  border:1px solid var(--mb-line);
+  box-shadow:0 10px 20px -14px var(--mb-glow), inset 0 1px 0 rgba(255,255,255,.35);
+}
 .mbest-body{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:1px; }
 .mbest-name{
   align-self:flex-start;
@@ -4075,14 +4102,17 @@ body{
   box-shadow:var(--n-shadow-sm);
 }
 .mbest-item{ border-bottom-color:var(--n-line-soft); }
-.mbest-rank{
-  background:rgba(255,246,231,.06);
-  color:var(--n-gold);
-  border:1px solid rgba(200,166,98,.2);
+.mbest-item{
+  background:linear-gradient(90deg, rgba(var(--mb-rgb),.14) 0%, rgba(var(--mb-rgb),.05) 34%, rgba(var(--mb-rgb),0) 58%);
+  border-bottom-color:rgba(var(--mb-rgb),.30);
 }
-.mbest-rank-1 .mbest-rank{ background:linear-gradient(150deg,#EBD9B0,#C8A662); color:#221507; border-color:transparent; }
-.mbest-rank-2 .mbest-rank{ background:rgba(200,166,98,.24); color:#F6E8CB; }
-.mbest-rank-3 .mbest-rank{ background:rgba(200,166,98,.14); color:var(--n-gold); }
+.mbest-item .mbest-rank{
+  border:1px solid var(--mb-line);
+  box-shadow:0 12px 24px -16px rgba(0,0,0,.95), 0 0 16px -9px var(--mb-glow), inset 0 1px 0 rgba(255,255,255,.32);
+  text-shadow:0 1px 0 rgba(255,255,255,.16);
+}
+.mbest-item.mbest-rank-4 .mbest-rank,
+.mbest-item.mbest-rank-5 .mbest-rank{ text-shadow:0 1px 1px rgba(0,0,0,.35); }
 .mbest-name{ color:var(--n-ink); }
 button.mbest-name:hover{ color:var(--n-gold); }
 .mbest-cat{ color:var(--n-ink-4); }
