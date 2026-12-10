@@ -317,7 +317,10 @@ input:focus,textarea:focus,select:focus{border-color:rgba(216,178,106,.55);backg
   var $ = function(s,r){ return (r||document).querySelector(s); };
   var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
   var cfg = {rate:5, minRedeem:1000, notice:'', shop:'브런치나인'};
-  var pin = sessionStorage.getItem('b9pin') || '';
+  function SS(k,v){ try{ if(v===undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k,v); }catch(e){} return null; }
+  function SSdel(k){ try{ sessionStorage.removeItem(k); }catch(e){} }
+  function LS(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){} return null; }
+  var pin = SS('b9pin') || '';
   var lastMember = null;
 
   /* ---------- utils ---------- */
@@ -407,7 +410,7 @@ input:focus,textarea:focus,select:focus{border-color:rgba(216,178,106,.55);backg
   function custGo(){
     var phone = digits($('#cPhone').value);
     if(phone.length < 10){ toast('휴대폰 번호를 정확히 입력해 주세요.', true); return; }
-    localStorage.setItem('b9last', phone);
+    LS('b9last', phone);
     var b = $('#cGo'); b.disabled = true; b.textContent = '조회 중…';
     api('/api/me', {body:{phone:phone}}).then(function(j){
       if(!j.ok){ fail(j); return; }
@@ -428,7 +431,7 @@ input:focus,textarea:focus,select:focus{border-color:rgba(216,178,106,.55);backg
     pin = pinBuf;
     api('/api/admin/ping', {admin:true}).then(function(j){
       if(j.ok){
-        sessionStorage.setItem('b9pin', pin);
+        SS('b9pin', pin);
         $('#pinGate').classList.add('hidden'); $('#adminMain').classList.remove('hidden');
         cfg.rate = j.rate; cfg.minRedeem = j.minRedeem; cfg.notice = j.notice||''; cfg.shop = j.shop||cfg.shop;
         bootAdmin();
@@ -439,7 +442,7 @@ input:focus,textarea:focus,select:focus{border-color:rgba(216,178,106,.55);backg
     }).catch(function(){ toast('연결이 원활하지 않습니다.', true); pinBuf=''; pin=''; paintDots(); });
   }
   function lock(){
-    pin = ''; pinBuf = ''; sessionStorage.removeItem('b9pin'); paintDots();
+    pin = ''; pinBuf = ''; SSdel('b9pin'); paintDots();
     $('#adminMain').classList.add('hidden'); $('#pinGate').classList.remove('hidden');
   }
 
@@ -790,7 +793,7 @@ input:focus,textarea:focus,select:focus{border-color:rgba(216,178,106,.55);backg
   /* ---------- boot ---------- */
   renderPinPad(); paintDots();
   loadCfg();
-  var last = localStorage.getItem('b9last');
+  var last = LS('b9last');
   if(last){ $('#cPhone').value = fmtPhone(last); }
   if(/[?&#]admin/.test(location.href) || /admin/.test(location.hash)) showAdmin();
 })();
