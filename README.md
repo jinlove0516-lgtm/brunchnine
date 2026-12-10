@@ -16,7 +16,7 @@
 | 파일 | 설명 |
 | --- | --- |
 | `index.html` | 본문 · SEO 메타태그 · Schema.org `Restaurant`/`WebSite`/`FAQPage` JSON-LD |
-| `styles.css` | 크림·테라코타·네이비 톤 반응형 스타일 + 2026 크리스마스 시즌 레이어(HOLIDAY 2026) + `SCROLL POUR`(스크롤 드립 커피 장면) |
+| `styles.css` | **ONE TONE(2026-12-10)** 다크 에메랄드·웜 골드·크림 세리프 톤 반응형 스타일(맨 아래 레이어가 최종 톤) + 2026 크리스마스 시즌 레이어(HOLIDAY 2026) + `SCROLL POUR`(스크롤 드립 커피 장면). 색·톤을 바꿀 때는 맨 아래 `ONE TONE` 레이어를 고친다 |
 | `script.js` | 모바일 메뉴, 그룹별 스크롤 등장 효과, **스크롤 드립 커피 스테이지 · 패럴랙스**(`requestAnimationFrame`), **서울 시간 기준 영업중 표시**, 캐릭터 버전 전환, 눈 내림 |
 | `assets/signature-stage.js` | **홈 첫 화면 시그니처 스테이지** — 상황·기분 칩 → 그 접시가 화면 가득, 좌우 넘김·자동 전환·키보드·스와이프, 5개 언어. 데이터는 `showcase/menu.js` 하나만 고치면 됩니다 |
 | `robots.txt` | 전체 허용 + 사이트맵 위치 |
