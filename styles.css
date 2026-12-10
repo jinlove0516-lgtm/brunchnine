@@ -3673,6 +3673,12 @@ body.stage-view .floating-actions{
   .sh-hint{ font-size:.62rem; gap:8px; }
 }
 
+@media (min-width:600px) and (max-width:920px){
+  .sh-plate{ width:min(74vw, 420px); }
+  .sh-dish{ width:min(46vw, 340px); }
+  .sh-name-en{ font-size:clamp(30px, 5vw, 40px); }
+}
+
 @media (max-width:420px){
   .sh-name-en{ font-size:26px; }
   .sh-dish{ width:min(68vw, 262px); }
