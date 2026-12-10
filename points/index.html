@@ -1272,6 +1272,7 @@ body.is-pad .padok .bar i{background:#235d6b}
   }
   function lock(){
     pin = ''; pinBuf = ''; SSdel('b9pin'); paintDots();
+    lastOwnerPin = ''; ownerGatePin = '';
     $('#adminMain').classList.add('hidden'); $('#pinGate').classList.remove('hidden');
     stopQueue();
   }
@@ -1870,7 +1871,6 @@ body.is-pad .padok .bar i{background:#235d6b}
     api('/api/admin/owner-pin', {admin:true, body:{newPin:v}}).then(function(j){
       if(!j.ok){ toast(j.error || '설정하지 못했습니다.', true); return; }
       applyCfg(j);
-      lastOwnerPin = v;
       paintOwnerState();
       var cb = ownerCb; ownerCb = null;
       closeSheet();
@@ -1969,7 +1969,6 @@ body.is-pad .padok .bar i{background:#235d6b}
   function doSaveOwnerPin(np, op){
     api('/api/admin/owner-pin', {admin:true, ownerPin:op, body:{newPin:np}}).then(function(j){
       if(!j.ok){ fail(j); return; }
-      lastOwnerPin = np;
       ownerGatePin = '';
       applyCfg(j);
       closeSheet();
@@ -2031,7 +2030,6 @@ body.is-pad .padok .bar i{background:#235d6b}
         }
         fail(j); return;
       }
-      lastOwnerPin = ownerPin;
       LS('b9branch', branch); cfg.branch = branch;
       applyCfg(j);
       cfg.branch = branch; paintBranch();
