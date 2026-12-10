@@ -259,9 +259,9 @@ body.is-admin .padtargets{margin-bottom:8px}
 .benefits .bt span{font-size:11.5px;color:var(--muted)}
 .benefits .bv{font-family:'DM Serif Display',serif;font-size:20px;color:var(--gold)}
 .padside .foot{margin-top:20px;font-size:11.5px;color:#5f756c;line-height:1.7}
-.padbrand{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:14px}
-.padlogo{display:block;height:clamp(52px,11dvh,96px);width:auto}
-.padbranch{font-family:'Bodoni Moda',serif;letter-spacing:.34em;color:var(--gold);font-size:13px;text-transform:uppercase}
+.padbrand{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:14px}
+.padlogo{display:block;height:clamp(44px,11dvh,84px);width:auto}
+.padbranch{font-family:'Bodoni Moda',serif;letter-spacing:.32em;color:var(--gold);font-size:13px;text-transform:uppercase;padding-bottom:2px}
 .padmain{flex:1;display:flex;flex-direction:column;justify-content:center;padding:26px 26px calc(26px + var(--safe));max-width:560px;margin:0 auto;width:100%}
 .padlabel{font-size:11.5px;letter-spacing:.18em;color:var(--gold-dim);text-transform:uppercase;text-align:center;margin-bottom:6px}
 .padnum{font-family:'DM Serif Display',serif;font-size:clamp(26px,4.2vw,40px);text-align:center;letter-spacing:.06em;
@@ -329,9 +329,9 @@ body.is-admin .padtargets{margin-bottom:8px}
     padding:clamp(16px,3.2dvh,46px) clamp(18px,2.8vw,54px);
     justify-content:space-between;gap:clamp(6px,1.4dvh,18px);
   }
-  .padbrand{gap:clamp(3px,.7dvh,9px);margin-bottom:0}
-  .padlogo{height:clamp(56px,min(7vw,11.6dvh),128px)}
-  .padbranch{font-size:clamp(12px,min(1vw,1.8dvh),19px);letter-spacing:.32em}
+  .padbrand{gap:clamp(8px,1.2vw,16px);margin-bottom:0}
+  .padlogo{height:clamp(48px,min(7vw,13dvh),104px)}
+  .padbranch{font-size:clamp(12px,min(1vw,1.8dvh),19px);letter-spacing:.3em;padding-bottom:clamp(1px,.4dvh,5px)}
   .padside h1{font-size:clamp(25px,min(3.05vw,5.1dvh),48px);line-height:1.2;margin:0}
   .padside .lead{font-size:clamp(12.5px,min(1.05vw,1.9dvh),18px);line-height:1.55;
     margin:clamp(8px,1.6dvh,16px) 0 0;max-width:36ch}
@@ -420,6 +420,7 @@ body.is-pad .pad-go{
   box-shadow:0 12px 26px -16px rgba(27,77,62,.8);
 }
 body.is-pad .pad-go:active{background:linear-gradient(180deg,#255f6d 0%,#1b4d3e 100%)}
+body.is-pad .pad-go[disabled]{opacity:1;background:#ccdada;box-shadow:none;color:#f6f9f9;cursor:default}
 body.is-pad .padfoot{color:#7d8d90}
 body.is-pad .pad-foot-note{color:#9aa5a3}
 
@@ -513,7 +514,7 @@ body.is-pad .padok .bar i{background:#235d6b}
 <div class="padwrap hidden" id="v-pad">
   <aside class="padside">
     <header class="padbrand">
-      <img class="padlogo" src="/assets/logo-full-teal.png" alt="BRUNCH9 브런치나인" width="900" height="779">
+      <img class="padlogo" src="/assets/logo-lockup-teal.png" alt="BRUNCH9 브런치나인" width="692" height="246">
       <div class="padbranch" id="padBranch">POINT</div>
     </header>
     <h1>적립 받으실<br>휴대폰 번호를<br>눌러 주세요</h1>
@@ -1369,7 +1370,7 @@ body.is-pad .padok .bar i{background:#235d6b}
     }
     el.innerHTML = '<span class="pre">010-</span>' + seg(a, !!a) + '-' + seg(b, !!b);
     $('#padGo').disabled = d.length !== 8;
-    $('#padGo').style.opacity = d.length === 8 ? 1 : .55;
+    $('#padGo').style.opacity = '';
     $('#padHint').textContent = d.length === 8 ? '확인 후 적립을 눌러 주세요' : ('뒤 8자리 중 ' + (8 - d.length) + '자리 남았습니다');
   }
   function padKey(k){
