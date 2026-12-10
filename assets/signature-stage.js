@@ -103,11 +103,11 @@
       fr: "C'est quoi, aujourd'hui ?"
     },
     menuAll: {
-      ko: '136개 전체 메뉴판',
-      en: 'Full menu · 136',
-      ja: '全メニュー136品',
-      zh: '完整菜单136种',
-      fr: 'Carte complète · 136'
+      ko: '197가지 전체 메뉴판',
+      en: 'Full menu · 197',
+      ja: '全メニュー197品',
+      zh: '完整菜单197种',
+      fr: 'Carte complète · 197'
     },
     hint: {
       ko: '상황을 고르면 그날의 접시가 바로 뜹니다 · ← → 로도 넘겨요',

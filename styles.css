@@ -3749,3 +3749,607 @@ body.stage-view .floating-actions{
   .sh-meta{ font-size:.66rem; }
   .sh-hint{ font-size:.62rem; }
 }
+
+/* =========================================================
+   2026-12-10 · ONE TONE
+   상단 시그니처 스테이지(딥 에메랄드 · 브라운 · 웜 골드 · 크림 세리프)에
+   페이지 전체를 맞춘다. 크림/테라코타 원색 면을 없애고, 한 장의 밤처럼
+   이어지는 다크 에메랄드 바탕 위에 글래스 카드·골드 헤어라인만 남긴다.
+   ========================================================= */
+
+:root{
+  --n-bg-0:#071C16;
+  --n-bg-1:#0A2620;
+  --n-bg-2:#0D2E25;
+  --n-bg-3:#123528;
+  --n-brown:#2A1A0E;
+  --n-brown-2:#3A2513;
+
+  --n-ink:#FBF4E6;
+  --n-ink-2:rgba(247,238,221,.80);
+  --n-ink-3:rgba(247,238,221,.68);
+  --n-ink-4:rgba(247,238,221,.53);
+
+  --n-gold:#E9C287;
+  --n-gold-2:#C8A662;
+  --n-gold-3:rgba(233,194,135,.55);
+
+  --n-line:rgba(200,166,98,.22);
+  --n-line-2:rgba(200,166,98,.34);
+  --n-line-soft:rgba(200,166,98,.12);
+
+  --n-glass:
+    linear-gradient(158deg, rgba(255,246,231,.062) 0%, rgba(255,246,231,.022) 52%, rgba(255,246,231,.012) 100%);
+  --n-glass-hi:
+    linear-gradient(158deg, rgba(255,246,231,.10) 0%, rgba(255,246,231,.035) 60%);
+  --n-shadow:0 34px 64px -46px rgba(0,0,0,.92);
+  --n-shadow-sm:0 18px 34px -26px rgba(0,0,0,.85);
+}
+
+body{
+  background:var(--n-bg-1);
+  color:var(--n-ink-2);
+}
+
+/* ---------- 공통 타이포 · 장식 ---------- */
+
+.eyebrow{ color:var(--n-gold); letter-spacing:.26em; }
+.eyebrow-dot{
+  background:var(--n-gold);
+  border-radius:1px; transform:rotate(45deg);
+  box-shadow:none;
+}
+.section-title{ color:var(--n-ink); }
+.section-desc{ color:var(--n-ink-3); }
+.lead{ color:var(--n-ink-2); }
+
+.section{ padding:clamp(64px,8vw,112px) 0; }
+.section-head{ margin-bottom:clamp(32px,4.4vw,54px); }
+
+/* 섹션 경계는 선이 아니라 아주 얇은 골드 헤어라인으로만 */
+.story, .news, .faq, .channels{ border-top:1px solid var(--n-line-soft); }
+.visit{ border-top:1px solid var(--n-line-soft); border-bottom:1px solid var(--n-line-soft); }
+
+.btn-outline{
+  border-color:rgba(233,194,135,.38);
+  color:var(--n-ink);
+  background:rgba(255,246,231,.02);
+}
+.btn-outline:hover{
+  border-color:var(--n-gold);
+  background:rgba(255,246,231,.08);
+}
+.btn-ghost{ color:var(--n-ink-2); }
+.btn-ghost:hover{ background:rgba(255,246,231,.07); }
+.btn-primary{
+  background:linear-gradient(150deg,#8E2536,#6B1826);
+  color:#FFF7E8;
+  border-color:rgba(235,217,176,.34);
+  box-shadow:0 16px 30px -18px rgba(92,20,32,.95);
+}
+.btn-primary:hover{
+  background:linear-gradient(150deg,#A32C3E,#7A1D2C);
+}
+.chip{
+  border-color:var(--n-line);
+  color:var(--n-ink-3);
+  background:rgba(255,246,231,.03);
+}
+.chip:hover{
+  border-color:var(--n-gold-3);
+  color:var(--n-gold);
+  background:rgba(255,246,231,.07);
+}
+.link-arrow{
+  color:var(--n-gold);
+  border-bottom-color:rgba(233,194,135,.42);
+}
+.link-arrow:hover{ border-bottom-color:var(--n-gold); }
+
+/* ---------- 마퀴 : 스테이지의 브라운을 이어받는 얇은 띠 ---------- */
+
+.marquee{
+  background:
+    linear-gradient(90deg, rgba(26,15,7,.96), rgba(58,37,19,.96) 48%, rgba(26,15,7,.96));
+  color:rgba(251,240,220,.86);
+  border-top:1px solid rgba(200,166,98,.28);
+  border-bottom:1px solid rgba(200,166,98,.28);
+  padding:13px 0;
+}
+.marquee-track{ font-size:.82rem; letter-spacing:.3em; }
+.marquee-track i{ color:var(--n-gold); opacity:.75; }
+.marquee-track span:nth-child(7n+1){ color:var(--n-gold); }
+
+/* ---------- TRUST : 스테이지 브라운 → 페이지 에메랄드로 잇는 그라데이션 ---------- */
+
+.trust{
+  background:
+    radial-gradient(90% 120% at 50% -40%, rgba(200,166,98,.14), rgba(200,166,98,0) 62%),
+    linear-gradient(180deg, #3A2413 0%, #23301F 22%, #102E24 52%, var(--n-bg-1) 100%);
+  border-bottom:1px solid var(--n-line-soft);
+  padding:clamp(46px,5.6vw,76px) 0;
+}
+.trust-item{ border-left-color:var(--n-line); }
+.trust-num{ color:var(--n-ink); }
+.trust-num .star{ color:var(--n-gold); }
+.trust-label{ color:var(--n-ink-3); }
+
+/* ---------- GAME ---------- */
+
+.game-cta{
+  background:var(--n-bg-1);
+  padding:clamp(48px,6vw,88px) 0 clamp(40px,5.4vw,72px);
+}
+.game-panel{
+  border:1px solid rgba(200,166,98,.40);
+  background:
+    radial-gradient(80% 120% at 92% 0%, rgba(200,166,98,.20), transparent 58%),
+    radial-gradient(70% 96% at 0% 104%, rgba(124,31,44,.28), transparent 66%),
+    linear-gradient(152deg,#143C2D 0%,#0D2E24 64%,#08201A 100%);
+  box-shadow:var(--n-shadow);
+}
+.game-fineprint{ color:var(--n-ink-4); }
+
+/* ---------- STORY ---------- */
+
+.story{
+  background:
+    radial-gradient(64% 58% at 92% 2%, rgba(139,82,39,.20), rgba(139,82,39,0) 60%),
+    radial-gradient(50% 46% at -4% 96%, rgba(200,166,98,.07), rgba(200,166,98,0) 62%),
+    linear-gradient(180deg, var(--n-bg-1) 0%, #0C2A21 46%, #0B2720 100%);
+}
+.story-copy p{ color:var(--n-ink-2); }
+.story-copy strong{ color:var(--n-gold); font-weight:500; }
+.quote{
+  color:var(--n-gold) !important;
+  border-left-color:rgba(233,194,135,.5);
+}
+.quote-by{ color:var(--n-ink-4); }
+.story-sign img{
+  opacity:.9;
+  filter:drop-shadow(0 6px 14px rgba(0,0,0,.5));
+}
+.story-photo picture{
+  box-shadow:0 40px 70px -46px rgba(0,0,0,.95), 0 0 0 1px rgba(200,166,98,.32);
+}
+.mascot-card{
+  background:
+    linear-gradient(158deg, rgba(30,20,11,.96), rgba(18,12,7,.96));
+  border:1px solid rgba(200,166,98,.42);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+  box-shadow:0 22px 44px -28px rgba(0,0,0,.95);
+}
+.mascot-name{ color:var(--n-ink); }
+.mascot-role{ color:var(--n-gold); }
+
+/* ---------- FRIENDS ---------- */
+
+.friends{
+  background:
+    radial-gradient(70% 50% at 100% 0%, rgba(200,166,98,.08), rgba(200,166,98,0) 58%),
+    linear-gradient(180deg,#0A2620 0%,#0C2C23 52%,#0A2620 100%);
+}
+.friends::before{ background:radial-gradient(circle, rgba(200,166,98,.10), transparent 66%); }
+.friend-card{
+  background:var(--n-glass);
+  border:1px solid var(--n-line);
+  box-shadow:var(--n-shadow-sm);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+}
+.friend-card:hover{
+  border-color:rgba(200,166,98,.5);
+  box-shadow:0 26px 50px -34px rgba(0,0,0,.95);
+}
+.friend-photo{
+  background:#0B211A;
+  box-shadow:inset 0 0 0 1px rgba(200,166,98,.28);
+}
+.friend-card h3{ color:var(--n-ink); }
+.friend-role{ color:var(--n-gold); }
+.friend-desc{ color:var(--n-ink-3); }
+.season-switch{
+  background:rgba(255,246,231,.04);
+  border-color:var(--n-line);
+}
+.season-switch button{ color:var(--n-ink-3); }
+.season-switch button:hover{ color:var(--n-ink); }
+.season-switch button[aria-pressed="true"]{
+  background:var(--n-gold);
+  color:#241708;
+  box-shadow:0 8px 16px -10px rgba(0,0,0,.9);
+}
+.season-switch button[aria-pressed="true"]:hover{ color:#241708; }
+.friends-note{ color:var(--n-ink-4); }
+.friends-note a{ color:var(--n-gold); border-bottom-color:rgba(233,194,135,.42); }
+
+/* 3D 피규어 전시 — 이미 다크. 팔레트만 같은 골드/에메랄드로 맞춘다 */
+.friends-3d{
+  border:1px solid rgba(200,166,98,.30);
+  background:
+    radial-gradient(76% 116% at 88% 0%, rgba(200,166,98,.18), transparent 60%),
+    radial-gradient(70% 96% at 0% 102%, rgba(124,31,44,.20), transparent 66%),
+    linear-gradient(152deg,#123A2C 0%,#0D2E24 68%,#0A2620 100%);
+  box-shadow:var(--n-shadow);
+}
+.friends-3d::before{ opacity:.28; }
+.friends-3d .eyebrow{ color:var(--n-gold); }
+.friends-3d .eyebrow-dot{ background:var(--n-gold); }
+.friends-3d-title{ color:var(--n-ink); }
+.friends-3d-desc{ color:var(--n-ink-3); }
+.fig-photo{ background:#0B211A; box-shadow:0 20px 34px -22px rgba(0,0,0,.9), 0 0 0 1px rgba(200,166,98,.30); }
+.fig-chip{
+  background:rgba(10,30,24,.72);
+  border-color:rgba(200,166,98,.4);
+  color:var(--n-gold);
+  -webkit-backdrop-filter:blur(6px);
+  backdrop-filter:blur(6px);
+}
+.fig-chip--live{ color:var(--n-gold); }
+.fig-label b{ color:var(--n-ink); }
+.fig-label span{ color:var(--n-ink-4); }
+.fig-row-label{ color:var(--n-ink-3); }
+
+/* 무료 다운로드 — 크림 판 → 글래스 판 */
+.downloads{
+  background:var(--n-glass);
+  border:1px solid var(--n-line);
+  box-shadow:var(--n-shadow-sm);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+}
+.downloads::before{ border-color:rgba(200,166,98,.22); }
+.downloads-title{ color:var(--n-ink); }
+.downloads-desc{ color:var(--n-ink-3); }
+.dl-card{
+  background:rgba(255,246,231,.035);
+  border:1px solid var(--n-line-soft);
+}
+.dl-card:hover{
+  border-color:rgba(200,166,98,.45);
+  box-shadow:0 24px 44px -32px rgba(0,0,0,.95);
+}
+.dl-thumb, .dl-thumb--gif{ background:#0B211A; }
+.dl-tag{ color:var(--n-gold); }
+.dl-body h4{ color:var(--n-ink); }
+.dl-desc{ color:var(--n-ink-3); }
+.dl-btn{
+  background:var(--n-gold);
+  color:#221507;
+  font-weight:600;
+}
+.dl-btn:hover{
+  background:#F3D6A4;
+  color:#221507;
+  box-shadow:0 12px 24px -14px rgba(0,0,0,.9);
+}
+.dl-badge{ background:#8E2536; color:#FFF3DC; }
+.downloads-note{ color:var(--n-ink-4); }
+
+/* ---------- POUR : 기준 톤에 맞춰 바탕만 같은 에메랄드로 ---------- */
+
+.pour{
+  background:
+    radial-gradient(70% 56% at 8% 0%, rgba(200,166,98,.11), rgba(8,28,22,0) 62%),
+    radial-gradient(60% 50% at 100% 92%, rgba(124,31,44,.16), rgba(8,28,22,0) 62%),
+    linear-gradient(178deg, #0A2620 0%, #0D2E25 48%, #071C16 100%);
+}
+.pour-eyebrow{ color:var(--n-gold); }
+
+/* ---------- MENU ---------- */
+
+.menu{
+  background:
+    radial-gradient(72% 46% at 88% 0%, rgba(200,166,98,.08), rgba(200,166,98,0) 60%),
+    linear-gradient(180deg,#0B2A22 0%,#0D2E25 60%,#0B2A22 100%);
+  border-top:1px solid var(--n-line-soft);
+}
+
+/* 시그니처 쇼케이스 배너 */
+.sig-banner{
+  background:var(--n-glass);
+  border:1px solid var(--n-line);
+  box-shadow:var(--n-shadow-sm);
+}
+.sig-banner:hover{
+  border-color:rgba(200,166,98,.45);
+  box-shadow:0 28px 54px -36px rgba(0,0,0,.95);
+}
+.sig-banner-thumbs img{
+  background:#0B211A;
+  box-shadow:0 6px 16px -8px rgba(0,0,0,.8), inset 0 0 0 1px rgba(200,166,98,.3);
+}
+.sig-banner-eyebrow{ color:var(--n-gold); }
+.sig-banner-text strong{ color:var(--n-ink); }
+.sig-banner-desc{ color:var(--n-ink-3); }
+.sig-banner-cta{ background:var(--n-gold); color:#221507; font-weight:600; }
+.sig-banner:hover .sig-banner-cta{ background:#F3D6A4; }
+
+/* 월간 베스트 */
+.mbest-title{ color:var(--n-ink); }
+.mbest-sub{ color:var(--n-ink-3); }
+.mbest-list{
+  background:var(--n-glass);
+  border:1px solid var(--n-line);
+  box-shadow:var(--n-shadow-sm);
+}
+.mbest-item{ border-bottom-color:var(--n-line-soft); }
+.mbest-rank{
+  background:rgba(255,246,231,.06);
+  color:var(--n-gold);
+  border:1px solid rgba(200,166,98,.2);
+}
+.mbest-rank-1 .mbest-rank{ background:linear-gradient(150deg,#EBD9B0,#C8A662); color:#221507; border-color:transparent; }
+.mbest-rank-2 .mbest-rank{ background:rgba(200,166,98,.24); color:#F6E8CB; }
+.mbest-rank-3 .mbest-rank{ background:rgba(200,166,98,.14); color:var(--n-gold); }
+.mbest-name{ color:var(--n-ink); }
+button.mbest-name:hover{ color:var(--n-gold); }
+.mbest-cat{ color:var(--n-ink-4); }
+.mbest-price{ color:var(--n-gold); }
+.mbest-foot{ color:var(--n-ink-4); }
+
+/* 대표 메뉴 피처 카드 */
+.menu-feature{
+  border:1px solid rgba(200,166,98,.40);
+  background:
+    radial-gradient(70% 90% at 94% 2%, rgba(200,166,98,.16), transparent 62%),
+    linear-gradient(150deg,#143C2D 0%,#0C2C23 100%);
+  box-shadow:var(--n-shadow);
+}
+.menu-feature-photo{ box-shadow:inset 0 0 0 1px rgba(200,166,98,.30); }
+.menu-tag{ color:var(--n-gold); }
+.menu-feature-body h3{ color:var(--n-ink); }
+.menu-feature-body p{ color:var(--n-ink-2); }
+.menu-price, .menu-price span{ color:var(--n-gold) !important; }
+.menu-feature .link-arrow{ color:var(--n-gold); border-bottom-color:rgba(233,194,135,.45); }
+
+.menu-group h4{ color:var(--n-gold); border-bottom-color:var(--n-line); }
+.menu-group h4 span{ color:var(--n-ink-4); }
+.price-list li{ border-bottom-color:var(--n-line-soft); }
+.price-list .name{ color:var(--n-ink-2); }
+.price-list .price{ color:var(--n-gold); }
+.price-list .name em{ color:var(--n-ink-3); border-color:var(--n-line); }
+.price-list .dots{ background:repeating-linear-gradient(90deg, rgba(200,166,98,.32) 0 2px, transparent 2px 5px); }
+.menu-note{ color:var(--n-ink-3); }
+.menu-note a{ color:var(--n-gold); border-bottom-color:rgba(233,194,135,.42); }
+
+/* 3.1 전체 메뉴판 */
+.menu-board-title{ color:var(--n-ink); }
+.menu-board-desc{ color:var(--n-ink-3); }
+.mb-tabs::-webkit-scrollbar-thumb{ background:rgba(200,166,98,.3); }
+.mb-tab{
+  border-color:var(--n-line);
+  background:rgba(255,246,231,.03);
+  color:var(--n-ink-2);
+}
+.mb-tab:hover{ border-color:rgba(200,166,98,.7); color:var(--n-gold); }
+.mb-tab.is-active{
+  background:var(--n-gold);
+  border-color:var(--n-gold);
+  color:#221507;
+  box-shadow:0 12px 24px -16px rgba(0,0,0,.95);
+}
+.mb-panels{
+  border:1px solid var(--n-line);
+  background:
+    radial-gradient(60% 70% at 100% 0%, rgba(200,166,98,.08), transparent 62%),
+    rgba(255,246,231,.028);
+  box-shadow:var(--n-shadow-sm);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+}
+.mb-intro{ color:var(--n-ink-2); border-bottom-color:var(--n-line); }
+.mb-note-line{ color:var(--n-ink-4); }
+.mb-note-line--foot{ border-top-color:var(--n-line-soft); }
+.mb-group-title{ color:var(--n-gold); border-bottom-color:var(--n-line); }
+.mb-item{ border-bottom-color:var(--n-line-soft); }
+.mb-name{ color:var(--n-ink); }
+.mb-sub{ color:var(--n-ink-4); }
+.mb-lead{ border-bottom-color:rgba(200,166,98,.34); }
+.mb-price{ color:var(--n-gold); }
+.mb-pair i{ color:var(--n-ink-4); }
+.mb-set{ color:var(--n-ink-4); }
+.mb-set b{ color:var(--n-gold); }
+.mb-desc{ color:var(--n-ink-3); }
+.mb-info-block h4{ color:var(--n-gold); }
+.mb-info-block p{ color:var(--n-ink-2); }
+.mb-footnote{ color:var(--n-ink-4); }
+.menu-board .mb-tabs{
+  background:linear-gradient(180deg, #0B2A22 0%, #0B2A22 76%, rgba(11,42,34,0) 100%);
+}
+
+/* ---------- SPACE ---------- */
+
+.space{
+  background:
+    radial-gradient(60% 50% at 92% 0%, rgba(200,166,98,.10), transparent 66%),
+    linear-gradient(170deg,#0D2E25 0%,#0A2620 66%,#071C16 100%);
+  border-top:1px solid var(--n-line-soft);
+}
+.space .section-title{ color:var(--n-ink); }
+.space .section-desc{ color:var(--n-ink-3); }
+.space .eyebrow{ color:var(--n-gold); }
+.space .eyebrow-dot{ background:var(--n-gold); }
+.g-item{ background:#0B211A; box-shadow:0 0 0 1px rgba(200,166,98,.28), 0 22px 44px -30px rgba(0,0,0,.9); }
+
+/* ---------- NEWS ---------- */
+
+.news{
+  background:
+    radial-gradient(60% 46% at 6% 0%, rgba(200,166,98,.07), rgba(200,166,98,0) 60%),
+    linear-gradient(180deg,#0A2620 0%,#0D3025 54%,#0A2620 100%);
+}
+.news-lead{
+  border:1px solid rgba(200,166,98,.36);
+  background:
+    radial-gradient(80% 120% at 92% 4%, rgba(200,166,98,.18), transparent 58%),
+    radial-gradient(72% 100% at 0% 100%, rgba(124,31,44,.20), transparent 64%),
+    linear-gradient(150deg,#133A2C 0%,#0E3025 62%,#0A2620 100%);
+  box-shadow:var(--n-shadow);
+}
+.news-card{
+  background:var(--n-glass);
+  border:1px solid var(--n-line);
+  box-shadow:var(--n-shadow-sm);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+}
+.news-card:hover{ border-color:rgba(200,166,98,.45); box-shadow:0 24px 44px -32px rgba(0,0,0,.95); }
+.news-card h3{ color:var(--n-ink); }
+.news-card-text{ color:var(--n-ink-3); }
+.news-card-tag{ color:var(--n-gold); }
+.news-icon{
+  background:rgba(255,246,231,.05);
+  border-color:var(--n-line);
+  color:var(--n-ink);
+}
+.news-icon-game{ background:rgba(124,31,44,.20); border-color:rgba(200,166,98,.34); color:var(--n-gold); }
+.news-card .link-arrow{ color:var(--n-gold); }
+
+/* ---------- VISIT ---------- */
+
+.visit{
+  background:
+    radial-gradient(56% 40% at 92% 0%, rgba(200,166,98,.07), rgba(200,166,98,0) 60%),
+    linear-gradient(180deg,#0B2A22 0%,#0A2620 100%);
+}
+.info-block h3{ color:var(--n-gold); letter-spacing:.02em; }
+.addr{ color:var(--n-ink-2); }
+.info-foot{ color:var(--n-ink-4); }
+.open-state{
+  background:rgba(200,166,98,.14);
+  color:var(--n-gold);
+}
+.open-state[data-state="open"]{ background:rgba(104,170,120,.16); color:#A8D8B4; }
+.open-state[data-state="closed"]{ background:rgba(176,58,69,.2); color:#F0B7B4; }
+.hours{ font-size:.9rem; }
+.hours th{ color:var(--n-ink-4); }
+.hours td{ color:var(--n-ink-2); }
+.hours td.lo{ color:var(--n-ink-4); }
+.hours tr{ border-bottom:1px solid var(--n-line-soft); }
+.hours tr.today{ background:linear-gradient(90deg, rgba(200,166,98,.12), rgba(200,166,98,0)); }
+.hours tr.today th, .hours tr.today td{ color:var(--n-gold); }
+.hours tr.today th::after{ background:var(--n-gold); color:#241708; }
+.phone-big a{ color:var(--n-ink); }
+.phone-big a:hover{ color:var(--n-gold); }
+.bullet li{ color:var(--n-ink-2); }
+.bullet li::before{ background:rgba(200,166,98,.65); }
+.bullet strong{ color:var(--n-ink); }
+.map-frame{
+  background:#0B211A;
+  box-shadow:0 34px 60px -44px rgba(0,0,0,.95), 0 0 0 1px rgba(200,166,98,.32);
+}
+.map-card{
+  background:var(--n-glass);
+  border:1px solid var(--n-line);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+}
+.map-card-title{ color:var(--n-ink); }
+.map-card p{ color:var(--n-ink-3); }
+
+/* ---------- FAQ ---------- */
+
+.faq{
+  background:
+    radial-gradient(60% 44% at 12% 0%, rgba(200,166,98,.06), rgba(200,166,98,0) 62%),
+    linear-gradient(180deg,#0A2620,#0C2C23);
+}
+.faq-list details{ border-bottom-color:var(--n-line); }
+.faq-list summary{ color:var(--n-ink); }
+.faq-list summary::after{ color:var(--n-gold); }
+.faq-list details p{ color:var(--n-ink-2); }
+.faq-list a{ color:var(--n-gold) !important; border-bottom-color:rgba(233,194,135,.45) !important; }
+
+/* ---------- CHANNELS ---------- */
+
+.channels{ background:linear-gradient(180deg,#0C2C23,#0A2620); }
+.channel-links a{ color:var(--n-ink-3); }
+.channel-links svg{
+  background:rgba(255,246,231,.04);
+  border:1px solid var(--n-line);
+  color:var(--n-gold);
+  box-shadow:none;
+}
+.channel-links a:hover{ color:var(--n-ink); }
+.channel-links a:hover svg{ border-color:rgba(200,166,98,.65); background:rgba(255,246,231,.09); color:var(--n-gold); }
+
+/* ---------- FOOTER ---------- */
+
+.site-footer{
+  background:
+    radial-gradient(60% 70% at 88% 0%, rgba(200,166,98,.10), transparent 62%),
+    linear-gradient(160deg,#0A2620,#071C16);
+  border-top:1px solid var(--n-line);
+}
+.footer-tag{ color:var(--n-ink-3); }
+
+/* ---------- 플로팅 · 내비 (다크 일관) ---------- */
+
+.bgm-toggle, .to-top{
+  border-color:rgba(200,166,98,.42);
+  background:rgba(9,32,26,.92);
+  color:var(--n-ink);
+}
+@media (max-width:860px){
+  .nav{
+    background:linear-gradient(180deg,#0B2B22,#081F19);
+    border-bottom:1px solid rgba(200,166,98,.3);
+  }
+  .nav a{ color:var(--n-ink-2); border-bottom-color:rgba(255,255,255,.07); }
+  .nav a.nav-game{ color:var(--n-gold); }
+}
+
+/* 모바일: 카드 그림자를 줄여 화면이 무거워 보이지 않게 */
+@media (max-width:680px){
+  :root{ --n-shadow:0 24px 46px -40px rgba(0,0,0,.9); }
+  .section{ padding:clamp(52px,9vw,78px) 0; }
+  .mb-panels, .mbest-list, .friend-card, .dl-card, .news-card, .map-card{ -webkit-backdrop-filter:none; backdrop-filter:none; }
+}
+
+/* 지도는 어두운 화면에 맞춰 톤을 낮춘다 (라벨은 밝게 반전) */
+.map-frame iframe{
+  filter:invert(1) hue-rotate(180deg) saturate(.48) brightness(1.12) contrast(.98);
+}
+
+/* 수상 마크는 크림 씰로 (파란 리본이 읽히게) */
+.news-icon-award{
+  background:linear-gradient(160deg,#FBF2DF,#EFE3CA);
+  border-color:rgba(200,166,98,.55);
+  box-shadow:0 10px 20px -14px rgba(0,0,0,.85);
+}
+.news-stamp{
+  background:linear-gradient(170deg,#FBF2DF,#F2E6CE);
+  border-color:rgba(200,166,98,.7);
+  color:#6B4A1E;
+}
+
+/* ---------- 섹션 리듬 · 경계 (tone pass 2) ---------- */
+
+.section{
+  padding:clamp(54px,6.6vw,96px) 0;
+  border-top:1px solid var(--n-line-soft);
+}
+.trust{ padding:clamp(40px,5vw,68px) 0; }
+.game-cta{
+  padding:clamp(40px,5.2vw,76px) 0 clamp(32px,4.4vw,60px);
+  border-top:1px solid var(--n-line-soft);
+}
+.story, .menu, .news, .faq, .channels, .visit{ border-top-color:var(--n-line-soft); }
+.pour{ border-top:1px solid var(--n-line-soft); border-bottom:1px solid var(--n-line-soft); }
+.game-fineprint{ color:var(--n-ink-4); }
+.section-head{ margin-bottom:clamp(30px,4vw,50px); }
+
+/* POUR · 단계 텍스트 가독성 (스크롤 강조는 유지하되 읽히게) */
+.pour-step{ opacity:.78; }
+.pour-step.is-past{ opacity:.84; }
+.pour-step-d{ color:rgba(243,233,216,.70); }
+.pour-step.is-active .pour-step-d{ color:rgba(247,238,221,.88); }
+.pour-lead{ color:rgba(247,238,221,.76); }
+
+/* 푸터·매장 안내 : 빈 칸도 구조로 보이게 얇은 골드 세로선 */
+@media (min-width:861px){
+  .footer-info{ border-left:1px solid var(--n-line-soft); padding-left:clamp(20px,3vw,36px); }
+  .footer-links{ border-left:1px solid var(--n-line-soft); padding-left:clamp(20px,3vw,36px); }
+}
