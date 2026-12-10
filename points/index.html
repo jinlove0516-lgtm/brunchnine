@@ -135,6 +135,7 @@ input.target{border-color:rgba(216,178,106,.55);background:rgba(216,178,106,.06)
 .reqstate.wait .t{color:var(--gold)}
 
 /* ---------- admin ---------- */
+.btn.deltrash{flex:0 0 auto;width:34px;height:34px;padding:0;margin-left:6px;border-radius:10px;font-size:14px;line-height:1}
 .adminbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .adminbar .tag{font-size:11px;letter-spacing:.2em;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
 
@@ -478,6 +479,7 @@ body.is-pad .padok .bar i{background:#235d6b}
 .pinpad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}
 .pinpad button{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:var(--cream);font-family:'Bodoni Moda',serif;font-size:22px;padding:15px 0;border-radius:14px;cursor:pointer}
 .pinpad button:active{background:rgba(216,178,106,.18)}
+.pinpad button.ok{color:var(--gold);border-color:rgba(216,178,106,.45);font-family:inherit;font-size:20px}
 .pindots{display:flex;gap:11px;justify-content:center;margin:14px 0 4px}
 .pindots i{width:11px;height:11px;border-radius:50%;border:1px solid var(--gold-dim);display:block}
 .pindots i.on{background:var(--gold);border-color:var(--gold)}
@@ -584,8 +586,8 @@ body.is-pad .padok .bar i{background:#235d6b}
         <div><div class="en">Brunch Nine</div><div class="ko">카운터</div></div>
       </div>
       <h1 style="text-align:center">직원용 화면</h1>
-      <p class="sub" style="text-align:center">카운터에서 포인트를 적립·사용할 때 씁니다.<br>4자리 PIN을 입력해 주세요.</p>
-      <div class="pindots" id="pinDots"><i></i><i></i><i></i><i></i></div>
+      <p class="sub" style="text-align:center">카운터에서 포인트를 적립·사용할 때 씁니다.<br>PIN을 입력하고 ✓ 를 눌러 주세요. (4~8자리)</p>
+      <div class="pindots" id="pinDots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="pinpad" id="pinPad"></div>
       <p class="note" style="text-align:center;margin-top:16px">PIN은 대표님께 따로 안내드렸습니다.</p>
     </div>
@@ -697,9 +699,15 @@ body.is-pad .padok .bar i{background:#235d6b}
         </div>
 
         <div class="card" style="margin-top:12px">
-          <label class="lbl">관리자 PIN 변경 (숫자 4자리)</label>
-          <div class="row"><input id="setPin" type="tel" inputmode="numeric" maxlength="4" placeholder="새 PIN"><button class="btn sm ghost" id="setPinSave" style="flex:0 0 84px">변경</button></div>
-          <p class="note" style="margin:10px 0 0">PIN을 바꾸면 이 화면은 다시 잠깁니다.</p>
+          <label class="lbl">관리자 PIN 변경</label>
+          <p class="note" style="margin:0 0 10px">카운터 화면 잠금을 풀 때 쓰는 PIN입니다. <b>숫자 4~8자리</b>로 정할 수 있고, 바꾸면 바로 저장됩니다.</p>
+          <div class="field"><label class="lbl">현재 PIN</label><input id="pinCur" type="tel" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="지금 쓰는 PIN"></div>
+          <div class="row">
+            <div class="field"><label class="lbl">새 PIN</label><input id="pinNew" type="tel" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="숫자 4~8자리"></div>
+            <div class="field"><label class="lbl">새 PIN 확인</label><input id="pinNew2" type="tel" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="한 번 더"></div>
+          </div>
+          <button class="btn" id="pinChange">PIN 변경</button>
+          <p class="note" style="margin:10px 0 0">PIN을 바꾸면 이 화면은 다시 잠깁니다. 새 PIN으로 풀어 주세요.</p>
         </div>
 
         <div class="card" style="margin-top:12px">
@@ -963,11 +971,17 @@ body.is-pad .padok .bar i{background:#235d6b}
   /* ---------- admin: pin ---------- */
   function renderPinPad(){
     var pad = $('#pinPad');
-    var keys = ['1','2','3','4','5','6','7','8','9','←','0','C'];
-    pad.innerHTML = keys.map(function(k){ return '<button data-k="' + k + '">' + k + '</button>'; }).join('');
+    var keys = ['1','2','3','4','5','6','7','8','9','←','0','✓'];
+    pad.innerHTML = keys.map(function(k){ return '<button data-k="' + k + '"' + (k === '✓' ? ' class="ok"' : '') + '>' + k + '</button>'; }).join('');
   }
   var pinBuf = '';
-  function paintDots(){ $$('#pinDots i').forEach(function(el,i){ el.className = i < pinBuf.length ? 'on' : ''; }); }
+  function paintDots(){
+    var dots = $$('#pinDots i');
+    dots.forEach(function(el,i){
+      el.className = i < pinBuf.length ? 'on' : '';
+      el.style.visibility = i < Math.max(4, pinBuf.length) ? 'visible' : 'hidden';
+    });
+  }
   function submitPin(){
     pin = pinBuf;
     api('/api/admin/ping', {admin:true}).then(function(j){
@@ -1135,7 +1149,8 @@ body.is-pad .padok .bar i{background:#235d6b}
       return '<li><span class="dot ' + (t.type==='redeem'?'use':(t.type==='void'?'void':'')) + '"></span>' +
         '<div class="t"><div class="k">' + who + ' · ' + k + '</div><div class="d">' + when(t.created_at) + (t.memo?' · '+t.memo:'') + (t.voided?' · 취소됨':'') + '</div></div>' +
         '<div class="v ' + (t.points<0?'use':'') + '">' + (t.points>0?'+':'') + num(t.points) + 'P<small>잔액 ' + num(t.balance_after) + 'P</small></div>' +
-        (canVoid ? '<button class="btn sm danger" data-void="' + t.id + '" style="margin-left:8px">취소</button>' : '') + '</li>';
+        (canVoid ? '<button class="btn sm danger" data-void="' + t.id + '" style="margin-left:8px">취소</button>' : '') +
+        '<button class="btn sm ghost deltrash" data-deltx="' + t.id + '" title="기록 삭제" aria-label="기록 삭제">🗑</button></li>';
     }).join('');
   }
 
@@ -1227,11 +1242,13 @@ body.is-pad .padok .bar i{background:#235d6b}
     api('/api/admin/lookup', {admin:true, body:{phone:phone}}).then(function(j){
       if(!j.ok){ fail(j); return; }
       if(!j.found){ toast('회원 정보가 없습니다.', true); return; }
+      sheetPhone = phone;
       var rows = (j.history||[]).map(function(t){
         var k = t.type === 'redeem' ? '사용' : (t.type === 'void' ? '취소' : (t.type === 'migrate' ? '이관' : '적립'));
         return '<li><div class="t"><div class="k">' + k + (t.voided?' (취소됨)':'') + '</div><div class="d">' + when(t.created_at) + (t.amount?' · '+num(t.amount)+'원':'') + '</div></div>' +
           '<div class="v ' + (t.points<0?'use':'') + '">' + (t.points>0?'+':'') + num(t.points) + 'P</div>' +
-          (!t.voided && t.type!=='void' ? '<button class="btn sm danger" data-void="' + t.id + '" style="margin-left:6px">취소</button>' : '') + '</li>';
+          (!t.voided && t.type!=='void' ? '<button class="btn sm danger" data-void="' + t.id + '" style="margin-left:6px">취소</button>' : '') +
+          '<button class="btn sm ghost deltrash" data-deltx="' + t.id + '" data-deltx-phone="' + j.phone + '" title="기록 삭제" aria-label="기록 삭제">🗑</button></li>';
       }).join('');
       openSheet('<div class="t1">' + j.phoneFmt + '</div><div class="t2" style="margin:6px 0 4px"><b style="font-size:18px">' + (j.name||'고객') + '</b></div>' +
         '<div style="font-family:\'Bodoni Moda\',serif;font-size:36px;color:var(--gold)">' + num(j.balance) + 'P</div>' +
@@ -1244,6 +1261,7 @@ body.is-pad .padok .bar i{background:#235d6b}
     });
   }
 
+  var sheetPhone = '';
   function deleteMember(phone, force){
     api('/api/admin/delete-member', {admin:true, body:{phone:phone, force:!!force}}).then(function(j){
       if(!j.ok){
@@ -1252,6 +1270,18 @@ body.is-pad .padok .bar i{background:#235d6b}
       }
       toast('회원을 삭제했습니다.');
       closeSheet(); loadMembers(''); loadDash();
+    }).catch(function(){ toast('삭제에 실패했습니다.', true); });
+  }
+
+  /* 기록 자체를 지운다 — 취소(되돌림)와 달리 내역이 남지 않고, 잔액은 남은 기록으로 다시 계산된다 */
+  function deleteTxn(id, phone){
+    if(!confirm('이 기록을 완전히 삭제할까요?\n\n· 취소(되돌림)와 달리 내역이 남지 않습니다.\n· 해당 회원의 잔액도 남은 기록 기준으로 다시 계산됩니다.\n· 취소된 내역이면 원래 적립 기록까지 함께 지워집니다.\n\n삭제 후에는 되돌릴 수 없습니다.')) return;
+    api('/api/admin/tx/delete', {admin:true, body:{txnId:id}}).then(function(j){
+      if(!j.ok){ fail(j); return; }
+      toast('기록을 삭제했습니다. ' + (j.phoneFmt ? j.phoneFmt + ' 잔액 ' : '잔액 ') + num(j.balance) + 'P');
+      loadDash();
+      if(phone || sheetPhone) memberSheet(phone || sheetPhone);
+      if(lastMember && lastMember.phone) useFind();
     }).catch(function(){ toast('삭제에 실패했습니다.', true); });
   }
 
@@ -1293,14 +1323,29 @@ body.is-pad .padok .bar i{background:#235d6b}
     }).catch(function(){ toast('저장에 실패했습니다.', true); });
   }
   function savePin(){
-    var v = digits($('#setPin').value);
-    if(v.length !== 4){ toast('숫자 4자리로 입력해 주세요.', true); return; }
-    api('/api/admin/settings', {admin:true, body:{newPin:v}}).then(function(j){
-      if(!j.ok){ fail(j); return; }
-      $('#setPin').value = '';
-      toast('PIN을 변경했습니다. 다시 잠급니다.');
-      setTimeout(lock, 700);
-    }).catch(function(){ toast('변경에 실패했습니다.', true); });
+    var cur = digits($('#pinCur').value);
+    var np = digits($('#pinNew').value);
+    var np2 = digits($('#pinNew2').value);
+    if(cur.length < 4){ toast('현재 PIN을 입력해 주세요.', true); $('#pinCur').focus(); return; }
+    if(!/^[0-9]{4,8}$/.test(np)){ toast('새 PIN은 숫자 4~8자리로 입력해 주세요.', true); $('#pinNew').focus(); return; }
+    if(np !== np2){ toast('새 PIN 확인이 서로 다릅니다.', true); $('#pinNew2').focus(); return; }
+    var btn = $('#pinChange'); btn.disabled = true; btn.textContent = '변경 중…';
+    fetch(API + '/api/admin/pin', {
+      method:'POST',
+      headers:{'Content-Type':'application/json','X-Pin':cur},
+      body: JSON.stringify({currentPin:cur, newPin:np})
+    }).then(function(r){
+      return r.json().catch(function(){ return {ok:false}; }).then(function(j){ j._status = r.status; return j; });
+    }).then(function(j){
+      if(!j.ok){
+        toast(j._status === 429 ? j.error : (j._status === 401 ? '현재 PIN이 맞지 않습니다.' : (j.error || 'PIN을 바꾸지 못했습니다.')), true);
+        return;
+      }
+      $('#pinCur').value = ''; $('#pinNew').value = ''; $('#pinNew2').value = '';
+      toast('PIN을 ' + j.pinLength + '자리로 변경했습니다. 새 PIN으로 다시 풀어 주세요.');
+      setTimeout(lock, 900);
+    }).catch(function(){ toast('변경에 실패했습니다.', true); })
+      .then(function(){ btn.disabled = false; btn.textContent = 'PIN 변경'; });
   }
 
   /* ---------- csv ---------- */
@@ -1526,6 +1571,7 @@ body.is-pad .padok .bar i{background:#235d6b}
   /* ---------- events ---------- */
   document.addEventListener('click', function(e){
     var t = e.target;
+    if(t.dataset && t.dataset.deltx){ deleteTxn(Number(t.dataset.deltx), t.dataset.deltxPhone || ''); return; }
     if(t.dataset && t.dataset.void){ voidTxn(Number(t.dataset.void)); return; }
     if(t.dataset && t.dataset.del){ deleteMember(t.dataset.del, !!t.dataset.force); return; }
     if(t.dataset && t.dataset.close){ closeSheet(); return; }
@@ -1544,10 +1590,10 @@ body.is-pad .padok .bar i{background:#235d6b}
     var k = b.dataset.k;
     if(!pinTap(k)) return;
     if(k === '←') pinBuf = pinBuf.slice(0,-1);
-    else if(k === 'C') pinBuf = '';
-    else if(pinBuf.length < 4) pinBuf += k;
+    else if(k === '✓'){ if(pinBuf.length >= 4) submitPin(); return; }
+    else if(pinBuf.length < 8) pinBuf += k;
     paintDots();
-    if(pinBuf.length === 4) setTimeout(submitPin, 120);
+    if(pinBuf.length === 8) setTimeout(submitPin, 120);
   });
 
   $$('#tabs button').forEach(function(b){
@@ -1604,7 +1650,7 @@ body.is-pad .padok .bar i{background:#235d6b}
   });
 
   $('#setSave').addEventListener('click', saveSettings);
-  $('#setPinSave').addEventListener('click', savePin);
+  $('#pinChange').addEventListener('click', savePin);
   $('#csvFile').addEventListener('change', function(){ if(this.files[0]) handleCsv(this.files[0]); });
   $$('[data-mode]').forEach(function(b){
     b.addEventListener('click', function(){

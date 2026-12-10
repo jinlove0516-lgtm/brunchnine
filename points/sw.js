@@ -2,7 +2,7 @@
    목적: 태블릿 PWA 설치 요건 충족 + 화면은 항상 최신으로.
    온라인이면 언제나 네트워크 응답을 그대로 쓰고, 캐시는
    오프라인일 때 마지막으로 본 화면을 보여 주는 용도로만 씁니다. */
-const CACHE = 'b9-points-v2';
+const CACHE = 'b9-points-v3';
 
 self.addEventListener('install', function () {
   self.skipWaiting();
