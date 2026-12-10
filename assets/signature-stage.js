@@ -378,9 +378,8 @@
     el.wm.classList.add('is-swapping');
     setTimeout(function () { el.wm.classList.remove('is-swapping'); }, reduce ? 0 : 220);
 
-    /* 접시 */
+    /* 접시 — 새 사진이 준비된 뒤에 바꾼다(느린 회선에서 옛 접시가 남지 않게) */
     var b = el.imgB;
-    b.src = it.img;
     b.alt = '';
     b.style.opacity = '0';
     var inFrames = [
@@ -391,15 +390,26 @@
       { opacity: 1, transform: 'translate3d(0,0,0) scale(1)' },
       { opacity: 0, transform: 'translate3d(' + (-42 * d) + 'px,0,0) scale(.94) rotate(' + (-d * 2) + 'deg)' }
     ];
-    b.style.opacity = '';
-    var p1 = animate(b, inFrames, { duration: reduce ? 1 : 720, easing: 'cubic-bezier(.16,1,.3,1)' });
-    var p2 = animate(el.imgA, outFrames, { duration: reduce ? 1 : 500, easing: 'cubic-bezier(.4,0,.2,1)' });
-
-    Promise.all([p1, p2]).then(function () {
-      if (gen !== state.gen) return;
-      commitImage();
-      state.animating = false;
-    });
+    var started = false;
+    function startSwap() {
+      if (started || gen !== state.gen) return;
+      started = true;
+      b.onload = null;
+      b.onerror = null;
+      b.style.opacity = '';
+      var p1 = animate(b, inFrames, { duration: reduce ? 1 : 540, easing: 'cubic-bezier(.16,1,.3,1)' });
+      var p2 = animate(el.imgA, outFrames, { duration: reduce ? 1 : 460, easing: 'cubic-bezier(.4,0,.2,1)' });
+      Promise.all([p1, p2]).then(function () {
+        if (gen !== state.gen) return;
+        commitImage();
+        state.animating = false;
+      });
+    }
+    b.onload = startSwap;
+    b.onerror = startSwap;
+    b.src = it.img;
+    if (b.complete && b.naturalWidth) startSwap();
+    else setTimeout(startSwap, 320);
 
     emit('stage_switch', { item_id: it.id, item_name: it.name.en, index: state.index + 1, via: via || 'auto', lang: lang });
     scheduleAutoplay();
@@ -598,10 +608,16 @@
   scheduleAutoplay(AUTOPLAY_MS + 1500);
   emit('stage_view', { item_id: first.id, lang: lang });
 
-  /* 다음 접시 미리 받기 */
-  window.addEventListener('load', function () {
-    setTimeout(function () {
-      items.forEach(function (it) { var im = new Image(); im.src = it.img; });
-    }, 700);
-  });
+  /* 다섯 접시 미리 받기 — 첫 전환부터 바로 뜨게 */
+  (function preload() {
+    var run = function () {
+      items.forEach(function (it) {
+        var im = new Image();
+        im.src = it.img;
+        if (im.decode) im.decode().catch(function () {});
+      });
+    };
+    if (window.requestIdleCallback) window.requestIdleCallback(run, { timeout: 2500 });
+    else setTimeout(run, 600);
+  })();
 })();
