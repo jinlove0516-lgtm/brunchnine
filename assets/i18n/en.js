@@ -339,7 +339,7 @@ window.B9_DICT.en = {
   "pwa.install": "Install app",
   "pwa.addHome": "Add to Home Screen",
   "pwa.installAria": "Add Brunch Nine to your home screen",
-  "pwa.footer": "Save to home screen",
+  "pwa.footer": "Install app",
   "pwa.close": "Close",
   "pwa.iosTitle": "Add to Home Screen",
   "pwa.iosStep1": "Tap the Share button (□↑) at the bottom",

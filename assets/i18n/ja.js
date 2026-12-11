@@ -320,7 +320,7 @@ window.B9_DICT.ja = {
   "pwa.install": "アプリをインストール",
   "pwa.addHome": "ホーム画面に追加",
   "pwa.installAria": "ブランチナインをホーム画面に追加",
-  "pwa.footer": "ホーム画面にアプリを追加",
+  "pwa.footer": "アプリをインストール",
   "pwa.close": "閉じる",
   "pwa.iosTitle": "ホーム画面に追加",
   "pwa.iosStep1": "画面下の共有ボタン（□↑）をタップします",

@@ -304,7 +304,7 @@ window.B9_DICT.fr = {
   "pwa.install": "Installer l’app",
   "pwa.addHome": "Ajouter à l’écran d’accueil",
   "pwa.installAria": "Ajouter Brunch Nine à l’écran d’accueil",
-  "pwa.footer": "Ajouter l’app à l’écran d’accueil",
+  "pwa.footer": "Installer l’app",
   "pwa.close": "Fermer",
   "pwa.iosTitle": "Ajouter à l’écran d’accueil",
   "pwa.iosStep1": "Touchez le bouton Partager (□↑) en bas",

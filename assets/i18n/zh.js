@@ -320,7 +320,7 @@ window.B9_DICT.zh = {
   "pwa.install": "安装应用",
   "pwa.addHome": "添加到主屏幕",
   "pwa.installAria": "将早午餐9添加到主屏幕",
-  "pwa.footer": "将应用添加到主屏幕",
+  "pwa.footer": "安装应用",
   "pwa.close": "关闭",
   "pwa.iosTitle": "添加到主屏幕",
   "pwa.iosStep1": "点按底部的分享按钮（□↑）",

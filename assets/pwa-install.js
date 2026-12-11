@@ -87,6 +87,7 @@
       autoTimer = null;
       if (doc.visibilityState !== 'visible') return;
       if (doc.body.classList.contains('nav-open')) return;
+      if ((window.pageYOffset || 0) > 200) return;   /* 이미 스크롤했다면 방해하지 않는다 */
       if (doc.body.classList.contains('pwa-sheet-open')) return;
       openSheet('auto');
     }, 4500);
