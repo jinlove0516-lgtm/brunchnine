@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d4e5a">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="브런치나인 캘린더">
+<meta name="application-name" content="브런치나인 캘린더">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<title>브런치나인 통합 캘린더</title>
+<style>
+  :root{
+    --f-display:'Do Hyeon','Pretendard',system-ui,sans-serif;
+    --f-body:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    --f-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+    --emerald:#1d4e5a;
+    --gold:#c89b3c;
+    --bg:#faf8f4;
+    --surface:#fffdf9;
+    --surface-2:#f4efe4;
+    --text:#16323a;
+    --muted:#5f7276;
+    --line:rgba(29,78,90,.14);
+    --sel-bg:#1d4e5a;
+    --sel-fg:#faf8f4;
+    --chip-on-bg:#1d4e5a;
+    --chip-on-fg:#faf8f4;
+    --link:#2a6f7f;
+    --c-contest:#c89b3c;
+    --c-review:#c4664a;
+    --c-biz:#3a7f96;
+    --c-debt:#7d6ba6;
+    --ok:#3f8a6b;
+    --shadow:0 10px 30px rgba(18,52,61,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b2027;
+      --surface:#123139;
+      --surface-2:#0f2a31;
+      --text:#f1ece1;
+      --muted:#9db2b6;
+      --line:rgba(200,155,60,.22);
+      --sel-bg:#c89b3c;
+      --sel-fg:#10232a;
+      --chip-on-bg:#c89b3c;
+      --chip-on-fg:#10232a;
+      --link:#e0bd72;
+      --c-contest:#e0bd72;
+      --c-review:#e08c6d;
+      --c-biz:#71b3c7;
+      --c-debt:#a998ce;
+      --ok:#6dbb95;
+      --shadow:0 12px 34px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 420px at 50% -8%, rgba(200,155,60,.12), transparent 62%),
+      var(--bg);
+    color:var(--text);
+    font-family:var(--f-body);
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(30px + env(safe-area-inset-bottom));
+    min-height:100vh;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+
+  /* masthead */
+  .mast{position:relative;padding:30px 0 12px;border-bottom:1px solid var(--line)}
+  .rings{position:absolute;top:11px;left:50%;transform:translateX(-50%);display:flex;gap:78px}
+  .rings i{width:9px;height:9px;border:2px solid var(--gold);border-radius:50%;display:block;opacity:.65}
+  .eyebrow{font-size:10px;letter-spacing:.3em;color:var(--gold);font-weight:700;text-transform:uppercase}
+  h1{margin:7px 0 3px;font-family:var(--f-display);font-weight:400;font-size:clamp(22px,5.6vw,30px);letter-spacing:.01em}
+  .todayline{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+
+  /* stamp badges */
+  .stamps{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:8px;margin:14px 0 4px}
+  .stamp{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 10px 9px;min-width:0}
+  .stamp::after{content:'';position:absolute;inset:4px;border:1px dashed rgba(200,155,60,.34);border-radius:10px;pointer-events:none}
+  .stamp-k{font-size:9.5px;color:var(--muted);line-height:1.3;letter-spacing:.01em}
+  .stamp-v{font-family:var(--f-mono);font-weight:700;font-size:clamp(19px,5.4vw,25px);color:var(--text);margin-top:5px;line-height:1}
+  .stamp-v span{font-family:var(--f-body);font-size:10.5px;font-weight:600;color:var(--muted);margin-left:2px}
+  .stamp.dday .stamp-v{color:var(--gold)}
+  .stamp.dday small{display:block;margin-top:4px;font-size:9px;color:var(--muted);line-height:1.35;word-break:keep-all}
+
+  /* chips */
+  .chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0 6px;min-width:0}
+  .chip{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:12.5px;padding:7px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+  .chip.on{background:var(--chip-on-bg);color:var(--chip-on-fg);border-color:var(--chip-on-bg)}
+
+  /* view bar */
+  .viewbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0 12px}
+  .seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px}
+  .seg button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:12.5px;padding:6px 13px;border-radius:999px;cursor:pointer}
+  .seg button.on{background:var(--surface);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.14)}
+  .hint{font-size:11px;color:var(--muted)}
+
+  /* calendar */
+  .calwrap{display:grid;grid-template-columns:1fr;gap:0;align-items:start}
+  .leftcol{min-width:0}
+  .upnext{display:none}
+  .cal{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+  .calhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 13px;background:linear-gradient(160deg,#1d4e5a,#12343d);color:#f6efe2}
+  .calhead .m{font-family:var(--f-display);font-size:18px;letter-spacing:.02em;display:flex;align-items:baseline;gap:7px}
+  .calhead .m em{font-family:var(--f-mono);font-style:normal;font-size:9.5px;letter-spacing:.14em;opacity:.68}
+  .calnav{display:flex;gap:6px}
+  .calnav button{width:30px;height:30px;border-radius:50%;border:1px solid rgba(246,239,226,.28);background:transparent;color:#f6efe2;font-size:15px;line-height:1;cursor:pointer;padding:0}
+  .calnav button:disabled{opacity:.28;cursor:default}
+  .dow{display:grid;grid-template-columns:repeat(7,1fr);background:rgba(29,78,90,.05);border-bottom:1px solid var(--line)}
+  .dow span{text-align:center;font-size:10.5px;font-weight:600;color:var(--muted);padding:6px 0}
+  .dow span:first-child{color:var(--c-review)}
+  .dow span:last-child{color:var(--c-biz)}
+  .grid{display:grid;grid-template-columns:repeat(7,1fr)}
+  .cell{position:relative;min-height:57px;padding:6px 2px 5px;display:flex;flex-direction:column;align-items:center;gap:4px;background:transparent;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font:inherit;color:inherit;cursor:pointer}
+  .cell:nth-child(7n){border-right:0}
+  .cell.blank{cursor:default;background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(29,78,90,.028) 6px 7px)}
+  .cell .d{font-family:var(--f-mono);font-size:12.5px;font-weight:600;line-height:1}
+  .cell.none .d{opacity:.45}
+  .cell.sun .d{color:var(--c-review)}
+  .cell.sat .d{color:var(--c-biz)}
+  .cell.today{box-shadow:inset 0 0 0 1.5px var(--gold);border-radius:8px}
+  .cell.sel{background:var(--sel-bg)}
+  .cell.sel .d,.cell.sel .cnt{color:var(--sel-fg);opacity:1}
+  .cell.sel.today{box-shadow:inset 0 0 0 1.5px var(--gold)}
+  .dots{display:flex;gap:3px;height:6px;align-items:center;justify-content:center}
+  .dot{width:5px;height:5px;border-radius:50%;display:block}
+  .dot.contest{background:var(--c-contest)}
+  .dot.review{background:var(--c-review)}
+  .dot.biz{background:var(--c-biz)}
+  .dot.debt{background:var(--c-debt)}
+  .cell.sel .dot{background:var(--sel-fg);opacity:.8;box-shadow:none}
+  .cnt{font-family:var(--f-mono);font-size:8px;color:var(--muted);line-height:1}
+
+  /* day panel */
+  .daypanel{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:15px 14px 14px;box-shadow:var(--shadow);position:relative}
+  .daypanel::before{content:'';position:absolute;left:14px;right:14px;top:0;border-top:1px dashed rgba(200,155,60,.45)}
+  .dp-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:11px}
+  .dp-date{font-family:var(--f-display);font-size:19px;font-weight:400}
+  .dp-meta{font-family:var(--f-mono);font-size:10.5px;color:var(--muted);text-align:right;line-height:1.5}
+  .empty{font-size:12.5px;color:var(--muted);padding:8px 0 4px;line-height:1.6}
+
+  /* event card */
+  .ev{--c:var(--c-biz);display:block;width:100%;text-align:left;background:var(--surface-2);border:0;border-left:3px solid var(--c);border-radius:0 12px 12px 0;padding:9px 11px;margin-bottom:8px;font:inherit;color:inherit;cursor:pointer}
+  .ev:last-child{margin-bottom:0}
+  .ev:active{transform:scale(.995)}
+  .ev-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:10px;color:var(--muted)}
+  .ev-top .tag{color:var(--c);font-weight:700}
+  .ev-top .tm{font-family:var(--f-mono);letter-spacing:.01em}
+  .ev h3{margin:3px 0 0;font-size:14px;font-weight:650;line-height:1.36;letter-spacing:-.01em}
+  .ev p{margin:3px 0 0;font-size:11.5px;color:var(--muted);line-height:1.5;word-break:keep-all}
+  .ev .more{margin-left:auto;font-size:10px;color:var(--gold);font-weight:700;padding-left:8px;white-space:nowrap}
+  .pill{font-size:9px;padding:1.5px 6px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+  .pill.done{color:var(--ok);border-color:rgba(63,138,107,.4)}
+  .pill.next{color:var(--gold);border-color:rgba(200,155,60,.45)}
+  .pill.wait{color:var(--c-debt);border-color:rgba(125,107,166,.4)}
+  .ev.contest{--c:var(--c-contest)}
+  .ev.review{--c:var(--c-review)}
+  .ev.biz{--c:var(--c-biz)}
+  .ev.debt{--c:var(--c-debt)}
+
+  /* timeline */
+  .tl-day{display:grid;grid-template-columns:56px 1fr;gap:10px;margin-bottom:16px}
+  .tl-date{text-align:center}
+  .tl-date b{display:block;font-family:var(--f-mono);font-size:15px;font-weight:700;line-height:1.1}
+  .tl-date span{display:block;font-size:10px;color:var(--muted);margin-top:2px}
+  .tl-date i{display:inline-block;margin-top:4px;font-family:var(--f-mono);font-style:normal;font-size:9.5px;color:var(--gold);border:1px solid rgba(200,155,60,.45);border-radius:6px;padding:1px 4px}
+  .tl-items{min-width:0}
+  .sec-title{display:flex;align-items:center;gap:8px;margin:18px 0 10px;font-family:var(--f-display);font-size:16px;font-weight:400}
+  .sec-title::after{content:'';flex:1;height:1px;background:var(--line)}
+  details.past{margin-top:6px}
+  details.past > summary{cursor:pointer;list-style:none;font-size:13px;color:var(--muted);padding:12px 0;display:flex;align-items:center;gap:8px}
+  details.past > summary::-webkit-details-marker{display:none}
+  details.past > summary::before{content:'＋';color:var(--gold);font-size:12px}
+  details.past[open] > summary::before{content:'－'}
+
+  /* ledger */
+  .ledger{margin:22px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:0 14px;box-shadow:var(--shadow)}
+  .ledger > summary{list-style:none;cursor:pointer;padding:14px 0;font-size:13.5px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .ledger > summary::-webkit-details-marker{display:none}
+  .ledger > summary em{font-family:var(--f-mono);font-style:normal;font-size:10.5px;color:var(--muted);font-weight:500}
+  .ledger[open] > summary{border-bottom:1px solid var(--line)}
+  .work{padding:13px 0;border-bottom:1px dashed var(--line)}
+  .work:last-child{border-bottom:0}
+  .work h4{margin:0;font-family:var(--f-display);font-weight:400;font-size:15px}
+  .work .prog{font-size:10.5px;color:var(--muted);margin:2px 0 8px;line-height:1.45}
+  .facts{margin:0;font-size:11.5px}
+  .facts > div{display:grid;grid-template-columns:62px 1fr;gap:6px;padding:2.5px 0}
+  .facts dt{color:var(--muted);font-weight:600}
+  .facts dd{margin:0;line-height:1.5;word-break:keep-all}
+  .facts dd a{color:var(--link);text-decoration:none;border-bottom:1px solid rgba(42,111,127,.3)}
+  .work .thumb{margin-top:9px;border-radius:10px;overflow:hidden;border:1px solid var(--line);max-width:220px}
+  .work .thumb img{display:block;width:100%;height:auto}
+
+  /* portfolio */
+  .pintro{margin:6px 0 0;padding:16px 15px 15px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(168deg,rgba(200,155,60,.13),rgba(200,155,60,0) 66%),var(--surface);box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .pintro::after{content:'';position:absolute;right:-38px;top:-38px;width:132px;height:132px;border:1px solid rgba(200,155,60,.32);border-radius:50%;pointer-events:none}
+  .pintro .eyebrow{font-size:9.5px;letter-spacing:.3em}
+  .pintro h2{margin:7px 0 5px;font-family:var(--f-display);font-weight:400;font-size:clamp(19px,5vw,23px);line-height:1.3;letter-spacing:.01em;word-break:keep-all}
+  .pintro p{margin:0;font-size:11.8px;line-height:1.66;color:var(--muted);word-break:keep-all}
+  .pstats{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}
+  .pstats span{font-size:10.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3.5px 9px;background:var(--surface)}
+  .pstats b{font-family:var(--f-mono);font-size:11.5px;color:var(--text);margin-right:3px}
+  .pjump{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+  .pjump button{font:inherit;font-size:11.5px;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:6px 11px;cursor:pointer}
+  .psec{display:flex;align-items:baseline;gap:8px;margin:22px 0 10px;font-family:var(--f-display);font-size:17px;font-weight:400}
+  .psec em{font-family:var(--f-mono);font-style:normal;font-size:9.5px;color:var(--gold);letter-spacing:.1em;white-space:nowrap}
+  .psec::after{content:'';flex:1;height:1px;background:var(--line);margin-left:2px}
+  .pgrid{display:grid;grid-template-columns:1fr;gap:13px}
+  .pcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;min-width:0}
+  .pimg{position:relative;aspect-ratio:4/3;background:var(--surface-2);overflow:hidden}
+  .pimg img{display:block;width:100%;height:100%;object-fit:cover}
+  .pimg.fit img{object-fit:contain}
+  .pno{position:absolute;left:9px;top:9px;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.14em;background:rgba(10,26,30,.58);color:#f6efe2;padding:3px 6px;border-radius:5px}
+  .pbadge{position:absolute;right:9px;bottom:9px;font-size:10.5px;font-weight:700;letter-spacing:-.01em;padding:4px 9px;border-radius:999px;border:1px solid transparent;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+  .pbadge.sale{background:#2f7d5b;color:#fff}
+  .pbadge.live{background:#1d4e5a;color:#f6efe2}
+  .pbadge.wait{background:#c89b3c;color:#1a2b30}
+  .pbadge.hold{background:#5f6b6a;color:#f4f1ea}
+  .pbadge.done{background:#3a6f96;color:#fff}
+  .pbody{padding:11px 13px 13px;display:flex;flex-direction:column;gap:5px;flex:1}
+  .pmeta{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.02em;color:var(--gold);line-height:1.4}
+  .pbody h4{margin:0;font-family:var(--f-display);font-weight:400;font-size:16px;line-height:1.34;letter-spacing:.01em;word-break:keep-all}
+  .psum{margin:0;font-size:11.6px;line-height:1.64;color:var(--muted);word-break:keep-all}
+  .pnum{margin:3px 0 0;display:grid;gap:2px;font-size:11px}
+  .pnum > div{display:grid;grid-template-columns:42px 1fr;gap:6px;align-items:baseline}
+  .pnum dt{color:var(--muted);font-weight:600;font-size:10.5px}
+  .pnum dd{margin:0;font-family:var(--f-mono);font-size:10.5px;line-height:1.5;color:var(--text);word-break:break-word}
+  .plinks{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+  .plinks a{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;text-decoration:none;color:var(--chip-on-fg);background:var(--chip-on-bg);border-radius:999px;padding:6px 11px}
+  .plinks a.ghost{background:transparent;color:var(--text);border:1px solid var(--line);font-weight:500}
+  .plinks .nolink{font-size:10.5px;color:var(--muted);border:1px dashed var(--line);border-radius:999px;padding:4px 9px}
+  .viewbtn{border:1px solid rgba(200,155,60,.6);background:transparent;color:var(--gold);font:inherit;font-size:11.5px;font-weight:600;border-radius:999px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+  @media (min-width:700px){ .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (min-width:1040px){ .pgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px} }
+
+  /* footer */
+  .foot{margin:20px 0 6px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);line-height:1.7}
+  .foot b{color:var(--text);font-weight:650}
+
+  /* sheet / modal */
+  .sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+  .sheet[hidden]{display:none}
+  .sheet-back{position:absolute;inset:0;background:rgba(8,22,26,.5);backdrop-filter:blur(2px)}
+  .sheet-card{position:relative;width:100%;max-height:90vh;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--surface);border-radius:22px 22px 0 0;padding:10px 16px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -18px 50px rgba(0,0,0,.3);animation:up .22s ease-out}
+  @keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:translateY(0);opacity:1}}
+  .grab{width:40px;height:4px;border-radius:99px;background:var(--line);margin:2px auto 10px}
+  .x{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);color:var(--text);font-size:14px;line-height:1;cursor:pointer;padding:0}
+  .x:focus{outline:none}
+  .x:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .sh-kicker{display:flex;align-items:center;gap:7px;font-size:10.5px;color:var(--muted);padding-right:40px;flex-wrap:wrap}
+  .sh-kicker .tag{font-weight:700}
+  .sh-title{font-family:var(--f-display);font-size:21px;font-weight:400;margin:6px 0 2px;line-height:1.32;word-break:keep-all}
+  .sh-sub{font-size:12px;color:var(--muted);line-height:1.55;word-break:keep-all}
+  .sh-body{font-size:12.8px;line-height:1.72;margin:12px 0 0;word-break:keep-all}
+  .sh-body p{margin:0 0 8px}
+  .sh-h{font-size:11px;letter-spacing:.1em;color:var(--gold);font-weight:700;margin:16px 0 6px}
+  .sh-facts{margin:0;background:var(--surface-2);border-radius:12px;padding:10px 12px;font-size:12px}
+  .sh-facts > div{display:grid;grid-template-columns:70px 1fr;gap:8px;padding:3px 0}
+  .sh-facts dt{color:var(--muted);font-weight:600}
+  .sh-facts dd{margin:0;line-height:1.55;word-break:keep-all}
+  figure{margin:12px 0 0}
+  figure img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:var(--surface-2)}
+  figcaption{font-size:10.5px;color:var(--muted);margin-top:5px;line-height:1.5}
+  .links{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+  .links a{display:inline-flex;align-items:center;gap:5px;font-size:12px;text-decoration:none;color:var(--chip-on-fg);background:var(--chip-on-bg);border-radius:999px;padding:8px 13px;font-weight:600}
+  .links a.ghost{background:transparent;color:var(--text);border:1px solid var(--line);font-weight:500}
+  .lyrics{margin:10px 0 0;background:var(--surface-2);border-radius:12px;padding:11px 13px;font-size:12px;line-height:1.8;white-space:pre-line;color:var(--text)}
+  audio{width:100%;margin-top:10px}
+  .note{margin-top:10px;font-size:11px;color:var(--muted);line-height:1.6;border-left:2px solid var(--gold);padding-left:8px}
+  .upnext h2{margin:0 0 8px;font-family:var(--f-display);font-size:15px;font-weight:400;display:flex;align-items:baseline;gap:6px}
+  .upnext h2 em{font-family:var(--f-mono);font-style:normal;font-size:9.5px;color:var(--muted);letter-spacing:.08em}
+  .up{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid var(--line);padding:9px 2px;font:inherit;color:inherit;cursor:pointer}
+  .up:first-of-type{border-top:0}
+  .up .dd{flex:0 0 42px;font-family:var(--f-mono);font-size:11px;font-weight:700;color:var(--gold);text-align:center;border:1px solid rgba(200,155,60,.4);border-radius:6px;padding:2px 0}
+  .up .txt{min-width:0}
+  .up .txt b{display:block;font-size:12.5px;font-weight:650;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .up .txt span{display:block;font-size:10.5px;color:var(--muted);margin-top:1px}
+  @media (min-width:860px){
+    .calwrap{grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:20px}
+    .upnext{display:block;margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:13px 14px 6px;box-shadow:var(--shadow)}
+    .calwrap .daypanel{margin-top:0;position:sticky;top:16px;max-height:calc(100vh - 40px);overflow:auto}
+    .cell{min-height:74px}
+    .cell .d{font-size:13.5px}
+    .sheet{align-items:center;padding:24px}
+    .sheet-card{max-width:600px;border-radius:20px;padding:14px 22px 26px;max-height:86vh}
+    .grab{display:none}
+    .tl-day{grid-template-columns:64px 1fr;gap:16px}
+  }
+
+  /* ===== PIN gate (cal-9 단독 비공개) ===== */
+  body.locked{overflow:hidden}
+  body.locked > :not(#gate):not(script):not(noscript):not(style):not(link){display:none !important}
+  #gate{position:fixed;inset:0;z-index:9000;display:none;align-items:center;justify-content:center;padding:24px;
+    background:radial-gradient(760px 480px at 50% -6%, rgba(200,155,60,.18), transparent 62%),
+      radial-gradient(620px 520px at 50% 118%, rgba(29,78,90,.9), transparent 72%), #0d252c;
+    font-family:var(--f-body);color:#f4efe4;-webkit-tap-highlight-color:transparent}
+  body.locked #gate{display:flex}
+  .gate-card{width:100%;max-width:352px;padding:34px 26px 24px;border:1px solid rgba(200,155,60,.30);border-radius:22px;
+    background:linear-gradient(180deg, rgba(250,248,244,.055), rgba(250,248,244,.012));
+    box-shadow:0 24px 70px rgba(0,0,0,.45);text-align:center}
+  .gate-mark{width:54px;height:54px;margin:0 auto 15px;border:1.5px solid rgba(200,155,60,.55);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-size:23px;color:#e8c877}
+  .gate-brand{font-size:9.5px;letter-spacing:.34em;color:#c89b3c;font-weight:700;text-transform:uppercase}
+  .gate-title{margin:10px 0 4px;font-family:var(--f-display);font-weight:400;font-size:20px;letter-spacing:.02em;color:#f7f2e6}
+  .gate-sub{margin:0 0 20px;font-size:11.5px;color:#9fb4b8;letter-spacing:.02em}
+  #pin{width:100%;box-sizing:border-box;padding:14px 0 13px;border:1px solid rgba(250,248,244,.20);border-radius:14px;
+    background:rgba(6,26,31,.55);color:#f7f2e6;font-family:var(--f-mono);font-size:24px;letter-spacing:.62em;text-indent:.62em;
+    text-align:center;outline:none;transition:border-color .18s, box-shadow .18s}
+  #pin::placeholder{color:rgba(240,236,225,.22);letter-spacing:.34em;text-indent:.34em;font-size:20px}
+  #pin:focus{border-color:rgba(200,155,60,.75);box-shadow:0 0 0 3px rgba(200,155,60,.16)}
+  #pin.bad{border-color:#d0736a;box-shadow:0 0 0 3px rgba(208,115,106,.18);animation:gshake .34s}
+  @keyframes gshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}55%{transform:translateX(6px)}80%{transform:translateX(-3px)}}
+  .gate-keep{display:flex;align-items:center;justify-content:center;gap:7px;margin:14px 0 16px;font-size:11.5px;
+    color:#a8bcbf;cursor:pointer;user-select:none}
+  .gate-keep input{appearance:none;-webkit-appearance:none;width:15px;height:15px;margin:0;border:1.5px solid rgba(250,248,244,.32);
+    border-radius:4px;background:rgba(6,26,31,.5);position:relative;cursor:pointer;flex:0 0 auto}
+  .gate-keep input:checked{background:#c89b3c;border-color:#c89b3c}
+  .gate-keep input:checked::after{content:'';position:absolute;left:4px;top:1px;width:4px;height:8px;
+    border:solid #10232a;border-width:0 2px 2px 0;transform:rotate(42deg)}
+  #gateBtn{flex:1;width:100%;padding:13px 0;border:0;border-radius:14px;background:linear-gradient(180deg,#d9ad4f,#c39a3c);
+    color:#122b32;font-family:var(--f-body);font-size:13.5px;font-weight:800;letter-spacing:.06em;cursor:pointer}
+  #gateBtn:active{transform:translateY(1px)}
+  .gate-err{min-height:15px;margin-top:12px;font-size:11.5px;color:#e08c6d;letter-spacing:.01em}
+  .gate-foot{margin-top:16px;font-size:9px;letter-spacing:.24em;color:rgba(200,155,60,.6);text-transform:uppercase}
+  .lockbtn{position:absolute;top:30px;right:0;width:30px;height:30px;display:flex;align-items:center;justify-content:center;
+    padding:0;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);
+    font-size:12px;line-height:1;cursor:pointer;transition:color .15s,border-color .15s}
+  .lockbtn:hover{color:var(--text);border-color:rgba(200,155,60,.5)}
+  @media (max-width:520px){ .gate-card{padding:28px 20px 20px;border-radius:20px} .lockbtn{top:26px} }
+</style>
+</head>
+<body class="locked">
+<noscript><p style="padding:28px;font-family:sans-serif;color:#123139">이 페이지는 자바스크립트가 필요합니다.</p></noscript>
+
+<div id="gate" aria-hidden="false">
+  <div class="gate-card">
+    <div class="gate-mark">9</div>
+    <div class="gate-brand">Brunch Nine · 마곡</div>
+    <h2 class="gate-title">비공개 캘린더</h2>
+    <p class="gate-sub">4자리 PIN을 입력해 주세요</p>
+    <form id="gateForm" autocomplete="off" novalidate>
+      <input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"
+             autocapitalize="off" spellcheck="false" aria-label="4자리 PIN" placeholder="">
+      <label class="gate-keep"><input type="checkbox" id="keep"> 이 기기에서 30일간 기억</label>
+      <button type="submit" id="gateBtn">열기</button>
+    </form>
+    <div class="gate-err" id="gateErr" role="alert" aria-live="polite"></div>
+    <div class="gate-foot">Brunch Nine · Magok</div>
+  </div>
+</div>
+<div class="wrap">
+
+  <header class="mast">
+    <button type="button" class="lockbtn" id="lockBtn" aria-label="잠금" title="잠금">🔒</button>
+    <div class="rings"><i></i><i></i></div>
+    <div class="eyebrow">BRUNCH NINE · 마곡</div>
+    <h1>브런치나인 통합 캘린더</h1>
+    <div class="todayline" id="todayLine"></div>
+  </header>
+
+  <section class="stamps" id="stamps" aria-label="이번 달 요약"></section>
+
+  <nav class="chips" id="chips" aria-label="카테고리 필터"></nav>
+
+  <div class="viewbar">
+    <div class="seg" id="seg" role="tablist" aria-label="보기 방식">
+      <button type="button" data-view="cal" class="on" role="tab" aria-selected="true">📅 달력</button>
+      <button type="button" data-view="time" role="tab" aria-selected="false">📋 타임라인</button>
+      <button type="button" data-view="port" role="tab" aria-selected="false">💼 포트폴리오</button>
+    </div>
+    <div class="hint" id="viewHint">날짜나 항목을 누르면 자세히 볼 수 있어요 <button type="button" class="viewbtn" data-view="port">결과물 17건 →</button></div>
+  </div>
+
+  <section id="viewCal" aria-label="월간 달력">
+    <div class="calwrap">
+      <div class="leftcol">
+      <div class="cal">
+        <div class="calhead">
+          <div class="m"><span id="monthLabel">2026년 12월</span><em id="monthEn">DEC 2026</em></div>
+          <div class="calnav">
+            <button type="button" id="prevM" aria-label="이전 달">‹</button>
+            <button type="button" id="nextM" aria-label="다음 달">›</button>
+          </div>
+        </div>
+        <div class="dow"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+        <div class="grid" id="grid"></div>
+      </div>
+      <section class="upnext" id="upnext" aria-label="곧 닥치는 마감"></section>
+      </div>
+      <div class="daypanel" id="daypanel"></div>
+    </div>
+  </section>
+
+  <section id="viewTime" hidden aria-label="타임라인"></section>
+
+  <section id="viewPort" hidden aria-label="포트폴리오">
+    <div class="pintro">
+      <div class="eyebrow">WORK ARCHIVE · 2026.12</div>
+      <h2>만든 것들, 지금 되는 것과 멈춘 것</h2>
+      <p>추가 수입원과 매장 자산, 공모전 출품까지 결과물 이미지로 모았습니다. 카드 아래 링크를 누르면 실제로 열립니다.</p>
+      <div class="pstats"><span><b>2</b>판매중</span><span><b>1</b>승인 대기</span><span><b>6</b>공개 운영중</span><span><b>1</b>보류</span><span><b>7</b>공모전 접수</span></div>
+      <div class="pjump">
+        <button type="button" data-jump="secMine">💼 추가 수입원 6</button>
+        <button type="button" data-jump="secStore">🏪 매장 자산 4</button>
+        <button type="button" data-jump="secContest">🏆 공모전 7</button>
+      </div>
+    </div>
+
+    <h3 class="psec" id="secMine">추가 수입원 · 판매 자산 <em>B2B · 6</em></h3>
+    <div class="pgrid">
+
+      <article class="pcard">
+        <div class="pimg"><img src="media/kmong1.jpg" alt="크몽 1호 대표 이미지 — 매장 QR 메뉴판 홈페이지 세팅" loading="lazy"><span class="pno">PLATE 01</span><span class="pbadge sale">판매중</span></div>
+        <div class="pbody">
+          <div class="pmeta">크몽 1호 · #903528 · 포트폴리오 #351790</div>
+          <h4>QR 메뉴판 4개 언어 매장 홈페이지 세팅</h4>
+          <p class="psum">영·일·중·프 4개 국어 QR 메뉴판에 네이버 플레이스와 원페이지 홈페이지까지 한 번에. 12/9 기업 전문가 인증을 통과해 등록했고, 지금은 오픈 기념 선착순 5팀 혜택을 붙여 둔 상태입니다. 주문 0건.</p>
+          <dl class="pnum">
+            <div><dt>가격</dt><dd>69,000 / 149,000 / 290,000원</dd></div>
+            <div><dt>작업</dt><dd>3·7·10일 · 수정 2·3·5회</dd></div>
+          </dl>
+          <div class="plinks"><a href="https://kmong.com/gig/903528" target="_blank" rel="noopener">크몽에서 보기 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="pcard">
+        <div class="pimg"><img src="media/kmong2.jpg" alt="크몽 2호 대표 이미지 — 인터랙티브 쇼케이스 홈페이지" loading="lazy"><span class="pno">PLATE 02</span><span class="pbadge sale">판매중</span></div>
+        <div class="pbody">
+          <div class="pmeta">크몽 2호 · #906108</div>
+          <h4>매장 브랜드 인터랙티브 쇼케이스 홈페이지</h4>
+          <p class="psum">브런치나인의 쇼케이스를 그대로 상품으로 옮겼습니다. 접시가 화면을 가득 채우고, 상황·기분 칩으로 메뉴를 골라 예약까지 이어집니다. 승인 뒤 검색 키워드 5개·FAQ 4개·추가 옵션(언어 1.5만·도메인 2만)까지 붙였습니다.</p>
+          <dl class="pnum">
+            <div><dt>가격</dt><dd>390,000원 · 10일 · 수정 3회</dd></div>
+            <div><dt>승인</dt><dd>12/11 09:50 승인 완료</dd></div>
+          </dl>
+          <div class="plinks"><a href="https://kmong.com/gig/906108" target="_blank" rel="noopener">크몽에서 보기 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="pcard">
+        <div class="pimg"><img src="media/kmong3.jpg" alt="크몽 3호 대표 이미지 — 홈페이지·메뉴판 월 유지보수" loading="lazy"><span class="pno">PLATE 03</span><span class="pbadge wait">승인 대기</span></div>
+        <div class="pbody">
+          <div class="pmeta">크몽 3호 · #906143</div>
+          <h4>매장 홈페이지·메뉴판 월 유지보수</h4>
+          <p class="psum">매달 소식 4건·메뉴 갱신 2회·월말 정리 1장을 맡는 반복 상품입니다. 한 번 만들고 끝나는 1·2호와 달리 매달 들어오는 수입을 노렸습니다. 12/10 16:54 제출, 영업일 7일 이내 심사.</p>
+          <dl class="pnum">
+            <div><dt>가격</dt><dd>99,000원 / 1개월</dd></div>
+            <div><dt>작업</dt><dd>3일 · 수정 2회</dd></div>
+          </dl>
+          <div class="plinks"><a href="https://kmong.com/gig/906143" target="_blank" rel="noopener">크몽에서 보기 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="pcard">
+        <div class="pimg"><img src="media/menukit.jpg" alt="메뉴킷 첫 화면 — 메뉴 원가·순마진 계산기" loading="lazy"><span class="pno">PLATE 04</span><span class="pbadge live">공개 운영중</span></div>
+        <div class="pbody">
+          <div class="pmeta">MenuKit · menukit-kr.netlify.app</div>
+          <h4>외식업 사장님용 무료 웹툴</h4>
+          <p class="psum">원가·순마진 계산기, 플레이스 대행 vs 직접집행 ROI 계산기, 5개국어 QR 메뉴판 데모에 매장 카드뉴스 5장 생성기(1080×1350 PNG/ZIP)까지. 콘솔 에러 0·모바일 390px 검증을 마쳤고 GA4 행동 이벤트 14종을 심었습니다. 크몽으로 들어오는 무료 입구.</p>
+          <dl class="pnum">
+            <div><dt>수익</dt><dd>무료 배포 → 유료 세팅 연결</dd></div>
+            <div><dt>측정</dt><dd>GA4 G-5L365Y5G0P</dd></div>
+          </dl>
+          <div class="plinks"><a href="https://menukit-kr.netlify.app" target="_blank" rel="noopener">메뉴킷 열기 ↗</a><a class="ghost" href="https://menukit-kr.netlify.app/#cardnews" target="_blank" rel="noopener">카드뉴스 5장 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="pcard">
+        <div class="pimg"><img src="media/pos-widget-plate.jpg" alt="KPOS 위에 얹히는 9 POINT 슬림 골드 알약 위젯" loading="lazy"><span class="pno">PLATE 05</span><span class="pbadge live">실기 운영중</span></div>
+        <div class="pbody">
+          <div class="pmeta">POS 포인트 위젯 · build 20261211.2</div>
+          <h4>KPOS 위에 얹는 ‘9 POINT’ 슬림 알약</h4>
+          <p class="psum">키오스크 화면 위에 뜨는 68×34 골드 버튼 하나. 적립·사용·조회를 매장 태블릿에서 바로 처리합니다. 카솔(월 11만 원)을 대체했고, 다른 매장·크몽 상품으로 확장할 수 있는 자산입니다.</p>
+          <dl class="pnum">
+            <div><dt>원가</dt><dd>0원 · 직접 만든 워커</dd></div>
+            <div><dt>절감</dt><dd>월 110,000원</dd></div>
+          </dl>
+          <div class="plinks"><a href="https://brunch9.kr/points/" target="_blank" rel="noopener">포인트 화면 보기 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="pcard">
+        <div class="pimg"><img src="media/aeo.jpg" alt="에이오랩 랜딩페이지 첫 화면 — AI에게 물었더니 우리 동네 경쟁사만 나왔습니다" loading="lazy"><span class="pno">PLATE 06</span><span class="pbadge hold">제작완료 · 보류</span></div>
+        <div class="pbody">
+          <div class="pmeta">에이오랩 (AEO Lab) · 가칭</div>
+          <h4>AI 검색 평판(AEO) 스튜디오</h4>
+          <p class="psum">‘AI에게 물었더니 우리 동네 경쟁사만 나왔다’에서 출발한 전문직 진단 상품. 랜딩페이지, 3장 진단 리포트(노무법인 태영 실측 28/100), 마곡·강서 전문직 44곳 타깃 리스트까지 만들어 뒀습니다. 수주 뒤 책임(민·형사)이 걸려 외부 발송은 멈춘 상태 — 표준 계약서·면책 조항 정비가 재개 조건입니다.</p>
+          <dl class="pnum">
+            <div><dt>가격안</dt><dd>진단 29.9만 · 월 49.9~99만</dd></div>
+            <div><dt>다음</dt><dd>계약서·면책 정비 뒤 재개</dd></div>
+          </dl>
+          <div class="plinks"><span class="nolink">공개 주소 없음 · 보류</span></div>
+        </div>
+      </article>
+
+    </div>
+
+    <h3 class="psec" id="secStore">매장 운영 자산 <em>BRUNCH NINE · 4</em></h3>
+    <div class="pgrid">
+
+      <article class="pcard">
+        <div class="pimg"><img src="media/home-mobile.jpg" alt="브런치나인 홈페이지 모바일 첫 화면" style="object-position:top center" loading="lazy"><span class="pno">PLATE 07</span><span class="pbadge live">공개 운영중</span></div>
+        <div class="pbody">
+          <div class="pmeta">brunch9.kr · GitHub Pages</div>
+          <h4>브런치나인 공식 홈페이지</h4>
+          <p class="psum">5개 국어(한·영·일·중·프)로 3.1 전체 메뉴 136개를 담았습니다. ‘12월의 잘나가는 메뉴’가 매일 POS 판매로 자동 갱신되고, 스크롤에 맞춰 에스프레소가 내려오는 연출과 크리스마스 시즌 레이어까지. Schema.org·GA4·사이트맵을 갖췄고 호스팅비는 0원입니다.</p>
+          <dl class="pnum">
+            <div><dt>규모</dt><dd>5개 국어 · 메뉴 136개</dd></div>
+            <div><dt>비용</dt><dd>도메인만 (호스팅 0원)</dd></div>
+          </dl>
+          <div class="plinks"><a href="https://brunch9.kr" target="_blank" rel="noopener">홈페이지 열기 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="pcard">
+        <div class="pimg"><img src="media/showcase.jpg" alt="인터랙티브 쇼케이스 화면 — 크렘 브륄레 프렌치 토스트" loading="lazy"><span class="pno">PLATE 08</span><span class="pbadge live">공개 운영중</span></div>
+        <div class="pbody">
+          <div class="pmeta">brunch9.kr/showcase/</div>
+          <h4>인터랙티브 쇼케이스</h4>
+          <p class="psum">상황·기분 칩을 고르면 그 접시가 화면을 가득 채우고 4.8초마다 넘어갑니다. 5개 국어·실제 가격 5종·네이버 예약 연결. 크몽 2호(39만 원) 상품의 실물 견본이자 광고에서 손님을 받는 전환 페이지입니다.</p>
+          <dl class="pnum">
+            <div><dt>구성</dt><dd>시그니처 5접시 · 풀화면</dd></div>
+          </dl>
+          <div class="plinks"><a href="https://brunch9.kr/showcase/" target="_blank" rel="noopener">쇼케이스 열기 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="pcard">
+        <div class="pimg"><img src="media/games.jpg" alt="브런치나인 게임 3종 연결 화면" loading="lazy"><span class="pno">PLATE 09</span><span class="pbadge live">공개 운영중</span></div>
+        <div class="pbody">
+          <div class="pmeta">brunch9.kr/game/ · 게임 3종</div>
+          <h4>1탄 짝맞추기 · 2탄 틀린그림찾기 · 3탄 퍼즐</h4>
+          <p class="psum">메뉴판 QR로 들어와 게임을 하고 매장 쿠폰을 받는 구조입니다. 럭키 매치와 즉시 할인 복권, 실제 매장 사진 25곳 틀린그림찾기, 9~16조각 사진 퍼즐. 1·2·3탄은 미니앱으로도 탭에 올려 두었습니다.</p>
+          <dl class="pnum">
+            <div><dt>보상</dt><dd>2~10% 할인권 · 미니캔</dd></div>
+          </dl>
+          <div class="plinks"><a href="https://brunch9.kr/game/" target="_blank" rel="noopener">1탄 ↗</a><a class="ghost" href="https://brunch9.kr/game2/" target="_blank" rel="noopener">2탄 ↗</a><a class="ghost" href="https://brunch9.kr/game3/" target="_blank" rel="noopener">3탄 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="pcard">
+        <div class="pimg"><img src="media/points.jpg" alt="포인트 시스템 고객 화면 — 내 적립금" loading="lazy"><span class="pno">PLATE 10</span><span class="pbadge live">공개 운영중</span></div>
+        <div class="pbody">
+          <div class="pmeta">brunch9.kr/points/</div>
+          <h4>자체 포인트 적립 시스템</h4>
+          <p class="psum">카솔(월 11만 원)을 대체해 만든 적립 시스템입니다. 직원은 적립·사용만, 사장님은 통계·고객·설정·삭제까지 PIN으로 권한을 나눴고 회원 CSV 이관도 됩니다. POS 위의 9 POINT 위젯이 이 화면을 띄웁니다.</p>
+          <dl class="pnum">
+            <div><dt>절감</dt><dd>월 110,000원</dd></div>
+            <div><dt>상태</dt><dd>매장 태블릿 실운영</dd></div>
+          </dl>
+          <div class="plinks"><a href="https://brunch9.kr/points/" target="_blank" rel="noopener">포인트 화면 열기 ↗</a></div>
+        </div>
+      </article>
+
+    </div>
+
+    <h3 class="psec" id="secContest">공모전 출품 <em>SUBMITTED · 7</em></h3>
+    <div class="pgrid">
+
+      <article class="pcard">
+        <div class="pimg"><img src="media/kvic-frames.jpg" alt="「마을의 온도」 영상 주요 장면" loading="lazy"><span class="pno">PLATE 11</span><span class="pbadge done">접수완료</span></div>
+        <div class="pbody">
+          <div class="pmeta">한국벤처투자 · AI 영상 · 58초</div>
+          <h4>「마을의 온도」</h4>
+          <p class="psum">청년이 떠난 산골 마을에 돌아온 서윤이 마을 사과 잼 ‘온새미’로 공동공장을 열자 열둘이 돌아옵니다. 1080×1920 58초, 25MiB 제한에 맞춰 23.7MB로 다시 인코딩해 제출했습니다.</p>
+          <dl class="pnum">
+            <div><dt>마감</dt><dd>12/29 · 총상금 500만</dd></div>
+          </dl>
+          <div class="plinks"><a href="https://forms.gle/PGU8wjnJG8icdeMu5" target="_blank" rel="noopener">접수 폼 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="pcard">
+        <div class="pimg"><img src="media/camko.jpg" alt="캠코 명칭 공모전 응모안 — 다시, 봄" loading="lazy"><span class="pno">PLATE 12</span><span class="pbadge done">접수완료</span></div>
+        <div class="pbody">
+          <div class="pmeta">캠코 · 채무조정 프로그램 명칭</div>
+          <h4>「다시, 봄」</h4>
+          <p class="psum">심사표의 40%가 ‘활용가능성’이라 공공기관이 그대로 써도 어색하지 않은 이름으로 골랐습니다. 후보 5개(다시 피는 가게·재기온·빚 덜어 봄·가게의 두 번째 봄) 중 1순위. 12/10 네이버폼 제출 완료.</p>
+          <dl class="pnum">
+            <div><dt>마감</dt><dd>12/29 18:00 · 최우수 200만</dd></div>
+          </dl>
+          <div class="plinks"><a href="https://form.naver.com/response/EvI2yz9ZKV7" target="_blank" rel="noopener">접수 폼 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="pcard">
+        <div class="pimg fit"><img src="media/flower-cover.jpg" alt="착한전국꽃배달 CM송 숏폼 커버" loading="lazy"><span class="pno">PLATE 13</span><span class="pbadge done">접수완료</span></div>
+        <div class="pbody">
+          <div class="pmeta">착한전국꽃배달 · AI CM송 · 58.5초</div>
+          <h4>착한전국꽃배달 AI CM송</h4>
+          <p class="psum">브랜드명·삼만 팔천 원·1688-8934 세 키워드가 후렴마다 반복되는 9:16 숏폼. 유튜브·인스타·틱톡·페이스북·스레드·X 6개 채널에 올리고 오코콘에 6건 접수(#54~#59)했습니다. 수상하면 2027-07-20까지 전체공개 유지가 조건입니다.</p>
+          <dl class="pnum">
+            <div><dt>마감</dt><dd>1/10 23:59 · 대상 50만</dd></div>
+          </dl>
+          <div class="plinks"><a href="https://youtube.com/shorts/4M65yROyGr0" target="_blank" rel="noopener">유튜브 쇼츠 ↗</a><a class="ghost" href="https://www.instagram.com/reel/DgwQAeUvVzh/" target="_blank" rel="noopener">인스타 릴스 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="pcard">
+        <div class="pimg fit"><img src="media/miryang.jpg" alt="「아리랑, 강 위로 흐르는 붉은 노래」 포스터" loading="lazy"><span class="pno">PLATE 14</span><span class="pbadge done">접수완료</span></div>
+        <div class="pbody">
+          <div class="pmeta">밀양아리랑대축제 · AI 포스터</div>
+          <h4>「아리랑, 강 위로 흐르는 붉은 노래」</h4>
+          <p class="psum">영남루가 선 밀양강 해질녘, 붉은 실크 띠를 든 인물과 강물·노을을 겹쳤습니다. 2000×2500 4:5, 외부 소재 없이 Noto 서체로만 조판. 상단이 잘린 1차본을 다시 조판해 제출했습니다.</p>
+          <dl class="pnum">
+            <div><dt>발표</dt><dd>12/18 · 최우수 50만</dd></div>
+          </dl>
+          <div class="plinks"><a href="https://naver.me/5imiCfUX" target="_blank" rel="noopener">접수 폼 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="pcard">
+        <div class="pimg"><img src="media/jeju-receipt.jpg" alt="제주어 AI 음악 경진대회 접수 완료 화면" loading="lazy"><span class="pno">PLATE 15</span><span class="pbadge done">접수완료</span></div>
+        <div class="pbody">
+          <div class="pmeta">제주어 AI 음악 경진대회 · 3분 01초</div>
+          <h4>「한락산만큼 바당만큼」</h4>
+          <p class="psum">제주 창조신화 설문대할망을 제주어 가사로 쓴 국악 대편성 발라드(해금·대금·피리·장구·북·현악). 접수번호 JEJU2026-0525와 확인 메일까지 받았습니다.</p>
+          <dl class="pnum">
+            <div><dt>발표</dt><dd>12/31 · 대상 300만</dd></div>
+          </dl>
+          <div class="plinks"><a href="https://aimusicstudio.store/contest.html" target="_blank" rel="noopener">대회 페이지 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="pcard">
+        <div class="pimg fit"><img src="media/gaehwa-hero.jpg" alt="개화 크림떡 대표 컷" loading="lazy"><span class="pno">PLATE 16</span><span class="pbadge done">접수완료</span></div>
+        <div class="pbody">
+          <div class="pmeta">봄날엔 AI 디저트 · 5컷 캐러셀</div>
+          <h4>「개화 크림떡 (開花 Cream Tteok)」</h4>
+          <p class="psum">쑥 찹쌀 떡피를 꽃잎 20여 겹으로 세우고 유자청 커드를 채운 디저트. 따뜻한 유자차를 부으면 꽃잎이 벌어집니다. 5컷 4:5 캐러셀과 드라이브 원본, 구글폼으로 접수했고 인기투표는 1/5~7.</p>
+          <dl class="pnum">
+            <div><dt>발표</dt><dd>1/12 · 대상 200만</dd></div>
+          </dl>
+          <div class="plinks"><a href="https://www.instagram.com/p/DgzMD8cEkX6/" target="_blank" rel="noopener">인스타 게시물 ↗</a><a class="ghost" href="https://drive.google.com/drive/folders/106zAaim1kt5wSBgw7nfG6ZMx5wg7i58h" target="_blank" rel="noopener">드라이브 증빙 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="pcard">
+        <div class="pimg fit"><img src="media/ybm-board.jpg" alt="「책인데, 부스터가 달렸다」 v2 장면 스트립" loading="lazy"><span class="pno">PLATE 17</span><span class="pbadge done">접수완료</span></div>
+        <div class="pbody">
+          <div class="pmeta">YBM 수능 영어 부스터 · AI 영상 26초</div>
+          <h4>「책인데, 부스터가 달렸다」</h4>
+          <p class="psum">밀린 시험지 앞에서 교재 세 권이 3단 로켓처럼 솟는 26초 세로 광고. v1의 로켓이 중간에 멈춰 v2로 다시 만들어 유튜브·인스타에 새로 올리고 최종 접수했습니다.</p>
+          <dl class="pnum">
+            <div><dt>발표</dt><dd>본선 1/4 · 최종 1/14</dd></div>
+          </dl>
+          <div class="plinks"><a href="https://youtube.com/shorts/uUR-O63NR3I" target="_blank" rel="noopener">유튜브 쇼츠 ↗</a><a class="ghost" href="https://www.instagram.com/reel/DgzY-QIvUhm/" target="_blank" rel="noopener">인스타 릴스 ↗</a></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <details class="ledger" id="ledger">
+    <summary><span>🏆 공모전 출품 장부 · 7건</span><em>작품명·접수번호·마감·발표·상금</em></summary>
+    <div id="ledgerBody">
+      <div class="work">
+        <h4>마을의 온도</h4>
+        <div class="prog">한국벤처투자 「스타트업에 날개를!」 대국민 AI 영상 공모전</div>
+        <dl class="facts">
+          <div><dt>접수</dt><dd>2026-12-10 (구글폼 제출)</dd></div>
+          <div><dt>접수번호</dt><dd>별도 접수번호 없음 · 응답 기록 확인</dd></div>
+          <div><dt>마감</dt><dd>2026-12-29</dd></div>
+          <div><dt>발표</dt><dd>공고 확인 필요</dd></div>
+          <div><dt>상금</dt><dd>총상금 500만 원(온누리상품권) · 10편 시상</dd></div>
+          <div><dt>링크</dt><dd><a href="https://forms.gle/PGU8wjnJG8icdeMu5" target="_blank" rel="noopener">접수 폼 열기 ↗</a></dd></div>
+        </dl>
+        <div class="thumb"><img src="media/kvic-frames.jpg" alt="영상 주요 장면 프레임" loading="lazy"></div>
+      </div>
+      <div class="work">
+        <h4>다시, 봄</h4>
+        <div class="prog">캠코(한국자산관리공사) 채무조정 프로그램 명칭 공모전</div>
+        <dl class="facts">
+          <div><dt>접수</dt><dd>2026-12-10 (네이버폼 제출)</dd></div>
+          <div><dt>접수번호</dt><dd>별도 접수번호 없음 · 제출 완료 화면 확인</dd></div>
+          <div><dt>마감</dt><dd>2026-12-29 18:00</dd></div>
+          <div><dt>발표</dt><dd>공고 확인 필요</dd></div>
+          <div><dt>상금</dt><dd>최우수 200만 원</dd></div>
+          <div><dt>링크</dt><dd><a href="https://form.naver.com/response/EvI2yz9ZKV7" target="_blank" rel="noopener">접수 폼 열기 ↗</a></dd></div>
+        </dl>
+        <div class="thumb"><img src="media/camko.jpg" alt="응모안 · 「다시, 봄」 후보 5개" loading="lazy"></div>
+      </div>
+      <div class="work">
+        <h4>착한전국꽃배달 AI CM송</h4>
+        <div class="prog">제1회 착한전국꽃배달 AI CM송 SNS 홍보 공모전</div>
+        <dl class="facts">
+          <div><dt>접수</dt><dd>2026-12-10 (6개 채널 업로드 · 오코콘 접수 #54~#59)</dd></div>
+          <div><dt>접수번호</dt><dd>오코콘 접수 #54 ~ #59 (6건)</dd></div>
+          <div><dt>마감</dt><dd>2027-01-10 23:59</dd></div>
+          <div><dt>발표</dt><dd>2027-01-20</dd></div>
+          <div><dt>상금</dt><dd>대상 50만 · 최우수 20만 · 우수 10만 · 추첨 20명×1만 원</dd></div>
+          <div><dt>링크</dt><dd><a href="https://youtube.com/shorts/4M65yROyGr0" target="_blank" rel="noopener">유튜브 쇼츠 ↗</a></dd></div>
+        </dl>
+        <div class="thumb"><img src="media/flower-cover.jpg" alt="CM송 숏폼 커버" loading="lazy"></div>
+      </div>
+      <div class="work">
+        <h4>아리랑, 강 위로 흐르는 붉은 노래</h4>
+        <div class="prog">밀양아리랑대축제 AI 포스터 공모전</div>
+        <dl class="facts">
+          <div><dt>접수</dt><dd>2026-12-11 (네이버폼 제출)</dd></div>
+          <div><dt>접수번호</dt><dd>별도 접수번호 없음 · 제출 완료</dd></div>
+          <div><dt>마감</dt><dd>2026-12-11 18:00</dd></div>
+          <div><dt>발표</dt><dd>2026-12-18</dd></div>
+          <div><dt>상금</dt><dd>최우수 50만 · 우수 20만×2</dd></div>
+          <div><dt>링크</dt><dd><a href="https://naver.me/5imiCfUX" target="_blank" rel="noopener">접수 폼 열기 ↗</a></dd></div>
+        </dl>
+        <div class="thumb"><img src="media/miryang.jpg" alt="제출작 A안 · 2000×2500 4:5" loading="lazy"></div>
+      </div>
+      <div class="work">
+        <h4>한락산만큼 바당만큼</h4>
+        <div class="prog">제1회 제주어 AI 음악 경진대회</div>
+        <dl class="facts">
+          <div><dt>접수</dt><dd>2026-12-11 (brunch009@naver.com 접수 · 확인 메일 수신)</dd></div>
+          <div><dt>접수번호</dt><dd>JEJU2026-0525</dd></div>
+          <div><dt>마감</dt><dd>2026-12-20 24:00</dd></div>
+          <div><dt>발표</dt><dd>2026-12-31</dd></div>
+          <div><dt>상금</dt><dd>대상 300만 · 우수 200만 · 장려 100만 원</dd></div>
+          <div><dt>링크</dt><dd><a href="https://aimusicstudio.store/contest.html" target="_blank" rel="noopener">대회 페이지 ↗</a></dd></div>
+        </dl>
+        <div class="thumb"><img src="media/jeju-receipt.jpg" alt="접수 완료 화면 · JEJU2026-0525" loading="lazy"></div>
+      </div>
+      <div class="work">
+        <h4>개화 크림떡 (開花 Cream Tteok)</h4>
+        <div class="prog">봄날엔 [Ai런 맛 어때?] AI 디저트 공모전</div>
+        <dl class="facts">
+          <div><dt>접수</dt><dd>2026-12-11 (인스타 캐러셀 + 드라이브 원본 + 구글폼 제출)</dd></div>
+          <div><dt>접수번호</dt><dd>구글폼 “응답이 기록되었습니다” 확인</dd></div>
+          <div><dt>마감</dt><dd>2026-12-31</dd></div>
+          <div><dt>발표</dt><dd>2027-01-12 (시상식 2027-01-17)</dd></div>
+          <div><dt>상금</dt><dd>대상 200만 · 총상금 400만 원</dd></div>
+          <div><dt>링크</dt><dd><a href="https://www.instagram.com/p/DgzMD8cEkX6/" target="_blank" rel="noopener">인스타 게시물 ↗</a></dd></div>
+        </dl>
+        <div class="thumb"><img src="media/gaehwa-hero.jpg" alt="대표 컷 · 히어로" loading="lazy"></div>
+      </div>
+      <div class="work">
+        <h4>책인데, 부스터가 달렸다</h4>
+        <div class="prog">YBM 수능 영어 부스터 AI영상 공모전</div>
+        <dl class="facts">
+          <div><dt>접수</dt><dd>2026-12-11 v2 공개 · YBM북샘 최종 접수 완료</dd></div>
+          <div><dt>접수번호</dt><dd>아이디 jinlove0516 · 1작품 등록 확인</dd></div>
+          <div><dt>마감</dt><dd>2026-12-20</dd></div>
+          <div><dt>발표</dt><dd>본선 9작품 2027-01-04 · 최종 2027-01-14</dd></div>
+          <div><dt>상금</dt><dd>대상 100만 · 총상금 500만 원 · 선착순 100명 N페이 5천 원</dd></div>
+          <div><dt>링크</dt><dd><a href="https://youtube.com/shorts/uUR-O63NR3I" target="_blank" rel="noopener">유튜브 쇼츠 (v2) ↗</a></dd></div>
+        </dl>
+        <div class="thumb"><img src="media/ybm-board.jpg" alt="출품작 v2 장면 스트립" loading="lazy"></div>
+      </div>
+    </div>
+  </details>
+
+  <div class="foot">
+    <b>체험단 예약 안내</b> · 방문 하루 전까지 <b>010-7441-1968 문자만</b> (매장 전화·네이버 예약·당일·임의 방문 불가) · 월·수·목·금·토·일 11:00~17:00, 화요일 제외<br>
+    자료 기준 2026-12-11 19:20 · 브런치나인(마곡) 통합 캘린더
+  </div>
+</div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-back" data-close="1"></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="shTitle" id="sheetCard">
+    <div class="grab"></div>
+    <button type="button" class="x" data-close="1" aria-label="닫기">✕</button>
+    <div id="sheetBody"></div>
+    <div id="sheetStaticLinksWrap" hidden>
+      <div class="sh-h">링크</div>
+      <div class="links" id="sheetStaticLinks">
+        <a href="https://forms.gle/PGU8wjnJG8icdeMu5" target="_blank" rel="noopener" data-u="https://forms.gle/PGU8wjnJG8icdeMu5">접수 폼 열기 ↗</a>
+        <a href="https://form.naver.com/response/EvI2yz9ZKV7" target="_blank" rel="noopener" data-u="https://form.naver.com/response/EvI2yz9ZKV7">접수 폼 열기 ↗</a>
+        <a href="https://youtube.com/shorts/4M65yROyGr0" target="_blank" rel="noopener" data-u="https://youtube.com/shorts/4M65yROyGr0">유튜브 쇼츠 ↗</a>
+        <a href="https://www.instagram.com/reel/DgwQAeUvVzh/" target="_blank" rel="noopener" data-u="https://www.instagram.com/reel/DgwQAeUvVzh/">인스타 릴스 ↗</a>
+        <a href="https://45000.co.kr/" target="_blank" rel="noopener" data-u="https://45000.co.kr/">공식 홈페이지 ↗</a>
+        <a href="https://naver.me/5imiCfUX" target="_blank" rel="noopener" data-u="https://naver.me/5imiCfUX">접수 폼 열기 ↗</a>
+        <a href="https://aimusicstudio.store/contest.html" target="_blank" rel="noopener" data-u="https://aimusicstudio.store/contest.html">대회 페이지 ↗</a>
+        <a href="https://www.instagram.com/p/DgzMD8cEkX6/" target="_blank" rel="noopener" data-u="https://www.instagram.com/p/DgzMD8cEkX6/">인스타 게시물 ↗</a>
+        <a href="https://drive.google.com/drive/folders/106zAaim1kt5wSBgw7nfG6ZMx5wg7i58h" target="_blank" rel="noopener" data-u="https://drive.google.com/drive/folders/106zAaim1kt5wSBgw7nfG6ZMx5wg7i58h">드라이브 원본·증빙 ↗</a>
+        <a href="https://youtube.com/shorts/uUR-O63NR3I" target="_blank" rel="noopener" data-u="https://youtube.com/shorts/uUR-O63NR3I">유튜브 쇼츠 (v2) ↗</a>
+        <a href="https://www.instagram.com/reel/DgzY-QIvUhm/" target="_blank" rel="noopener" data-u="https://www.instagram.com/reel/DgzY-QIvUhm/">인스타 릴스 (v2) ↗</a>
+        <a href="https://www.ybmbooksam.com/s/i7l" target="_blank" rel="noopener" data-u="https://www.ybmbooksam.com/s/i7l">YBM북샘 접수 ↗</a>
+        <a href="https://menukit-kr.netlify.app" target="_blank" rel="noopener" data-u="https://menukit-kr.netlify.app">메뉴킷 ↗</a>
+        <a href="https://brunch9.kr/showcase/" target="_blank" rel="noopener" data-u="https://brunch9.kr/showcase/">쇼케이스 ↗</a>
+        <a href="https://brunch9.kr/points/" target="_blank" rel="noopener" data-u="https://brunch9.kr/points/">포인트 시스템 ↗</a>
+        <a href="https://youtu.be/uY9NrOb__p0" target="_blank" rel="noopener" data-u="https://youtu.be/uY9NrOb__p0">유튜브 롱폼 ↗</a>
+        <a href="https://www.youtube.com/playlist?list=PLIyaYnRJQZ10" target="_blank" rel="noopener" data-u="https://www.youtube.com/playlist?list=PLIyaYnRJQZ10">카페 플레이리스트 재생목록 ↗</a>
+        <a href="https://kmong.com/gig/903528" target="_blank" rel="noopener" data-u="https://kmong.com/gig/903528">크몽 1호 ↗</a>
+        <a href="https://kmong.com/gig/906108" target="_blank" rel="noopener" data-u="https://kmong.com/gig/906108">크몽 2호 ↗</a>
+        <a href="https://kmong.com/gig/906143" target="_blank" rel="noopener" data-u="https://kmong.com/gig/906143">크몽 3호 ↗</a>
+        <a href="https://brunch9.kr" target="_blank" rel="noopener" data-u="https://brunch9.kr">홈페이지 ↗</a>
+        <a href="https://brunch9.kr/game/" target="_blank" rel="noopener" data-u="https://brunch9.kr/game/">게임 1탄 ↗</a>
+        <a href="https://brunch9.kr/game2/" target="_blank" rel="noopener" data-u="https://brunch9.kr/game2/">게임 2탄 ↗</a>
+        <a href="https://brunch9.kr/game3/" target="_blank" rel="noopener" data-u="https://brunch9.kr/game3/">게임 3탄 ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var CATS = {
+    contest:{n:'공모전', i:'🏆'},
+    review:{n:'체험단', i:'🍽️'},
+    biz:{n:'지원·사업', i:'💼'},
+    debt:{n:'채무·정기', i:'💳'}
+  };
+  var DOW = ['일','월','화','수','목','금','토'];
+  var MONTHS = ['2026-12','2027-01'];
+
+  /* ---------- 공모전 출품 장부 ---------- */
+  var WORKS = {
+    kvic:{
+      name:'마을의 온도',
+      prog:'한국벤처투자 「스타트업에 날개를!」 대국민 AI 영상 공모전',
+      submitted:'2026-12-10 (구글폼 제출)',
+      no:'별도 접수번호 없음 · 응답 기록 확인',
+      deadline:'2026-12-29',
+      announce:'공고 확인 필요',
+      prize:'총상금 500만 원(온누리상품권) · 10편 시상',
+      body:[
+        '청년이 떠나 불이 꺼진 산골 마을에 돌아온 서윤이, 마을 사과로 만든 잼 ‘온새미’로 모태펀드 출자 벤처펀드의 투자를 받아 공동공장을 열자 청년 열둘이 마을로 돌아오는 58초 세로 영상입니다.',
+        '규격 1080×1920 · 30fps · 58.0초 · H.264. 구글폼 25MiB 제한에 맞춰 23.7MB로 다시 인코딩해 제출했고, 46.5MB 마스터 원본은 수상 시 제출용으로 보관 중입니다.'
+      ],
+      media:[{src:'media/kvic-frames.jpg',cap:'영상 주요 장면 프레임'},{src:'media/kvic-form.jpg',cap:'2026-12-10 구글폼 접수 완료 화면'}],
+      links:[{t:'접수 폼 열기',u:'https://forms.gle/PGU8wjnJG8icdeMu5'}]
+    },
+    camko:{
+      name:'다시, 봄',
+      prog:'캠코(한국자산관리공사) 채무조정 프로그램 명칭 공모전',
+      submitted:'2026-12-10 (네이버폼 제출)',
+      no:'별도 접수번호 없음 · 제출 완료 화면 확인',
+      deadline:'2026-12-29 18:00',
+      announce:'공고 확인 필요',
+      prize:'최우수 200만 원',
+      body:[
+        '심사표가 공감성 30 · 활용가능성 40 · 완성도 30이라, 공공기관이 실제 문서·캠페인에 바로 붙일 수 있는 이름이 유리하다고 보고 「다시, 봄」으로 정했습니다.',
+        '다른 후보는 「다시 피는 가게」·「재기온」·「빚 덜어 봄」·「가게의 두 번째 봄」. 제안 이유는 폼의 100자 제한에 맞춰 82자로 다듬어 제출했습니다.'
+      ],
+      media:[],
+      links:[{t:'접수 폼 열기',u:'https://form.naver.com/response/EvI2yz9ZKV7'}]
+    },
+    flower:{
+      name:'착한전국꽃배달 AI CM송',
+      prog:'제1회 착한전국꽃배달 AI CM송 SNS 홍보 공모전',
+      submitted:'2026-12-10 (6개 채널 업로드 · 오코콘 접수 #54~#59)',
+      no:'오코콘 접수 #54 ~ #59 (6건)',
+      deadline:'2027-01-10 23:59',
+      announce:'2027-01-20',
+      prize:'대상 50만 · 최우수 20만 · 우수 10만 · 추첨 20명×1만 원',
+      body:[
+        '58.5초 9:16 CM송 숏폼(1080×1920). 후렴마다 필수 키워드 3개(브랜드명·삼만 팔천 원·1688-8934)가 반복되고 화면에도 계속 떠 있습니다.',
+        '유튜브 쇼츠·인스타 릴스·틱톡·페이스북 릴스·스레드·X 6개 채널에 전체공개로 올린 뒤 오코콘에 6건 접수했습니다. 수상하면 2027-07-20까지 6개 채널 전체공개를 유지해야 합니다.'
+      ],
+      media:[{src:'media/flower-cover.jpg',cap:'CM송 숏폼 커버'}],
+      links:[
+        {t:'유튜브 쇼츠',u:'https://youtube.com/shorts/4M65yROyGr0'},
+        {t:'인스타 릴스',u:'https://www.instagram.com/reel/DgwQAeUvVzh/'},
+        {t:'공식 홈페이지',u:'https://45000.co.kr/'}
+      ]
+    },
+    miryang:{
+      name:'아리랑, 강 위로 흐르는 붉은 노래',
+      prog:'밀양아리랑대축제 AI 포스터 공모전',
+      submitted:'2026-12-11 (네이버폼 제출)',
+      no:'별도 접수번호 없음 · 제출 완료',
+      deadline:'2026-12-11 18:00',
+      announce:'2026-12-18',
+      prize:'최우수 50만 · 우수 20만×2',
+      body:[
+        '영남루가 서 있는 밀양강변의 해질녘을 담았습니다. 붉은 실크 띠를 든 한복 차림의 인물이 강을 바라보고, 그 띠가 강물과 노을을 가로질러 길게 흐릅니다. 물 위로 떠내려가는 등불과 누각의 창문 불빛이 축제의 밤을 예고합니다.',
+        '2000×2500px 4:5 JPG. 외부 소재 없음, 사용 서체 Noto Serif CJK KR·Noto Sans CJK KR(SIL Open Font License). 상단 타이틀이 잘려 나온 1차본을 다시 조판해 제출본을 만들었습니다.'
+      ],
+      media:[{src:'media/miryang.jpg',cap:'제출작 A안 · 2000×2500 4:5'}],
+      links:[{t:'접수 폼 열기',u:'https://naver.me/5imiCfUX'}]
+    },
+    jeju:{
+      name:'한락산만큼 바당만큼',
+      prog:'제1회 제주어 AI 음악 경진대회',
+      submitted:'2026-12-11 (brunch009@naver.com 접수 · 확인 메일 수신)',
+      no:'JEJU2026-0525',
+      deadline:'2026-12-20 24:00',
+      announce:'2026-12-31',
+      prize:'대상 300만 · 우수 200만 · 장려 100만 원',
+      body:[
+        '제주 창조신화 「설문대할망」을 제주어 가사로 쓴 3분 01초 국악 대편성 발라드입니다(해금·대금·피리·장구·북·현악, AI 여성 솔로).',
+        '후렴은 “한락산만큼 바당만큼 우리 널 소랑헤”. 웹 폼 접수 후 접수번호 JEJU2026-0525와 확인 메일까지 받았습니다.'
+      ],
+      lyrics:'아주 먼 옛날 바당 한가운데 / 아무것도 없던 그날\n할망이 치마폭에 흙을 담아 / 하늘에서 내려왔수다\n바람이 불고 물결이 치고 / 흙이 한 줌씩 떨어졌수다\n\n설문대 할망, 설문대 할망 / 어디로 갓수꽈\n한락산만큼 바당만큼 / 우리 널 소랑헤',
+      media:[{src:'media/jeju-receipt.jpg',cap:'접수 완료 화면 · JEJU2026-0525'}],
+      audio:{src:'media/jeju-song.mp3',cap:'출품곡 128kbps 경량본 (원본 320kbps · 3분 01초)'},
+      links:[{t:'대회 페이지',u:'https://aimusicstudio.store/contest.html'}]
+    },
+    gaehwa:{
+      name:'개화 크림떡 (開花 Cream Tteok)',
+      prog:'봄날엔 [Ai런 맛 어때?] AI 디저트 공모전',
+      submitted:'2026-12-11 (인스타 캐러셀 + 드라이브 원본 + 구글폼 제출)',
+      no:'구글폼 “응답이 기록되었습니다” 확인',
+      deadline:'2026-12-31',
+      announce:'2027-01-12 (시상식 2027-01-17)',
+      prize:'대상 200만 · 총상금 400만 원',
+      body:[
+        '쑥 찹쌀 떡피를 얇게 밀어 꽃잎 20여 겹으로 세우고, 우유 크림치즈 크림과 유자청 커드를 채운 디저트입니다. 차게 굳힌 떡 꽃에 따뜻한 유자차를 부으면 꽃잎이 벌어지며 크림이 차 위로 번집니다.',
+        '5컷 4:5(1080×1350)에 공식 엠블럼을 넣어 @brunchnine_brunch9 캐러셀로 게시하고, 원본·AI 증빙을 구글 드라이브에 올린 뒤 구글폼으로 접수했습니다. 인기투표는 2027-01-05~07입니다.'
+      ],
+      media:[
+        {src:'media/gaehwa-hero.jpg',cap:'대표 컷 · 히어로'},
+        {src:'media/gaehwa-strip.jpg',cap:'28.9초 릴스 영상 썸네일 스트립'},
+        {src:'media/gaehwa-form.jpg',cap:'구글폼 접수 완료 화면'}
+      ],
+      links:[
+        {t:'인스타 게시물',u:'https://www.instagram.com/p/DgzMD8cEkX6/'},
+        {t:'드라이브 원본·증빙',u:'https://drive.google.com/drive/folders/106zAaim1kt5wSBgw7nfG6ZMx5wg7i58h'}
+      ]
+    },
+    ybm:{
+      name:'책인데, 부스터가 달렸다',
+      prog:'YBM 수능 영어 부스터 AI영상 공모전',
+      submitted:'2026-12-11 v2 공개 · YBM북샘 최종 접수 완료',
+      no:'아이디 jinlove0516 · 1작품 등록 확인',
+      deadline:'2026-12-20',
+      announce:'본선 9작품 2027-01-04 · 최종 2027-01-14',
+      prize:'대상 100만 · 총상금 500만 원 · 선착순 100명 N페이 5천 원',
+      body:[
+        '26초 9:16 세로 광고. 밤 2시 밀린 시험지 더미 앞 “열심히 했는데, 점수는 그대로”인 순간, 책등에서 빛이 새어 나오고 교재가 점화와 함께 3단 로켓처럼 솟습니다. 보카·독해유형편·미니모의고사 세 권이 추진력이 되어 “첫걸음부터 1등급까지”를 전합니다.',
+        'BOOSTER BI와 교재 표지 3종을 엔드카드에 변형 없이 넣고 제작 증빙 5장으로 접수했습니다. v1은 3단 로켓이 중간에 멈춘 판이라 v2로 다시 만들어 유튜브·인스타에 새로 올렸고(v1 유튜브 쇼츠는 비공개, 인스타 릴스는 삭제), YBM북샘에서 「접수가 완료되었습니다」와 「이미 참가한 사용자입니다」까지 확인했습니다. 접수 후에는 수정할 수 없습니다.'
+      ],
+      media:[
+        {src:'media/ybm-board.jpg',cap:'출품작 v2 장면 스트립 (26.6초 · 15장면)'},
+        {src:'media/pos-widget.png',cap:'(참고) 12/11 POS 슬림 위젯 — 아래 지원·사업 항목'}
+      ],
+      links:[
+        {t:'유튜브 쇼츠 (v2)',u:'https://youtube.com/shorts/uUR-O63NR3I'},
+        {t:'인스타 릴스 (v2)',u:'https://www.instagram.com/reel/DgzY-QIvUhm/'},
+        {t:'YBM북샘 접수',u:'https://www.ybmbooksam.com/s/i7l'}
+      ]
+    }
+  };
+
+  /* ---------- 일정 데이터 ---------- */
+  var EV = [
+    /* 12월 — 지난 기록 */
+    {id:'v1202', date:'2026-12-02', cat:'review', visit:true, st:'done', title:'체험단 방문 완료', sub:'010-****-9317', d:{fields:[['연락처','010-****-9317'],['상태','방문 완료 (2026-12-02)']], body:['체험단 리뷰어가 매장을 방문해 2인 식사 체험을 마쳤습니다.']}},
+    {id:'v1206', date:'2026-12-06', cat:'review', visit:true, st:'done', title:'체험단 방문 완료', sub:'010-****-3438', d:{fields:[['연락처','010-****-3438'],['상태','방문 완료 (2026-12-06)']]}},
+    {id:'v1207', date:'2026-12-07', time:'13:00', cat:'review', visit:true, st:'done', title:'체험단 방문 완료', sub:'010-****-9183', d:{fields:[['연락처','010-****-9183'],['상태','방문 완료 (2026-12-07 13:00)']]}},
+    {id:'v1209', date:'2026-12-09', time:'12:00', cat:'review', visit:true, st:'done', title:'체험단 방문 완료', sub:'010-****-1530', d:{fields:[['연락처','010-****-1530'],['상태','방문 완료 (2026-12-09 12:00)']]}},
+    {id:'b1208', date:'2026-12-08', cat:'biz', st:'done', title:'신복위 상담 · NUVO 계약 · 메뉴킷 오픈', sub:'서울강서지부 14:20 → 채무조정 진행', d:{
+      body:['서울강서지부에서 신속채무조정 상담을 마쳤고, 주식회사 바이럴과 NUVO 영구제(2,500,000원 · VAT 별도) 계약을 서명했습니다. 같은 날 메뉴킷(menukit-kr.netlify.app)도 공개했습니다.'],
+      fields:[['상담','신복위 서울강서지부 2026-12-08 14:20'],['계약','NUVO 영구제 2,500,000원 (VAT 별도·실결제 2,750,000원)'],['오픈','메뉴킷 https://menukit-kr.netlify.app']],
+      media:[{src:'media/menukit.jpg',cap:'메뉴킷 첫 화면 — 메뉴 원가·순마진 계산기'},{src:'media/menukit-cardnews.jpg',cap:'매장 카드뉴스 5장 생성기 (#cardnews)'}],
+      links:[{t:'메뉴킷',u:'https://menukit-kr.netlify.app'}]
+    }},
+    {id:'b1209', date:'2026-12-09', cat:'biz', st:'done', title:'크몽 기업 승인 · 1호 제출 · 쇼케이스 오픈', sub:'크몽 #903528 / 포트폴리오 #351790', d:{
+      body:['크몽 기업 전문가 인증이 승인돼 1호 서비스 「QR메뉴판 4개 언어 매장 홈페이지 세팅」(6.9만·14.9만·29만 원 3단)과 포트폴리오를 제출했습니다. 같은 날 brunch9.kr 인터랙티브 쇼케이스도 열었습니다.'],
+      media:[{src:'media/kmong1.jpg',cap:'크몽 1호 · QR 메뉴판 4개 언어 매장 홈페이지 세팅 (#903528)'},{src:'media/showcase.jpg',cap:'brunch9.kr/showcase/ 인터랙티브 쇼케이스'}],
+      links:[{t:'크몽 1호',u:'https://kmong.com/gig/903528'},{t:'쇼케이스',u:'https://brunch9.kr/showcase/'}]
+    }},
+    {id:'b1210', date:'2026-12-10', cat:'biz', st:'done', title:'자체 POS 포인트 시스템 오픈', sub:'brunch9.kr/points/ · 카솔 대체', d:{
+      body:['카솔(월 11만 원)을 대체할 자체 포인트 적립 시스템을 만들어 매장 태블릿에서 실제로 돌렸습니다. 직원은 적립·사용만, 사장님은 통계·고객·설정·삭제까지 권한을 나눴습니다.'],
+      media:[{src:'media/points.jpg',cap:'포인트 시스템 고객 화면 — 내 적립금'}],
+      links:[{t:'포인트 시스템',u:'https://brunch9.kr/points/'}]
+    }},
+    {id:'c1210a', date:'2026-12-10', cat:'contest', work:'kvic', st:'done', title:'「마을의 온도」 접수 완료', sub:'한국벤처투자 AI 영상 공모전 · 구글폼 제출'},
+    {id:'c1210b', date:'2026-12-10', cat:'contest', work:'camko', st:'done', title:'「다시, 봄」 제출 완료', sub:'캠코 채무조정 명칭 공모전'},
+    {id:'c1210c', date:'2026-12-10', cat:'contest', work:'flower', st:'done', title:'착한전국꽃배달 CM송 출품', sub:'6개 채널 업로드 · 오코콘 접수 #54~#59'},
+
+    /* 12월 11일 — 오늘 */
+    {id:'c1211a', date:'2026-12-11', cat:'contest', work:'miryang', st:'done', title:'「아리랑, 강 위로 흐르는 붉은 노래」 접수', sub:'밀양아리랑대축제 AI 포스터 · 마감 18:00'},
+    {id:'c1211b', date:'2026-12-11', cat:'contest', work:'jeju', st:'done', title:'「한락산만큼 바당만큼」 접수 완료', sub:'제주어 AI 음악 · JEJU2026-0525'},
+    {id:'c1211c', date:'2026-12-11', cat:'contest', work:'gaehwa', st:'done', title:'「개화 크림떡」 접수 완료', sub:'봄날엔 AI 디저트 · 인스타 + 드라이브 + 구글폼'},
+    {id:'c1211d', date:'2026-12-11', cat:'contest', work:'ybm', st:'done', title:'YBM 「책인데, 부스터가 달렸다」 v2 접수 완료', sub:'유튜브·인스타 v2 공개 → YBM북샘 최종 접수 (jinlove0516)'},
+    {id:'b1211', date:'2026-12-11', cat:'biz', st:'done', title:'크몽 2호 승인 · POS 슬림 위젯 · 구글 프로필', sub:'키워드·FAQ 세팅 / 68×34 골드 위젯 / 프로필 보완', d:{
+      body:['크몽 2호(#906108 「매장 브랜드 인터랙티브 쇼케이스 홈페이지」)가 승인돼 검색 키워드 5개·FAQ 4개·추가 옵션·포트폴리오 연결까지 마쳤습니다. 3호는 아직 심사 대기입니다.','KPOS 위에 얹는 포인트 위젯을 68×34 슬림 골드 알약형으로 줄여 배포했고, 구글 비즈니스 프로필의 빈 항목(특별영업시간·반려동물·휠체어 출입)도 채웠습니다.'],
+      media:[{src:'media/pos-widget.png',cap:'POS 슬림 위젯 미리보기 (68×34 · 6배 확대)'}],
+      links:[{t:'포인트 시스템',u:'https://brunch9.kr/points/'}]
+    }},
+    {id:'b1211b', date:'2026-12-11', cat:'biz', st:'done', title:'네이버 검색광고 주말 효율 정비', sub:'ⓔ 랜드마크 190 그룹 · 지역소상공인광고만 ON · 10개 캠페인 OFF', d:{
+      body:['주말에는 반응이 나오는 곳에만 노출을 몰아주기로 하고 네이버 검색광고(계정 998210)를 정리했습니다. 「ⓔ 랜드마크 190」 그룹과 「지역소상공인광고」 캠페인만 켜 두고, 나머지 10개 캠페인은 OFF로 돌렸습니다.'],
+      fields:[['계정','네이버 검색광고 998210 · 브런치나인'],['남김','ⓔ 랜드마크 190 그룹 · 지역소상공인광고'],['OFF','캠페인 10개']]
+    }},
+    {id:'b1211c', date:'2026-12-11', time:'18:29', cat:'biz', st:'done', title:'🎬 유튜브 8분대 롱폼 & 카페 플레이리스트 발행', sub:'8:45 · 9분 카페 플레이리스트 | 마곡 브런치나인의 아침', d:{
+      body:['브런치나인 카페 작업·브런치 타임용 플레이리스트입니다. 어쿠스틱 팝·보사노바 3트랙을 끊김 없이 이어 붙인 8분 45초 롱폼(1920×1080)으로 올렸습니다.','같은 날 「브런치나인 카페 플레이리스트 | 마곡 브런치·작업 브금」 재생목록(4편)을 만들어 이 영상이 맨 앞에 오도록 구성했습니다. 영상이 끝나면 다음 롱폼으로 이어집니다.'],
+      fields:[['영상','8:45 · 1920×1080 30fps'],['공개','2026-12-11 18:29 · 공개'],['재생목록','공개 · 동영상 4편 (최신순)']],
+      media:[{src:'media/yt-longform-1211.jpg',cap:'커스텀 썸네일 (720px 경량본)'}],
+      links:[{t:'유튜브 롱폼',u:'https://youtu.be/uY9NrOb__p0'},{t:'카페 플레이리스트 재생목록',u:'https://www.youtube.com/playlist?list=PLIyaYnRJQZ10'}]
+    }},
+    {id:'v1211', date:'2026-12-11', time:'17:00', cat:'review', visit:true, st:'next', title:'체험단 방문 예정 · 010-****-9753', sub:'포블로그 1차 (12/12 토 → 12/11 금 17:00 변경)', d:{fields:[['연락처','010-****-9753'],['플랫폼','포블로그 1차 #417702'],['시간','2026-12-11(금) 17:00'],['제공','2인 30,900원 상당 (3택1 + 음료 L 2잔)']], body:['포블로그 1차 선정자입니다. 후기 마감은 12/24입니다.']}},
+
+    /* 12월 12일 */
+    {id:'r1212', date:'2026-12-12', time:'10:00', cat:'review', st:'next', deadline:true, title:'리뷰노트 #1579946 진행 확정', sub:'모집 마감 4일 전 · 12/12부터 진행 가능', d:{
+      body:['리뷰노트는 모집 마감(12/16) 4일 전부터만 [진행하기]가 열립니다. 진행하면 선정자 20명의 연락처가 공개되고 자동 당첨 알림톡이 나갑니다.','진행 직후 20명 전원에게 “네이버 예약·매장 전화 불가, 010-7441-1968 문자만” 안내 문자를 보낼 예정입니다.'],
+      fields:[['캠페인','리뷰노트 #1579946 「[서울/강서구] 브런치나인」'],['선정','20 / 20 (12/11 홍민제 보충)'],['체험','12/17~12/30 · 후기 마감 12/30']]
+    }},
+    {id:'v1212a', date:'2026-12-12', time:'13:00', cat:'review', visit:true, st:'next', title:'체험단 방문 예정 · 010-****-2495', sub:'플랫폼 미확인'},
+    {id:'v1212b', date:'2026-12-12', time:'14:00', cat:'review', visit:true, st:'next', title:'체험단 방문 예정 · 010-****-4163', sub:'가보자 선정'},
+    {id:'v1212c', date:'2026-12-12', time:'15:00', cat:'review', visit:true, st:'next', title:'체험단 방문 예정 · 010-****-5957', sub:'가보자 선정'},
+    {id:'v1212d', date:'2026-12-12', time:'16:00', cat:'review', visit:true, st:'next', title:'체험단 방문 예정 · 010-****-5246', sub:'플랫폼 미확인'},
+
+    /* 12월 13일 */
+    {id:'v1213a', date:'2026-12-13', time:'14:00', cat:'review', visit:true, st:'next', title:'체험단 방문 예정 · 010-****-4240', sub:'플랫폼 미확인'},
+    {id:'v1213b', date:'2026-12-13', time:'17:00', cat:'review', visit:true, st:'next', title:'체험단 방문 예정 · 010-****-8251', sub:'가보자 선정'},
+    {id:'b1213', date:'2026-12-13', time:'21:30', cat:'biz', st:'next', title:'주간 SNS 영상 성과 리포트', sub:'매주 일요일 21:30 · 첫 실행', d:{body:['유튜브·인스타·틱톡·스레드·X 조회·댓글과 유입을 묶어 주간 성과를 정리하는 루틴입니다.']}},
+
+    /* 12월 15일 */
+    {id:'r1215', date:'2026-12-15', cat:'review', st:'wait', deadline:true, title:'세이뷰 1차 김해남 참여 확정 마감', sub:'미확정 시 자동 취소 → 남은 11명에서 재선정', d:{
+      body:['세이뷰 1차 #340e9850의 마지막 자리입니다. 김해남(봉봉랜드)이 12/15까지 [참여할게요]를 눌러야 확정되고, 응답이 없으면 자동 취소되어 남은 신청자 11명 중에서 다시 선정합니다.'],
+      fields:[['캠페인','세이뷰 340e9850 「브런치·파스타 2인 식사 체험」'],['확정','별나·제니제이·supremas0330·이민희 (4명)'],['대기','김해남 12/15까지 · 후기 마감 12/23']]
+    }},
+    {id:'b1215', date:'2026-12-15', time:'15:00', cat:'biz', st:'next', title:'네이버 복구 · 클립 · 애즈 세팅', sub:'네이버 로그인 재개 후 일괄 작업', d:{body:['네이버 로그인 제한이 풀리는 대로 클립 업로드와 플레이스·블로그·검색광고 세팅을 한 번에 처리하는 예약 작업입니다.']}},
+
+    /* 12월 16일 */
+    {id:'r1216a', date:'2026-12-16', cat:'review', st:'wait', deadline:true, title:'베스트·모두의체험단 모집 마감', sub:'베스트 신청 0/5 · 모두의 10/10 정원 충족', d:{
+      body:['베스트 체험단(a002a280)은 12/16까지 모집인데 신청자가 0명입니다. 모두의체험단(#3343)은 10/10으로 이미 정원을 채웠습니다.'],
+      fields:[['베스트','모집 12/2~12/16 · 신청 0/5 · 게시물 마감 2027-01-03'],['모두의','#3343 모집 12/16 마감 · 발표 12/17 · 후기 12/31']]
+    }},
+    {id:'b1216', date:'2026-12-16', time:'14:00', cat:'biz', st:'next', title:'함박 신규브랜드 창업지원금 사전준비', sub:'모두의 창업 · AI바우처 · 제조업 지원사업', d:{
+      body:['2027년 지원금을 미리 준비하는 자리입니다. 홈택스 업종 추가와 별도 사업자 중 무엇이 창업감면·자격에 유리한지, 비조리 함박·밀키트 BM으로 어떤 지원사업에 붙을 수 있는지, 공장 없이 OEM·위탁생산으로 제조업 지원사업 요건을 맞출 수 있는지 비교합니다.'],
+      fields:[['사업자','브런치나인(개업 2022-09-16) · 업태 일반음식점(브런치)·정보통신업'],['확인','2027-01-11 모두의 창업 공고']]
+    }},
+    {id:'v1216', date:'2026-12-16', time:'15:00', cat:'review', visit:true, st:'next', title:'체험단 방문 예정 · 010-****-9852', sub:'플랫폼 미확인'},
+
+    /* 12월 17일 */
+    {id:'v1217a', date:'2026-12-17', time:'11:00', cat:'review', visit:true, st:'next', title:'체험단 방문 예정 · 010-****-8522', sub:'포블로그 1차'},
+    {id:'v1217b', date:'2026-12-17', time:'12:00', cat:'review', visit:true, st:'next', title:'체험단 방문 예정 · 010-****-7530', sub:'가보자 선정 (12/11 추가)'},
+    {id:'r1217', date:'2026-12-17', cat:'review', st:'wait', title:'세이뷰 2차 모집 마감', sub:'#517a8580 · 지원 5/5 · 발표 12/18', d:{fields:[['캠페인','세이뷰 517a8580 「브런치·파스타 2인 식사 체험」'],['일정','모집 12/10~12/17 · 발표 12/18 · 후기 12/31'],['지원','이규성·방승진·체리사이드·dltpdud1112·jkyoung0']]}},
+
+    /* 12월 18일 */
+    {id:'c1218', date:'2026-12-18', cat:'contest', work:'miryang', st:'wait', title:'밀양아리랑 포스터 발표', sub:'최우수 50만 · 우수 20만×2'},
+    {id:'r1218', date:'2026-12-18', cat:'review', st:'wait', title:'세이뷰 2차 선정 발표', sub:'발표일부터 선정 가능 · 3일 뒤까지 미선정 시 자동 취소'},
+    {id:'b1218', date:'2026-12-18', time:'18:00', cat:'biz', st:'next', deadline:true, title:'소진공 크라우드펀딩 성과조사 마감', sub:'노트북 크롬 + 공동인증서 필요', d:{body:['소상공인시장진흥공단 크라우드펀딩 성과조사를 마감해야 합니다. 인증서가 필요한 작업이라 PC(노트북 크롬)에서 진행합니다.']}},
+
+    /* 12월 19일 */
+    {id:'v1219a', date:'2026-12-19', time:'12:00', cat:'review', visit:true, st:'next', title:'체험단 방문 예정 · 010-****-6574', sub:'가보자 선정'},
+    {id:'v1219b', date:'2026-12-19', time:'13:00', cat:'review', visit:true, st:'next', title:'체험단 방문 예정 · 010-****-5850', sub:'모두의체험단 #3343 혀뉴리뷰 · 1인 방문'},
+    {id:'v1219c', date:'2026-12-19', time:'14:00', cat:'review', visit:true, st:'next', title:'체험단 방문 예정 · 010-****-3781', sub:'플랫폼 미확인'},
+
+    /* 12월 20일 */
+    {id:'c1220a', date:'2026-12-20', cat:'contest', work:'jeju', st:'next', deadline:true, title:'제주어 AI 음악 마감', sub:'12/20 24:00 · 이미 접수 완료 (JEJU2026-0525)'},
+    {id:'c1220b', date:'2026-12-20', cat:'contest', work:'ybm', st:'done', deadline:true, title:'YBM 부스터 AI영상 마감', sub:'접수 완료 (v2 · jinlove0516) · 마감일'},
+
+    /* 12월 23일 */
+    {id:'d1223', date:'2026-12-23', cat:'debt', st:'next', title:'KB국민카드 한도 축소 적용', sub:'총한도 880만→440만 · 현금서비스 290만→40만', d:{body:['KB국민카드가 12/23부터 총한도를 880만→440만 원, 현금서비스 한도를 290만→40만 원으로 줄인다고 예고했습니다.']}},
+    {id:'r1223', date:'2026-12-23', cat:'review', st:'wait', title:'세이뷰 1차 후기 마감', sub:'#340e9850 · 4명 확정 + 김해남'},
+
+    /* 12월 24일 */
+    {id:'r1224', date:'2026-12-24', cat:'review', st:'wait', title:'포블로그 1차 후기 마감', sub:'#417702 · 5명 · 필수 키워드 확인'},
+
+    /* 12월 25일 */
+    {id:'v1225', date:'2026-12-25', time:'17:00', cat:'review', visit:true, st:'next', title:'체험단 방문 예정 · 010-****-0321', sub:'플랫폼 미확인'},
+
+    /* 12월 26일 */
+    {id:'v1226', date:'2026-12-26', time:'14:00', cat:'review', visit:true, st:'next', title:'체험단 방문 예정 · 010-****-1278', sub:'플랫폼 미확인'},
+
+    /* 12월 27일 */
+    {id:'b1227', date:'2026-12-27', time:'00:06', cat:'biz', st:'next', deadline:true, title:'어머님 1월 아쿠아로빅 수강신청', sub:'올림픽수영장 · 매월 27일 00:06', d:{body:['어머님(김영숙님) 올림픽수영장 아쿠아로빅 1월 자리 신청입니다. 매월 27일 00:06에 열리는 자리를 그 시각에 잡습니다.']}},
+
+    /* 12월 29일 */
+    {id:'c1229a', date:'2026-12-29', cat:'contest', work:'kvic', st:'next', deadline:true, title:'한국벤처투자 AI 영상 마감', sub:'「마을의 온도」 접수 완료'},
+    {id:'c1229b', date:'2026-12-29', cat:'contest', work:'camko', st:'next', deadline:true, title:'캠코 명칭 공모 마감', sub:'「다시, 봄」 18:00 마감'},
+
+    /* 12월 30일 */
+    {id:'r1230', date:'2026-12-30', cat:'review', st:'wait', title:'리뷰노트 후기 마감', sub:'#1579946 · 20명 · 포포몬 1차 리뷰 마감(12/30)'},
+
+    /* 12월 31일 */
+    {id:'c1231a', date:'2026-12-31', cat:'contest', work:'jeju', st:'wait', title:'제주어 AI 음악 발표', sub:'대상 300만 · 우수 200만 · 장려 100만'},
+    {id:'c1231b', date:'2026-12-31', cat:'contest', work:'gaehwa', st:'next', deadline:true, title:'봄날엔 AI 디저트 마감', sub:'인기투표 1/5~7 · 발표 1/12'},
+    {id:'r1231', date:'2026-12-31', cat:'review', st:'wait', title:'12월 체험단 후기 마감', sub:'모두의 #3343 · 세이뷰 2차 · 포포몬 2차'},
+    {id:'d1231a', date:'2026-12-31', time:'10:00', cat:'debt', st:'next', deadline:true, title:'윤보희님 분할지급', sub:'매월 말일 10:00 · 2027-12-31까지', d:{body:['퇴사 직원 윤보희님과 합의서 2종으로 정리한 분할지급입니다. 매월 말일 10:00에 지급하고 2027-12-31까지 이어집니다.']}},
+    {id:'d1231b', date:'2026-12-31', cat:'debt', st:'wait', title:'카솔 미납 정리 · 해지', sub:'월 11만 원 · 12월 안에 정리', d:{body:['카솔(월 11만 원) 구독을 이달 안에 미납 정리 후 해지합니다. 이미 자체 포인트 시스템으로 대체했습니다.']}},
+
+    /* 2027년 1월 */
+    {id:'c0104', date:'2027-01-04', cat:'contest', work:'ybm', st:'wait', title:'YBM 부스터 AI영상 본선 9작품 발표', sub:'@ybmjunior 공개 · 온라인 투표 01-04~01-10 시작'},
+    {id:'c0105', date:'2027-01-05', cat:'contest', work:'gaehwa', st:'wait', title:'개화 크림떡 인기투표 시작', sub:'1/5~1/7'},
+    {id:'c0110', date:'2027-01-10', cat:'contest', work:'flower', st:'next', deadline:true, title:'착한전국꽃배달 CM송 마감', sub:'23:59 · 6채널 유지 조건'},
+    {id:'c0110b', date:'2027-01-10', cat:'contest', work:'ybm', st:'next', deadline:true, title:'YBM 온라인 투표 마감', sub:'01-04~01-10 · 최종 발표 01-14'},
+    {id:'b0111', date:'2027-01-11', cat:'biz', st:'next', title:'모두의 창업 공고 확인', sub:'2027 로컬트랙 · 이종창업', d:{body:['2027년 모두의 창업 공고가 뜨면 요건·일정을 확인해 함박 신규브랜드 신청 준비로 넘깁니다.']}},
+    {id:'c0112', date:'2027-01-12', cat:'contest', work:'gaehwa', st:'wait', title:'봄날엔 AI 디저트 발표', sub:'시상식 2027-01-17'},
+    {id:'c0114', date:'2027-01-14', cat:'contest', work:'ybm', st:'wait', title:'YBM 부스터 AI영상 최종 발표', sub:'본선 9작품 → 최종 수상작'},
+    {id:'c0117', date:'2027-01-17', cat:'contest', work:'gaehwa', st:'wait', title:'봄날엔 시상식', sub:'대상 200만 · 총상금 400만'},
+    {id:'c0120', date:'2027-01-20', cat:'contest', work:'flower', st:'wait', title:'착한전국꽃배달 발표', sub:'수상 시 2027-07-20까지 6채널 유지'}
+  ];
+
+  var DETAILS = {};
+  EV.forEach(function(e){ if(e.d) DETAILS[e.id] = e.d; });
+
+  /* ---------- 날짜 유틸 ---------- */
+  function pad(n){ return (n<10?'0':'')+n; }
+  function key(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+  function parse(s){ var p=s.split('-'); return new Date(+p[0], +p[1]-1, +p[2], 12, 0, 0); }
+  function todayKey(){ return key(new Date()); }
+  function diff(s){ return Math.round((parse(s) - parse(todayKey()))/86400000); }
+  function md(s){ var p=s.split('-'); return (+p[1])+'/'+(+p[2]); }
+  function longDate(s){ var p=s.split('-'); var d=parse(s); return (+p[1])+'월 '+(+p[2])+'일 '+DOW[d.getDay()]+'요일'; }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  var TODAY = todayKey();
+
+  /* ---------- 상태 ---------- */
+  var filter='all', view='cal';
+  var sel = (TODAY>='2026-12-01' && TODAY<='2027-01-31') ? TODAY : (TODAY<'2026-12-01'?'2026-12-01':'2027-01-01');
+  var month = sel.slice(0,7);
+  if(MONTHS.indexOf(month)<0) month = MONTHS[0];
+
+  function evMatch(e){ return filter==='all' || e.cat===filter; }
+  function eventsOn(dateStr){ return EV.filter(function(e){ return e.date===dateStr && evMatch(e); }).sort(function(a,b){ return (a.time||'99:99').localeCompare(b.time||'99:99'); }); }
+  function allOn(dateStr){ return EV.filter(function(e){ return e.date===dateStr; }); }
+
+  /* ---------- 상단 요약 ---------- */
+  function renderStamps(){
+    var monthKey = month;
+    var submissions = Object.keys(WORKS).filter(function(k){ return WORKS[k].submitted.indexOf(monthKey)===0; }).length;
+    var visits = EV.filter(function(e){ return e.visit && e.date>=TODAY; }).length;
+    var deadlines = EV.filter(function(e){ return e.deadline && e.date>=TODAY; }).sort(function(a,b){ return a.date.localeCompare(b.date) || (a.time||'').localeCompare(b.time||''); });
+    var dd = deadlines[0];
+    var ddVal = dd ? (diff(dd.date)===0?'D-DAY':'D-'+diff(dd.date)) : '—';
+    var el = document.getElementById('stamps');
+    el.innerHTML =
+      '<div class="stamp"><div class="stamp-k">'+(+monthKey.slice(5,7))+'월 공모전 출품</div><div class="stamp-v">'+submissions+'<span>건</span></div></div>'+
+      '<div class="stamp"><div class="stamp-k">예정 체험단 방문</div><div class="stamp-v">'+visits+'<span>건</span></div></div>'+
+      '<div class="stamp dday"><div class="stamp-k">다가오는 마감</div><div class="stamp-v">'+ddVal+'</div><small>'+(dd? md(dd.date)+' · '+esc(dd.title):'예정된 마감 없음')+'</small></div>';
+  }
+
+  /* ---------- 필터 ---------- */
+  function renderChips(){
+    var el = document.getElementById('chips');
+    var items = [{k:'all', t:'전체'}].concat(Object.keys(CATS).map(function(k){ return {k:k, t:CATS[k].i+' '+CATS[k].n}; }));
+    el.innerHTML = items.map(function(it){
+      return '<button type="button" class="chip'+(filter===it.k?' on':'')+'" data-f="'+it.k+'">'+esc(it.t)+'</button>';
+    }).join('');
+  }
+
+  /* ---------- 달력 ---------- */
+  function renderCalendar(){
+    var y = +month.slice(0,4), m = +month.slice(5,7);
+    document.getElementById('monthLabel').textContent = y+'년 '+m+'월';
+    document.getElementById('monthEn').textContent = (['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][m-1])+' '+y;
+    var idx = MONTHS.indexOf(month);
+    document.getElementById('prevM').disabled = idx<=0;
+    document.getElementById('nextM').disabled = idx>=MONTHS.length-1;
+
+    var first = new Date(y, m-1, 1), lead = first.getDay(), days = new Date(y, m, 0).getDate();
+    var html='';
+    for(var i=0;i<lead;i++) html += '<div class="cell blank"></div>';
+    for(var d=1; d<=days; d++){
+      var ds = y+'-'+pad(m)+'-'+pad(d);
+      var evs = eventsOn(ds), all = allOn(ds);
+      var dow = new Date(y, m-1, d).getDay();
+      var cats = [];
+      evs.forEach(function(e){ if(cats.indexOf(e.cat)<0) cats.push(e.cat); });
+      var cls = 'cell'+(dow===0?' sun':'')+(dow===6?' sat':'')+(ds===TODAY?' today':'')+(ds===sel?' sel':'')+(!evs.length?' none':'');
+      html += '<button type="button" class="'+cls+'" data-date="'+ds+'" aria-label="'+longDate(ds)+(all.length?' 일정 '+all.length+'건':'')+'">'
+            + '<span class="d">'+d+'</span>'
+            + '<span class="dots">'+cats.slice(0,4).map(function(c){ return '<i class="dot '+c+'"></i>'; }).join('')+'</span>'
+            + (evs.length>1 ? '<span class="cnt">'+evs.length+'</span>' : '<span class="cnt">&nbsp;</span>')
+            + '</button>';
+    }
+    var tail = (lead+days)%7; if(tail) for(var t=0;t<7-tail;t++) html += '<div class="cell blank"></div>';
+    document.getElementById('grid').innerHTML = html;
+  }
+
+  /* ---------- 이벤트 카드 ---------- */
+  function pillOf(st){
+    if(st==='done') return '<span class="pill done">완료</span>';
+    if(st==='next') return '<span class="pill next">예정</span>';
+    if(st==='wait') return '<span class="pill wait">대기</span>';
+    return '';
+  }
+  function evCard(e){
+    var c = CATS[e.cat];
+    return '<div class="ev '+e.cat+'" role="button" tabindex="0" data-open="'+e.id+'">'
+      + '<div class="ev-top"><span class="tag">'+c.i+' '+c.n+'</span>'
+      + (e.time?'<span class="tm">'+e.time+'</span>':'')
+      + pillOf(e.st)
+      + (e.deadline?'<span class="pill">마감</span>':'')
+      + '<span class="more">자세히 ›</span></div>'
+      + '<h3>'+esc(e.title)+'</h3>'
+      + (e.sub?'<p>'+esc(e.sub)+'</p>':'')
+      + '</div>';
+  }
+
+  /* ---------- 날짜 상세 ---------- */
+  function renderDay(){
+    var evs = eventsOn(sel), all = allOn(sel);
+    var dleft = diff(sel);
+    var dtag = dleft===0?'오늘':(dleft>0?'D-'+dleft:'D+'+(-dleft));
+    var el = document.getElementById('daypanel');
+    var head = '<div class="dp-head"><div class="dp-date">'+longDate(sel)+'</div>'
+      + '<div class="dp-meta">'+dtag+'<br>'+evs.length+'건'+(evs.length!==all.length?' / 전체 '+all.length+'건':'')+'</div></div>';
+    var body = evs.length ? evs.map(evCard).join('') : '<div class="empty">'+(all.length?'이 카테고리에는 이 날 일정이 없습니다. 다른 필터를 눌러 보세요.':'이 날은 일정이 없습니다. 점이 있는 날짜를 눌러 보세요.')+'</div>';
+    el.innerHTML = head + body;
+  }
+
+  /* ---------- 타임라인 ---------- */
+  function renderTimeline(){
+    var el = document.getElementById('viewTime');
+    var byDate = {};
+    EV.forEach(function(e){ if(!evMatch(e)) return; (byDate[e.date] = byDate[e.date]||[]).push(e); });
+    var dates = Object.keys(byDate).sort();
+    var upcoming = dates.filter(function(d){ return d>=TODAY; });
+    var past = dates.filter(function(d){ return d<TODAY; }).reverse();
+
+    function block(d){
+      var items = byDate[d].sort(function(a,b){ return (a.time||'99:99').localeCompare(b.time||'99:99'); });
+      var dl = diff(d);
+      var dd = dl===0?'D-DAY':(dl>0?'D-'+dl:'D+'+(-dl));
+      return '<div class="tl-day"><div class="tl-date"><b>'+md(d)+'</b><span>'+DOW[parse(d).getDay()]+'</span><i>'+dd+'</i></div>'
+        + '<div class="tl-items">'+items.map(evCard).join('')+'</div></div>';
+    }
+
+    var html = '<div class="sec-title">다가오는 일정</div>' + (upcoming.length?upcoming.map(block).join(''):'<div class="empty">예정된 일정이 없습니다.</div>');
+    if(past.length){
+      html += '<details class="past"><summary>지난 일정 '+past.length+'일 펼쳐 보기</summary>' + past.map(block).join('') + '</details>';
+    }
+    el.innerHTML = html;
+  }
+
+  /* ---------- 상세 시트 ---------- */
+  var sheet = document.getElementById('sheet');
+  var sheetBody = document.getElementById('sheetBody');
+  var lastFocus = null;
+
+  function buildDetail(e){
+    var w = e.work ? WORKS[e.work] : null;
+    var d = DETAILS[e.id] || {};
+    var cat = CATS[e.cat];
+    var html = '<div class="sh-kicker"><span class="tag" style="color:var(--c-'+e.cat+')">'+cat.i+' '+cat.n+'</span>'
+      + '<span>'+longDate(e.date)+(e.time?' · '+e.time:'')+'</span>'+pillOf(e.st)+'</div>'
+      + '<div class="sh-title" id="shTitle">'+esc(e.title)+'</div>'
+      + (e.sub?'<div class="sh-sub">'+esc(e.sub)+'</div>':'');
+
+    var body = d.body || (w? w.body : null);
+    if(!body && e.visit){
+      body = ['체험단 2인 식사 제공(30,900원 상당 · 지중해식 웜 샐러드 / 프렌치 토스트 / 베이컨 크림 뇨끼 중 1 + 아메리카노·허브티 L 2잔).', '매장 전화·네이버 예약은 받지 않고, 방문 하루 전까지 010-7441-1968 문자로만 예약을 받습니다. 화요일·당일 예약은 불가합니다.'];
+    }
+    if(body && body.length){
+      html += '<div class="sh-body">'+body.map(function(p){ return '<p>'+esc(p)+'</p>'; }).join('')+'</div>';
+    }
+
+    var rows = [];
+    if(w){
+      rows.push(['작품명', w.name], ['공모전', w.prog], ['접수일', w.submitted], ['접수번호', w.no], ['마감', w.deadline], ['발표', w.announce], ['상금', w.prize]);
+    }
+    if(e.visit && !d.fields){
+      var pm = e.title.match(/(010-\*{4}-\d{4})/);
+      rows.push(['연락처', pm?pm[1]:'—'], ['방문 일시', longDate(e.date)+(e.time?' '+e.time:'')], ['플랫폼', e.sub||'미확인'], ['예약', '방문 하루 전까지 010-7441-1968 문자만 (화·당일 불가)']);
+    }
+    if(d.fields){ d.fields.forEach(function(f){ rows.push(f); }); }
+    if(rows.length){
+      html += '<div class="sh-h">상세 정보</div><dl class="sh-facts">'
+        + rows.map(function(r){ return '<div><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd></div>'; }).join('')
+        + '</dl>';
+    }
+
+    if(d.lyrics){
+      html += '<div class="sh-h">가사 (제주어)</div><div class="lyrics">'+esc(d.lyrics)+'</div>';
+    }
+
+    var media = (d.media && d.media.length ? d.media : (w && w.media ? w.media : []));
+    if(media.length){
+      html += '<div class="sh-h">이미지</div>' + media.map(function(m){
+        return '<figure><img src="'+esc(m.src)+'" alt="'+esc(m.cap)+'" loading="lazy"><figcaption>'+esc(m.cap)+'</figcaption></figure>';
+      }).join('');
+    }
+
+    var audio = d.audio || (w && w.audio ? w.audio : null);
+    if(audio){
+      html += '<div class="sh-h">음원</div><audio controls preload="metadata" src="'+esc(audio.src)+'"></audio>'
+        + '<div class="note">'+esc(audio.cap)+'</div>';
+    }
+
+    var links = (d.links && d.links.length ? d.links : (w && w.links ? w.links : []));
+
+    if(e.work && e.work==='ybm'){
+      html += '<div class="note">접수는 끝났고 이후는 YBM 일정입니다. 본선 9작품이 2027-01-04 @ybmjunior 인스타로 공개되고, 온라인 투표가 01-04~01-10, 최종 발표가 2027-01-14입니다.</div>';
+    }
+    if(!body && !rows.length && !media.length && !links.length && !audio){
+      html += '<div class="note">이 항목에 따로 남긴 상세 기록은 없습니다.</div>';
+    }
+    return html;
+  }
+
+  function syncStaticLinks(e){
+    var d = DETAILS[e.id] || {};
+    var w = e.work ? WORKS[e.work] : null;
+    var links = (d.links && d.links.length ? d.links : (w && w.links ? w.links : []));
+    var wrap = document.getElementById('sheetStaticLinksWrap');
+    var box = document.getElementById('sheetStaticLinks');
+    if(!wrap || !box) return;
+    var wanted = {};
+    links.forEach(function(l){ wanted[l.u] = true; });
+    var anchors = box.querySelectorAll('a[data-u]');
+    var shown = 0;
+    for(var i=0;i<anchors.length;i++){
+      var a = anchors[i];
+      var u = a.getAttribute('data-u');
+      if(wanted[u]){ a.style.display = 'inline-flex'; shown++; }
+      else { a.style.display = 'none'; }
+    }
+    wrap.hidden = (shown === 0);
+  }
+
+  function openSheet(id){
+    var e = EV.filter(function(x){ return x.id===id; })[0];
+    if(!e) return;
+    lastFocus = document.activeElement;
+    sheetBody.innerHTML = buildDetail(e);
+    syncStaticLinks(e);
+    sheet.hidden = false;
+    document.body.style.overflow = 'hidden';
+    var card = document.getElementById('sheetCard');
+    card.scrollTop = 0;
+    var btn = card.querySelector('.x'); if(btn) btn.focus();
+  }
+  function closeSheet(){
+    sheet.hidden = true;
+    document.body.style.overflow = '';
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  /* ---------- 곧 닥치는 마감 (넓은 화면) ---------- */
+  function renderUpnext(){
+    var el = document.getElementById('upnext');
+    if(!el) return;
+    var list = EV.filter(function(e){ return e.deadline && e.date>=TODAY && evMatch(e); })
+      .sort(function(a,b){ return a.date.localeCompare(b.date) || (a.time||'').localeCompare(b.time||''); })
+      .slice(0,6);
+    var html = '<h2>곧 닥치는 마감 <em>NEXT</em></h2>';
+    if(!list.length) html += '<div class="empty">예정된 마감이 없습니다.</div>';
+    html += list.map(function(e){
+      var dl = diff(e.date);
+      return '<button type="button" class="up" data-open="'+e.id+'">'
+        + '<span class="dd">'+(dl===0?'DAY':'D-'+dl)+'</span>'
+        + '<span class="txt"><b>'+esc(e.title)+'</b><span>'+md(e.date)+(e.time?' '+e.time:'')+' · '+esc(CATS[e.cat].n)+'</span></span>'
+        + '</button>';
+    }).join('');
+    el.innerHTML = html;
+  }
+
+  /* ---------- 렌더 ---------- */
+  function renderAll(){
+    renderStamps(); renderChips(); renderCalendar(); renderDay(); renderTimeline(); renderUpnext();
+    document.getElementById('viewCal').hidden = (view!=='cal');
+    document.getElementById('viewTime').hidden = (view!=='time');
+    document.getElementById('viewPort').hidden = (view!=='port');
+    document.getElementById('stamps').hidden = (view==='port');
+    document.getElementById('chips').hidden = (view==='port');
+    document.getElementById('viewHint').hidden = (view==='port');
+  }
+
+  function setView(v){
+    view = v;
+    Array.prototype.forEach.call(document.querySelectorAll('#seg button'), function(b){
+      var on = b.getAttribute('data-view')===view;
+      b.classList.toggle('on', on); b.setAttribute('aria-selected', on?'true':'false');
+    });
+    renderAll();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  /* ---------- 이벤트 ---------- */
+  document.addEventListener('click', function(ev){
+    var t = ev.target;
+    var chip = t.closest ? t.closest('.chip') : null;
+    if(chip){ filter = chip.getAttribute('data-f'); renderAll(); return; }
+
+    var seg = t.closest ? t.closest('[data-view]') : null;
+    if(seg){ setView(seg.getAttribute('data-view')); return; }
+
+    var jump = t.closest ? t.closest('[data-jump]') : null;
+    if(jump){
+      var target = document.getElementById(jump.getAttribute('data-jump'));
+      if(target && target.scrollIntoView) target.scrollIntoView({behavior:'smooth', block:'start'});
+      return;
+    }
+
+    var cell = t.closest ? t.closest('.cell[data-date]') : null;
+    if(cell){
+      sel = cell.getAttribute('data-date');
+      renderCalendar(); renderDay();
+      var dp = document.getElementById('daypanel');
+      if(dp && window.innerWidth < 860){ dp.scrollIntoView({behavior:'smooth', block:'start'}); }
+      return;
+    }
+
+    var opener = t.closest ? t.closest('[data-open]') : null;
+    if(opener){ openSheet(opener.getAttribute('data-open')); return; }
+
+    if(t.closest && t.closest('[data-close]')){ closeSheet(); return; }
+  });
+
+  document.addEventListener('keydown', function(ev){
+    if(ev.key==='Escape' && !sheet.hidden){ closeSheet(); return; }
+    if((ev.key==='Enter' || ev.key===' ') && ev.target && ev.target.getAttribute && ev.target.getAttribute('data-open')){
+      ev.preventDefault(); openSheet(ev.target.getAttribute('data-open'));
+    }
+  });
+
+  document.getElementById('prevM').addEventListener('click', function(){
+    var i = MONTHS.indexOf(month); if(i>0){ month = MONTHS[i-1]; sel = month+'-01'; renderStamps(); renderChips(); renderCalendar(); renderDay(); }
+  });
+  document.getElementById('nextM').addEventListener('click', function(){
+    var i = MONTHS.indexOf(month); if(i<MONTHS.length-1){ month = MONTHS[i+1]; sel = month+'-01'; renderStamps(); renderChips(); renderCalendar(); renderDay(); }
+  });
+
+  /* 오늘 표시 */
+  (function(){
+    var d = new Date();
+    document.getElementById('todayLine').textContent = '오늘 ' + d.getFullYear() + '.' + pad(d.getMonth()+1) + '.' + pad(d.getDate()) + ' ' + DOW[d.getDay()] + '요일 · 공모전 7 · 체험단 · 지원사업 · 채무';
+  })();
+
+  renderAll();
+})();
+</script>
+
+<script>
+/* ===== cal-9 PIN gate · SHA-256 ===== */
+(function(){
+  var HASH='ed77e1a0f2358e25e8d7d31e7e7e33639d0a0468a3f62875b695d5e6438763a1';
+  var KEY='bn_cal9_auth_v1', DAY=86400000;
+
+  function sha256fallback(msg){
+    function rr(v,a){return (v>>>a)|(v<<(32-a));}
+    var mp=Math.pow, maxWord=mp(2,32), result='', words=[], len=msg.length*8;
+    var hash=sha256fallback.h=sha256fallback.h||[], k=sha256fallback.k=sha256fallback.k||[], n=k.length, comp={}, c, i, j;
+    for(c=2; n<64; c++){
+      if(!comp[c]){
+        for(i=0;i<313;i+=c){comp[i]=c;}
+        hash[n]=(mp(c,.5)*maxWord)|0;
+        k[n++]=(mp(c,1/3)*maxWord)|0;
+      }
+    }
+    msg+='\x80';
+    while(msg.length%64-56){msg+='\x00';}
+    for(i=0;i<msg.length;i++){
+      j=msg.charCodeAt(i);
+      if(j>>8){return '';}
+      words[i>>2]|=j<<((3-i)%4)*8;
+    }
+    words[words.length]=((len/maxWord)|0);
+    words[words.length]=(len);
+    for(j=0;j<words.length;){
+      var w=words.slice(j,j+=16), oh=hash.slice(0);
+      for(i=0;i<64;i++){
+        var w15=w[i-15], w2=w[i-2], a=hash[0], e=hash[4];
+        var t1=hash[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&hash[5])^((~e)&hash[6]))+k[i]+
+          (w[i]=(i<16)?w[i]:(w[i-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+        var t2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+        hash=[(t1+t2)|0].concat(hash);
+        hash[4]=(hash[4]+t1)|0;
+      }
+      for(i=0;i<8;i++){hash[i]=(hash[i]+oh[i])|0;}
+    }
+    for(i=0;i<8;i++){
+      for(j=3;j+1;j--){var b=(hash[i]>>(j*8))&255; result+=((b<16)?'0':'')+b.toString(16);}
+    }
+    return result;
+  }
+
+  function sha256hex(s){
+    if(window.crypto && crypto.subtle && crypto.subtle.digest && window.TextEncoder){
+      try{
+        return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function(buf){
+          var a=new Uint8Array(buf), out='', i;
+          for(i=0;i<a.length;i++){out+=('0'+a[i].toString(16)).slice(-2);}
+          return out;
+        });
+      }catch(e){}
+    }
+    return Promise.resolve(sha256fallback(s));
+  }
+
+  var gate=document.getElementById('gate'),
+      form=document.getElementById('gateForm'),
+      pin=document.getElementById('pin'),
+      err=document.getElementById('gateErr'),
+      keep=document.getElementById('keep'),
+      lockBtn=document.getElementById('lockBtn');
+
+  function readAuth(){
+    try{
+      var raw=localStorage.getItem(KEY), o;
+      if(raw){
+        o=JSON.parse(raw);
+        if(o && o.until && o.until>Date.now()){return true;}
+        localStorage.removeItem(KEY);
+      }
+      raw=sessionStorage.getItem(KEY);
+      if(raw){
+        o=JSON.parse(raw);
+        if(o && o.on){return true;}
+        sessionStorage.removeItem(KEY);
+      }
+    }catch(e){}
+    return false;
+  }
+  function saveAuth(persist){
+    try{
+      if(persist){localStorage.setItem(KEY, JSON.stringify({until:Date.now()+30*DAY})); sessionStorage.removeItem(KEY);}
+      else {sessionStorage.setItem(KEY, JSON.stringify({on:1}));}
+    }catch(e){}
+  }
+  function clearAuth(){
+    try{localStorage.removeItem(KEY); sessionStorage.removeItem(KEY);}catch(e){}
+  }
+  function unlock(){
+    document.body.classList.remove('locked');
+    gate.setAttribute('aria-hidden','true');
+    pin.value=''; pin.classList.remove('bad'); err.textContent='';
+    if('serviceWorker' in navigator && location.protocol==='https:'){
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    }
+  }
+  function lock(focus){
+    document.body.classList.add('locked');
+    gate.setAttribute('aria-hidden','false');
+    if(focus){setTimeout(function(){try{pin.focus();}catch(e){}},60);}
+  }
+  function fail(msg){
+    err.textContent=msg;
+    pin.value='';
+    pin.classList.remove('bad'); void pin.offsetWidth; pin.classList.add('bad');
+    try{pin.focus();}catch(e){}
+  }
+  function submit(){
+    var v=(pin.value||'').replace(/\D/g,'').slice(0,4);
+    pin.value=v;
+    if(v.length<4){err.textContent='4자리 숫자를 입력해 주세요'; return;}
+    sha256hex(v).then(function(h){
+      if(h===HASH){saveAuth(!!(keep&&keep.checked)); unlock();}
+      else{fail('PIN이 맞지 않습니다');}
+    });
+  }
+
+  form.addEventListener('submit', function(e){e.preventDefault(); submit();});
+  pin.addEventListener('input', function(){
+    var v=pin.value.replace(/\D/g,'').slice(0,4);
+    if(pin.value!==v){pin.value=v;}
+    err.textContent='';
+    if(v.length===4){submit();}
+  });
+  if(lockBtn){lockBtn.addEventListener('click', function(){clearAuth(); lock(true);});}
+
+  if(readAuth()){unlock();} else {lock(true);}
+})();
+</script>
+</body>
+</html>
