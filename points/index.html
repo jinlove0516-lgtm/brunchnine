@@ -350,6 +350,130 @@ body.is-admin .wrap.wide{padding-left:18px;padding-right:32px}
   body.is-admin .section{margin-top:10px}
 }
 
+/* ---------- 컴팩트 팝업 모드 (?admin=1&popup=1 · 380~420 × 580~660) ----------
+   POS 위에 뜨는 작은 창에서 PIN → 적립/사용 → 키패드가 스크롤 없이 한 화면에 들어오도록
+   여백·글자·키 높이를 줄인다. 큰 화면에서 popup=1 로 열어도 그대로 쓸 수 있다. */
+body.is-popup{background-attachment:scroll}
+body.is-popup .wrap,
+body.is-popup .wrap.wide{max-width:460px;margin:0 auto;padding:8px 11px calc(8px + var(--safe))}
+body.is-popup .brand{justify-content:center;margin-bottom:10px;gap:8px}
+body.is-popup .brand .mark{width:24px;height:24px;font-size:12px}
+body.is-popup .brand .en{font-size:11px}
+body.is-popup .brand .ko{font-size:10px}
+
+/* PIN */
+body.is-popup #pinGate{display:flex;flex-direction:column;justify-content:center;min-height:calc(100dvh - 24px)}
+body.is-popup h1{font-size:16.5px;margin:0 0 4px}
+body.is-popup .sub{font-size:11.5px;line-height:1.45;margin:0 0 10px}
+body.is-popup .pindots{gap:10px;margin:12px 0 2px}
+body.is-popup .pindots i{width:11px;height:11px}
+body.is-popup .pinpad{gap:8px;margin-top:12px}
+body.is-popup .pinpad button{padding:12px 0;font-size:21px;border-radius:12px}
+body.is-popup .pinpad button.ok{font-size:18px}
+body.is-popup #pinGate .note{margin-top:9px!important;font-size:10.5px}
+
+/* 머리말·대기열·탭 */
+body.is-popup .adminbar{margin-bottom:6px}
+body.is-popup .adminbar .tag{font-size:9.5px;letter-spacing:.14em;padding:3px 8px}
+body.is-popup .adminbar .btn.sm{padding:7px 12px;font-size:12px}
+body.is-popup .qbar{position:static;padding:6px 9px;border-radius:11px;margin-bottom:6px}
+/* 작은 창에서는 대기 손님이 있을 때만 요청 줄을 보여 준다(없으면 자리만 차지) */
+body.is-popup .qbar:not(.hot){display:none}
+body.is-popup .qhead b{font-size:10.5px;letter-spacing:.06em}
+body.is-popup .qcount{font-size:10px;padding:1px 7px}
+body.is-popup .qclear{font-size:10px}
+body.is-popup .qlist{margin-top:5px;gap:5px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding-bottom:1px;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 12px),transparent 100%);
+  mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 12px),transparent 100%)}
+body.is-popup .qchip{padding:5px 8px;border-radius:10px;gap:6px;flex:0 0 auto}
+body.is-popup .qchip b{font-size:13px}
+body.is-popup .qchip s{font-size:10px}
+body.is-popup .qchip em{font-size:10px;padding:3px 7px;border-radius:6px}
+body.is-popup .qempty{font-size:10.5px}
+body.is-popup .tabs{padding:3px;gap:2px;margin-bottom:6px;border-radius:11px}
+body.is-popup .tabs button{padding:7px 2px;font-size:12px;border-radius:8px}
+body.is-popup .tabs button .lk{font-size:9px;margin-left:1px}
+
+/* 입력칸 */
+body.is-popup .field{margin-bottom:7px}
+body.is-popup label.lbl{margin-bottom:3px;font-size:10.5px;letter-spacing:.02em}
+body.is-popup input[type=text],body.is-popup input[type=tel],body.is-popup input[type=number],
+body.is-popup input[type=password],body.is-popup textarea,body.is-popup select{
+  padding:8px 11px;font-size:15px;border-radius:10px}
+body.is-popup input.phone{font-size:18px;letter-spacing:.04em}
+body.is-popup .pw input{padding-right:40px}
+body.is-popup .note{font-size:10.5px;line-height:1.45}
+body.is-popup .row{gap:7px}
+
+/* 적립 탭 */
+body.is-popup .statbar{padding:4px 1px;margin-bottom:6px;border-radius:9px}
+body.is-popup .statbar .st{padding:0 8px;gap:4px}
+body.is-popup .statbar em{font-size:9.5px}
+body.is-popup .statbar b{font-size:11.5px}
+body.is-popup .methods{gap:6px;margin-top:5px}
+body.is-popup .mbtn{padding:7px 10px;border-radius:11px}
+body.is-popup .mbtn .m1{font-size:10px;letter-spacing:.03em}
+body.is-popup .mbtn b{font-size:18px}
+body.is-popup .mbtn .m2{font-size:10.5px;margin-top:1px}
+body.is-popup #earnHint{display:none}
+body.is-popup .section{margin-top:9px}
+body.is-popup .section h2{font-size:10.5px;margin:0 0 6px}
+/* 적립 탭은 입력·키패드가 한 화면에 다 보이도록 '최근 처리'는 작은 창에서 접어 둔다 */
+body.is-popup #tab-earn .section{display:none}
+body.is-popup .ledger{border-radius:12px}
+body.is-popup #recent{max-height:96px;overflow:auto}
+body.is-popup .ledger li{padding:7px 9px;gap:7px}
+body.is-popup .ledger .k{font-size:11.5px}
+body.is-popup .ledger .d{font-size:9.5px}
+body.is-popup .ledger .v{font-size:12.5px}
+body.is-popup .ledger .v small{font-size:9px}
+body.is-popup .btn.sm.danger,body.is-popup .deltrash{font-size:11px;padding:6px 8px}
+body.is-popup .deltrash{width:28px;height:28px}
+
+/* 키패드 (적립·사용) */
+body.is-popup .two-col{display:block}
+body.is-popup .padcard{margin-top:6px;padding:6px;border-radius:12px}
+body.is-popup .padtargets{padding:2px;gap:4px;margin-bottom:6px;border-radius:9px}
+body.is-popup .padtargets button{padding:6px 3px;font-size:11px;border-radius:7px}
+body.is-popup .keys{gap:5px}
+body.is-popup .keys button{height:35px;height:clamp(31px,5.6dvh,40px);font-size:17px;border-radius:9px}
+body.is-popup .keys button.fn{font-size:11.5px}
+
+/* 사용 탭 */
+body.is-popup #uInfo{margin-bottom:6px;padding:7px 10px;border-radius:11px}
+body.is-popup #uInfo > div > div:last-child{font-size:19px!important}
+body.is-popup #uInfo b{font-size:13px}
+body.is-popup #uInfo .note{font-size:10.5px}
+body.is-popup .chips{gap:5px;margin-top:5px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+body.is-popup .chip{padding:6px 10px;font-size:12px;white-space:nowrap;flex:0 0 auto}
+body.is-popup .lbl-use-points{display:none!important}
+body.is-popup #useGo{padding:12px;font-size:15px;border-radius:11px}
+body.is-popup #tab-use > .two-col > div > div[style*="margin-top"]{margin-top:7px!important}
+body.is-popup .popup-only{display:inline-flex!important}
+.popup-only{display:none!important}
+
+/* 더 낮은 창(노트북·작은 창)에서는 한 화면 유지 위해 더 줄인다 */
+@media (max-height:606px){
+  body.is-popup .statbar{display:none}
+  body.is-popup .qbar{padding:5px 8px}
+  body.is-popup .pinpad button{padding:8px 0;font-size:18px}
+  body.is-popup .pindots{margin:8px 0 0}
+  body.is-popup #uInfo{padding:6px 9px}
+}
+@media (max-height:600px){
+  body.is-popup .chips{display:none}
+  body.is-popup #useGo{padding:11px;font-size:14px}
+}
+@media (max-height:566px){
+  body.is-popup .padtargets button{padding:4px 3px}
+  body.is-popup .keys{gap:4px}
+  body.is-popup .keys button{height:29px;height:clamp(28px,5.4dvh,34px);font-size:15px}
+  body.is-popup h1{font-size:15px}
+}
+
+/* 설정·기록 등 긴 화면은 스크롤 허용 */
+body.is-popup .cards,body.is-popup #tab-stats,body.is-popup #tab-set{overflow:visible}
+
 /* 적립 방식 큰 버튼 */
 .methods{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .methods>*{min-width:0}
@@ -718,6 +842,7 @@ body.is-pad .padok .bar i{background:#235d6b}
         <div style="display:flex;align-items:center;gap:8px">
           <span class="tag" id="modeTag">COUNTER</span>
           <button class="btn sm ghost hidden" id="ownerExit">사장님 모드 해제</button>
+          <a class="btn sm dark popup-only" id="popupFull" href="/points/?admin=1&amp;full=1" target="_blank" rel="noopener" style="text-decoration:none">전체</a>
         </div>
         <button class="btn sm dark" id="logout">잠금</button>
       </div>
@@ -790,7 +915,7 @@ body.is-pad .padok .bar i{background:#235d6b}
             </div>
             <div id="uInfo" class="card hidden" style="margin-bottom:14px"></div>
             <div class="field">
-              <label class="lbl">사용할 포인트</label>
+              <label class="lbl lbl-use-points">사용할 포인트</label>
               <input id="uPoints" type="text" inputmode="numeric" autocomplete="off" placeholder="3000">
             </div>
             <div class="chips" id="useChips"></div>
@@ -956,6 +1081,14 @@ body.is-pad .padok .bar i{background:#235d6b}
           <p class="note" style="margin:0 0 12px">카운터나 테이블에 놓아 두면 손님이 스캔해서 바로 적립을 요청하거나 적립금을 확인합니다.</p>
           <img src="qr-points.png" alt="brunch9.kr/points QR" style="width:100%;max-width:230px;display:block;border-radius:14px">
           <p class="note" style="margin:10px 0 0">brunch9.kr/points</p>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <label class="lbl">POS 화면 위 플로팅 버튼 (Windows PC)</label>
+          <p class="note" style="margin:0 0 12px">NICE KPOS가 전체 화면으로 떠 있어도 화면 위에 작은 <b>9 POINT</b> 버튼이 항상 떠 있습니다. 버튼을 누르면 이 적립 창이 KPOS 위에 바로 뜨고, 다시 누르면 접힙니다. 설치나 관리자 권한 없이 내려받아 더블클릭만 하면 됩니다. (Windows 10·11)</p>
+          <a class="btn" href="%EB%B8%8C%EB%9F%B0%EC%B9%98%EB%82%98%EC%9D%B8_%ED%8F%AC%EC%9D%B8%ED%8A%B8_%EC%9C%84%EC%A0%AF.bat" download="브런치나인_포인트_위젯.bat" style="display:block;text-align:center;text-decoration:none">⬇ POS 플로팅 버튼 다운로드 (.bat)</a>
+          <p class="note" style="margin:8px 0 0">브라우저가 파일을 막으면 <a href="brunchnine-points-widget.zip" download style="color:var(--gold)">압축 파일(.zip)로 받기</a> → 압축을 풀고 안의 <b>.bat</b>을 더블클릭하세요.</p>
+          <p class="note" style="margin:8px 0 0">처음 실행할 때 <b>Windows의 PC 보호</b> 창이 뜨면 <b>추가 정보 → 실행</b>을 누르면 됩니다. 바탕화면에 두고 쓰세요. 끄려면 버튼을 <b>우클릭 → 종료</b>.</p>
         </div>
 
         <div class="card" style="margin-top:12px">
@@ -2702,6 +2835,13 @@ body.is-pad .padok .bar i{background:#235d6b}
   var isAdmin = /[?&]admin/.test(q);
   $('body').classList.toggle('is-admin', isAdmin);
   $('body').classList.toggle('is-pad', isPad);
+  /* POS 위 작은 창(플로팅 위젯 · 좁은 창)에서는 컴팩트 모드로 한 화면에 맞춘다 */
+  var popupParam = /[?&]popup/.test(q);
+  var fullParam = /[?&]full/.test(q);
+  function popupFit(){ return window.innerWidth <= 440 && window.innerHeight <= 720; }
+  function applyPopup(){ $('body').classList.toggle('is-popup', isAdmin && !fullParam && (popupParam || popupFit())); }
+  applyPopup();
+  if(!popupParam) window.addEventListener('resize', applyPopup);
 
   if(isPad){
     $('#v-cust').classList.add('hidden');
