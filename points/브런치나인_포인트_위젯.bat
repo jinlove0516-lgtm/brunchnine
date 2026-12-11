@@ -1,280 +1,811 @@
 @echo off
-rem  Brunchnine Point - floating button for POS (Windows 10/11)
-rem  This file is pure ASCII. The PowerShell script is embedded as base64 below.
-setlocal
-copy /y "%~f0" "%TEMP%\brunchnine_points_widget.bat" >nul 2>&1
-if not exist "%TEMP%\brunchnine_points_widget.bat" (
-  for %%F in ("%~dp0*.bat") do (
-    findstr /c:"###B9BASE64START###" "%%~fF" >nul 2>&1 && copy /y "%%~fF" "%TEMP%\brunchnine_points_widget.bat" >nul 2>&1
-  )
-)
-if not exist "%TEMP%\brunchnine_points_widget.bat" exit /b 1
-powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -Command "$ErrorActionPreference='Stop';$t=Join-Path $env:TEMP 'brunchnine_points_widget.bat';$s=[IO.File]::ReadAllText($t);$a=$s.LastIndexOf('###B9BASE64START###');$b=$s.LastIndexOf('###B9BASE64END###');if($a -lt 0 -or $b -le $a){throw 'payload not found'};$x=$s.Substring($a+19,$b-$a-19) -replace '[^A-Za-z0-9+/=]','';$p=Join-Path $env:TEMP 'brunchnine_points_widget.ps1';try{[IO.File]::WriteAllBytes($p,[Convert]::FromBase64String($x));$tk=$null;$er=$null;[void][System.Management.Automation.Language.Parser]::ParseFile($p,[ref]$tk,[ref]$er);if($er.Count -gt 0){throw $er[0].Message}}catch{try{Add-Type -AssemblyName System.Windows.Forms;[void][System.Windows.Forms.MessageBox]::Show('Brunch Nine POS widget could not start.' + [Environment]::NewLine + [Environment]::NewLine + $_,'Brunch Nine Points','OK','Error')}catch{};exit 1};$q=[char]34;Start-Process -FilePath 'powershell' -ArgumentList ('-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -STA -File ' + $q + $p + $q) -WindowStyle Hidden"
+setlocal EnableExtensions
+rem ====================================================================
+rem  Brunchnine Points - floating 9/POINT button above the POS screen
+rem  Windows 10 / 11, no install, no admin rights, no script host.
+rem  This file is pure ASCII. The C# source sits at the very end of
+rem  this file; it is extracted with findstr/more and compiled by the
+rem  .NET Framework csc.exe that already ships with Windows.
+rem ====================================================================
+
+set "APPVER=20261211.1"
+set "DIR=%LOCALAPPDATA%\BrunchNinePoints"
+set "EXE=%DIR%\Brunch9Point.exe"
+set "NEW=%DIR%\Brunch9Point.new.exe"
+set "CS=%DIR%\Brunch9Point.cs"
+set "VER=%DIR%\widget-version.txt"
+set "LOG=%DIR%\compile.log"
+set "TMPBAT=%TEMP%\b9_widget_embed.bat"
+
+title Brunch Nine Point
+if not exist "%DIR%" md "%DIR%" >nul 2>&1
+if not exist "%DIR%" goto nodir
+
+rem ---- 1) already built with this version? just run it ---------------
+if not exist "%EXE%" goto build
+set "OLDVER="
+if exist "%VER%" for /f "usebackq delims=" %%V in ("%VER%") do set "OLDVER=%%V"
+if /i "%OLDVER%"=="%APPVER%" goto run
+
+:build
+rem ---- 2) copy ourselves under an ASCII name in TEMP ----------------
+copy /y "%~f0" "%TMPBAT%" >nul 2>&1
+if not exist "%TMPBAT%" goto nocopy
+
+rem ---- 3) take the C# source kept at the end of this file -----------
+set "SRCLINE="
+for /f "tokens=1 delims=:" %%L in ('findstr /n /b /c:":::B9CS_SOURCE_START" "%TMPBAT%"') do set "SRCLINE=%%L"
+if not defined SRCLINE goto nosrc
+more +%SRCLINE% "%TMPBAT%" > "%CS%"
+if not exist "%CS%" goto nosrc
+
+rem ---- 4) find the C# compiler that ships with Windows --------------
+set "CSC=%SystemRoot%\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+if exist "%CSC%" goto havecsc
+set "CSC=%SystemRoot%\Microsoft.NET\Framework\v4.0.30319\csc.exe"
+if exist "%CSC%" goto havecsc
+goto nocsc
+
+:havecsc
+rem ---- 5) compile a native GUI program (winexe = no console window) --
+taskkill /f /im Brunch9Point.exe >nul 2>&1
+del /f /q "%NEW%" >nul 2>&1
+echo Compiling the Brunch Nine point widget (first run only)...
+"%CSC%" /nologo /target:winexe /optimize+ /out:"%NEW%" /r:System.dll,System.Windows.Forms.dll,System.Drawing.dll "%CS%" > "%LOG%" 2>&1
+if not exist "%NEW%" goto cfail
+del /f /q "%EXE%" >nul 2>&1
+move /y "%NEW%" "%EXE%" >nul 2>&1
+if exist "%NEW%" if exist "%EXE%" goto run
+if not exist "%EXE%" goto cfail
+>"%VER%" echo %APPVER%
+
+:run
+start "" "%EXE%"
 exit /b 0
-###B9BASE64START###
-77u/IyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
-PT09PT09PT09PT09PT09PT0NCiMgIOu4jOufsOy5mOuCmOyduCDtj6zsnbjtirgg4oCUIFBPUyDt
-mZTrqbQg7JyEIO2UjOuhnO2MhSDrsoTtirwgKFdpbmRvd3MgMTAgLyAxMSkNCiMgIE5JQ0UgS1BP
-UyDrk7Eg7KCE7LK07ZmU66m0IO2UhOuhnOq3uOueqCDsnITsl5Ag7J6R7J2AICI5IFBPSU5UIiDr
-soTtirzsnYQg652E7Jqw6rOgLA0KIyAg67KE7Yq87J2EIOuIhOultOuptCDsoIHrpr0g7LC9KGJy
-dW5jaDkua3IvcG9pbnRzLz9hZG1pbj0xJnBvcHVwPTEp7J2EIOychOyXkCDsl7TqsbDrgpgg7KCR
-64qU64ukLg0KIyAg7ISk7LmYwrfqtIDrpqzsnpAg6raM7ZWcIOyXhuydtCBXaW5kb3dzIOq4sOuz
-uCDquLDriqUoUG93ZXJTaGVsbCArIFdpbkZvcm1zICsgVXNlcjMyKeunjCDsk7Tri6QuDQojID09
-PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
-PT09PT09PT09PQ0KJEVycm9yQWN0aW9uUHJlZmVyZW5jZSA9ICdTdG9wJw0KDQpBZGQtVHlwZSAt
-QXNzZW1ibHlOYW1lIFN5c3RlbS5XaW5kb3dzLkZvcm1zDQpBZGQtVHlwZSAtQXNzZW1ibHlOYW1l
-IFN5c3RlbS5EcmF3aW5nDQoNCnRyYXAgew0KICAgIHRyeSB7DQogICAgICAgIFt2b2lkXVtTeXN0
-ZW0uV2luZG93cy5Gb3Jtcy5NZXNzYWdlQm94XTo6U2hvdygNCiAgICAgICAgICAgICgiJCgkXy5F
-eGNlcHRpb24uTWVzc2FnZSlgcmBuYHJgbiQoJF8uSW52b2NhdGlvbkluZm8uUG9zaXRpb25NZXNz
-YWdlKSIpLA0KICAgICAgICAgICAgJ+u4jOufsOy5mOuCmOyduCDtj6zsnbjtirgg4oCUIOyLpO2W
-iSDsmKTrpZgnLCAnT0snLCAnRXJyb3InKQ0KICAgIH0gY2F0Y2ggeyB9DQogICAgZXhpdCAxDQp9
-DQoNCkFkZC1UeXBlIC1UeXBlRGVmaW5pdGlvbiBAJw0KdXNpbmcgU3lzdGVtOw0KdXNpbmcgU3lz
-dGVtLlRleHQ7DQp1c2luZyBTeXN0ZW0uRGlhZ25vc3RpY3M7DQp1c2luZyBTeXN0ZW0uUnVudGlt
-ZS5JbnRlcm9wU2VydmljZXM7DQoNCnB1YmxpYyBjbGFzcyBCOVdpbg0Kew0KICAgIFtEbGxJbXBv
-cnQoInVzZXIzMi5kbGwiLCBTZXRMYXN0RXJyb3IgPSB0cnVlKV0NCiAgICBwdWJsaWMgc3RhdGlj
-IGV4dGVybiBib29sIFNldFdpbmRvd1BvcyhJbnRQdHIgaFduZCwgSW50UHRyIGFmdGVyLCBpbnQg
-eCwgaW50IHksIGludCBjeCwgaW50IGN5LCB1aW50IGZsYWdzKTsNCg0KICAgIFtEbGxJbXBvcnQo
-InVzZXIzMi5kbGwiKV0NCiAgICBwdWJsaWMgc3RhdGljIGV4dGVybiBib29sIFNob3dXaW5kb3co
-SW50UHRyIGhXbmQsIGludCBjbWQpOw0KDQogICAgW0RsbEltcG9ydCgidXNlcjMyLmRsbCIpXQ0K
-ICAgIHB1YmxpYyBzdGF0aWMgZXh0ZXJuIGJvb2wgSXNXaW5kb3coSW50UHRyIGhXbmQpOw0KDQog
-ICAgW0RsbEltcG9ydCgidXNlcjMyLmRsbCIpXQ0KICAgIHB1YmxpYyBzdGF0aWMgZXh0ZXJuIGJv
-b2wgSXNXaW5kb3dWaXNpYmxlKEludFB0ciBoV25kKTsNCg0KICAgIFtEbGxJbXBvcnQoInVzZXIz
-Mi5kbGwiKV0NCiAgICBwdWJsaWMgc3RhdGljIGV4dGVybiBib29sIElzSWNvbmljKEludFB0ciBo
-V25kKTsNCg0KICAgIFtEbGxJbXBvcnQoInVzZXIzMi5kbGwiKV0NCiAgICBwdWJsaWMgc3RhdGlj
-IGV4dGVybiBib29sIFNldEZvcmVncm91bmRXaW5kb3coSW50UHRyIGhXbmQpOw0KDQogICAgW0Rs
-bEltcG9ydCgidXNlcjMyLmRsbCIpXQ0KICAgIHB1YmxpYyBzdGF0aWMgZXh0ZXJuIEludFB0ciBH
-ZXRGb3JlZ3JvdW5kV2luZG93KCk7DQoNCiAgICBbRGxsSW1wb3J0KCJ1c2VyMzIuZGxsIildDQog
-ICAgcHVibGljIHN0YXRpYyBleHRlcm4gdWludCBHZXRXaW5kb3dUaHJlYWRQcm9jZXNzSWQoSW50
-UHRyIGhXbmQsIG91dCB1aW50IHBpZCk7DQoNCiAgICBbRGxsSW1wb3J0KCJ1c2VyMzIuZGxsIiwg
-Q2hhclNldCA9IENoYXJTZXQuVW5pY29kZSldDQogICAgcHVibGljIHN0YXRpYyBleHRlcm4gaW50
-IEdldFdpbmRvd1RleHQoSW50UHRyIGhXbmQsIFN0cmluZ0J1aWxkZXIgdGV4dCwgaW50IG1heCk7
-DQoNCiAgICBbRGxsSW1wb3J0KCJ1c2VyMzIuZGxsIiwgQ2hhclNldCA9IENoYXJTZXQuVW5pY29k
-ZSldDQogICAgcHVibGljIHN0YXRpYyBleHRlcm4gaW50IEdldFdpbmRvd1RleHRMZW5ndGgoSW50
-UHRyIGhXbmQpOw0KDQogICAgW0RsbEltcG9ydCgidXNlcjMyLmRsbCIpXQ0KICAgIHB1YmxpYyBz
-dGF0aWMgZXh0ZXJuIGJvb2wgRW51bVdpbmRvd3MoRW51bVByb2MgY2IsIEludFB0ciBsUGFyYW0p
-Ow0KDQogICAgW0RsbEltcG9ydCgidXNlcjMyLmRsbCIpXQ0KICAgIHB1YmxpYyBzdGF0aWMgZXh0
-ZXJuIGJvb2wgU2V0UHJvY2Vzc0RQSUF3YXJlKCk7DQoNCiAgICBbRGxsSW1wb3J0KCJ1c2VyMzIu
-ZGxsIildDQogICAgcHVibGljIHN0YXRpYyBleHRlcm4gaW50IEdldFdpbmRvd0xvbmcoSW50UHRy
-IGhXbmQsIGludCBpbmRleCk7DQoNCiAgICBbRGxsSW1wb3J0KCJ1c2VyMzIuZGxsIildDQogICAg
-cHVibGljIHN0YXRpYyBleHRlcm4gaW50IFNldFdpbmRvd0xvbmcoSW50UHRyIGhXbmQsIGludCBp
-bmRleCwgaW50IHZhbHVlKTsNCg0KICAgIHB1YmxpYyBkZWxlZ2F0ZSBib29sIEVudW1Qcm9jKElu
-dFB0ciBoV25kLCBJbnRQdHIgbFBhcmFtKTsNCg0KICAgIHB1YmxpYyBzdGF0aWMgbG9uZyBGaW5k
-V2luZG93QnlUaXRsZXMoc3RyaW5nW10gdGl0bGVzLCBzdHJpbmdbXSBwcm9jcykNCiAgICB7DQog
-ICAgICAgIGxvbmcgZm91bmQgPSAwOw0KICAgICAgICBFbnVtV2luZG93cyhkZWxlZ2F0ZShJbnRQ
-dHIgaCwgSW50UHRyIHApDQogICAgICAgIHsNCiAgICAgICAgICAgIGlmICghSXNXaW5kb3dWaXNp
-YmxlKGgpKSByZXR1cm4gdHJ1ZTsNCiAgICAgICAgICAgIGludCBsZW4gPSBHZXRXaW5kb3dUZXh0
-TGVuZ3RoKGgpOw0KICAgICAgICAgICAgaWYgKGxlbiA8PSAwKSByZXR1cm4gdHJ1ZTsNCiAgICAg
-ICAgICAgIFN0cmluZ0J1aWxkZXIgc2IgPSBuZXcgU3RyaW5nQnVpbGRlcihsZW4gKyAyKTsNCiAg
-ICAgICAgICAgIEdldFdpbmRvd1RleHQoaCwgc2IsIHNiLkNhcGFjaXR5KTsNCiAgICAgICAgICAg
-IHN0cmluZyB0ID0gc2IuVG9TdHJpbmcoKTsNCiAgICAgICAgICAgIGJvb2wgbWF0Y2ggPSBmYWxz
-ZTsNCiAgICAgICAgICAgIGZvciAoaW50IGkgPSAwOyBpIDwgdGl0bGVzLkxlbmd0aDsgaSsrKQ0K
-ICAgICAgICAgICAgew0KICAgICAgICAgICAgICAgIGlmICh0LkluZGV4T2YodGl0bGVzW2ldLCBT
-dHJpbmdDb21wYXJpc29uLk9yZGluYWxJZ25vcmVDYXNlKSA+PSAwKSB7IG1hdGNoID0gdHJ1ZTsg
-YnJlYWs7IH0NCiAgICAgICAgICAgIH0NCiAgICAgICAgICAgIGlmICghbWF0Y2gpIHJldHVybiB0
-cnVlOw0KICAgICAgICAgICAgdWludCBwaWQ7DQogICAgICAgICAgICBHZXRXaW5kb3dUaHJlYWRQ
-cm9jZXNzSWQoaCwgb3V0IHBpZCk7DQogICAgICAgICAgICB0cnkNCiAgICAgICAgICAgIHsNCiAg
-ICAgICAgICAgICAgICBzdHJpbmcgcG4gPSBQcm9jZXNzLkdldFByb2Nlc3NCeUlkKChpbnQpcGlk
-KS5Qcm9jZXNzTmFtZS5Ub0xvd2VySW52YXJpYW50KCk7DQogICAgICAgICAgICAgICAgZm9yIChp
-bnQgaSA9IDA7IGkgPCBwcm9jcy5MZW5ndGg7IGkrKykNCiAgICAgICAgICAgICAgICB7DQogICAg
-ICAgICAgICAgICAgICAgIGlmIChwbiA9PSBwcm9jc1tpXSkgeyBmb3VuZCA9IGguVG9JbnQ2NCgp
-OyByZXR1cm4gZmFsc2U7IH0NCiAgICAgICAgICAgICAgICB9DQogICAgICAgICAgICB9DQogICAg
-ICAgICAgICBjYXRjaCB7IH0NCiAgICAgICAgICAgIHJldHVybiB0cnVlOw0KICAgICAgICB9LCBJ
-bnRQdHIuWmVybyk7DQogICAgICAgIHJldHVybiBmb3VuZDsNCiAgICB9DQp9DQonQA0KDQp0cnkg
-eyBbdm9pZF1bQjlXaW5dOjpTZXRQcm9jZXNzRFBJQXdhcmUoKSB9IGNhdGNoIHsgfQ0KDQojIC0t
-LS0tLS0tLS0g7ZWcIOqwnOunjCDsi6TtlokgLS0tLS0tLS0tLQ0KJHNjcmlwdDptdXRleCA9IE5l
-dy1PYmplY3QgU3lzdGVtLlRocmVhZGluZy5NdXRleCgkZmFsc2UsICdMb2NhbFxCcnVuY2huaW5l
-UG9pbnRzV2lkZ2V0JykNCnRyeSB7DQogICAgaWYgKC1ub3QgJHNjcmlwdDptdXRleC5XYWl0T25l
-KDApKSB7IGV4aXQgfQ0KfSBjYXRjaCB7IH0NCg0KIyAtLS0tLS0tLS0tIOyEpOyglSAtLS0tLS0t
-LS0tDQokVVJMICAgICAgPSAnaHR0cHM6Ly9icnVuY2g5LmtyL3BvaW50cy8/YWRtaW49MSZwb3B1
-cD0xJw0KJEhPTUVfVVJMID0gJ2h0dHBzOi8vYnJ1bmNoOS5rci9wb2ludHMvP2FkbWluPTEnDQok
-V0lOX1cgICAgPSA0MTINCiRXSU5fSCAgICA9IDY2Mg0KDQokc3RhdGVEaXIgICA9IEpvaW4tUGF0
-aCAkZW52OkxPQ0FMQVBQREFUQSAnQnJ1bmNoTmluZVBvaW50cycNCiRzdGF0ZUZpbGUgID0gSm9p
-bi1QYXRoICRzdGF0ZURpciAnYnV0dG9uLXBvcy50eHQnDQokcHJvZmlsZURpciA9IEpvaW4tUGF0
-aCAkc3RhdGVEaXIgJ2Nocm9tZS1wcm9maWxlJw0KdHJ5IHsgaWYgKC1ub3QgKFRlc3QtUGF0aCAt
-TGl0ZXJhbFBhdGggJHN0YXRlRGlyKSkgeyBOZXctSXRlbSAtSXRlbVR5cGUgRGlyZWN0b3J5IC1Q
-YXRoICRzdGF0ZURpciAtRm9yY2UgfCBPdXQtTnVsbCB9IH0gY2F0Y2ggeyB9DQoNCiMgLS0tLS0t
-LS0tLSDsi6TtlontlaAg67iM65287Jqw7KCAIC0tLS0tLS0tLS0NCiRzY3JpcHQ6YnJvd3NlciA9
-ICcnDQokcm9vdHMgPSBAKCRlbnY6UHJvZ3JhbUZpbGVzLCAke2VudjpQcm9ncmFtRmlsZXMoeDg2
-KX0sICRlbnY6TE9DQUxBUFBEQVRBKQ0KJHJlbHMgPSBAKCdHb29nbGVcQ2hyb21lXEFwcGxpY2F0
-aW9uXGNocm9tZS5leGUnLCAnTWljcm9zb2Z0XEVkZ2VcQXBwbGljYXRpb25cbXNlZGdlLmV4ZScp
-DQokY2FuZHMgPSBAKCkNCmZvcmVhY2ggKCRyZWwgaW4gJHJlbHMpIHsNCiAgICBmb3JlYWNoICgk
-cm9vdCBpbiAkcm9vdHMpIHsNCiAgICAgICAgaWYgKCRyb290KSB7ICRjYW5kcyArPSAoSm9pbi1Q
-YXRoICRyb290ICRyZWwpIH0NCiAgICB9DQp9DQpmb3JlYWNoICgkYyBpbiAkY2FuZHMpIHsNCiAg
-ICBpZiAoVGVzdC1QYXRoIC1MaXRlcmFsUGF0aCAkYykgeyAkc2NyaXB0OmJyb3dzZXIgPSAkYzsg
-YnJlYWsgfQ0KfQ0KDQojIC0tLS0tLS0tLS0g7IOB7YOcIC0tLS0tLS0tLS0NCiRzY3JpcHQ6YXBw
-SHduZCAgPSAwDQokc2NyaXB0OmFwcFNob3duID0gJGZhbHNlDQokc2NyaXB0OnBlbmRpbmcgID0g
-JGZhbHNlDQokc2NyaXB0OmtlZXBUb3AgID0gJHRydWUNCiRzY3JpcHQ6ZHJhZyAgICAgPSAkZmFs
-c2UNCiRzY3JpcHQ6bW92ZWQgICAgPSAkZmFsc2UNCiRzY3JpcHQ6c3RhcnRQdCAgPSAkbnVsbA0K
-JHNjcmlwdDpzdGFydExvYyA9ICRudWxsDQokc2NyaXB0OmJ1c3kgICAgID0gJGZhbHNlDQoNCmZ1
-bmN0aW9uIFNldC1Ub3BNb3N0KFtsb25nXSRoKSB7DQogICAgaWYgKCRoIC1lcSAwKSB7IHJldHVy
-biB9DQogICAgW3ZvaWRdW0I5V2luXTo6U2V0V2luZG93UG9zKFtJbnRQdHJdJGgsIFtJbnRQdHJd
-KC0xKSwgMCwgMCwgMCwgMCwgMHgwMDEzKQ0KfQ0KDQpmdW5jdGlvbiBHZXQtQXBwV2luZG93IHsN
-CiAgICBpZiAoJHNjcmlwdDphcHBId25kIC1uZSAwIC1hbmQgW0I5V2luXTo6SXNXaW5kb3coW0lu
-dFB0cl0kc2NyaXB0OmFwcEh3bmQpKSB7IHJldHVybiAkc2NyaXB0OmFwcEh3bmQgfQ0KICAgICRz
-Y3JpcHQ6YXBwSHduZCA9IDANCiAgICAkaCA9IFtCOVdpbl06OkZpbmRXaW5kb3dCeVRpdGxlcyhA
-KCfruIzrn7DsuZjrgpjsnbgg7Y+s7J247Yq4IMK3IFBPUycsICdicnVuY2g5JyksIEAoJ2Nocm9t
-ZScsICdtc2VkZ2UnKSkNCiAgICBpZiAoJGggLW5lIDApIHsgJHNjcmlwdDphcHBId25kID0gJGgg
-fQ0KICAgIHJldHVybiAkc2NyaXB0OmFwcEh3bmQNCn0NCg0KZnVuY3Rpb24gU3RhcnQtQXBwIHsN
-CiAgICBpZiAoLW5vdCAkc2NyaXB0OmJyb3dzZXIpIHsNCiAgICAgICAgW3ZvaWRdW1N5c3RlbS5X
-aW5kb3dzLkZvcm1zLk1lc3NhZ2VCb3hdOjpTaG93KA0KICAgICAgICAgICAgIkNocm9tZSDrmJDr
-ipQgRWRnZeqwgCDtlYTsmpTtlanri4jri6QuYHJgbu2BrOuhrChjaHJvbWUuZ29vZ2xlLmNvbSns
-nYQg7ISk7LmY7ZWcIOuSpCDri6Tsi5wg64iM65+sIOyjvOyEuOyalC4iLA0KICAgICAgICAgICAg
-J+u4jOufsOy5mOuCmOyduCDtj6zsnbjtirgnLCAnT0snLCAnV2FybmluZycpDQogICAgICAgIHJl
-dHVybg0KICAgIH0NCiAgICAkd2EgPSBbU3lzdGVtLldpbmRvd3MuRm9ybXMuU2NyZWVuXTo6UHJp
-bWFyeVNjcmVlbi5Xb3JraW5nQXJlYQ0KICAgICMg7ZSM66Gc7YyFIOuyhO2KvCjsmKTrpbjsqr0g
-ODZweCkg7JiG7JeQIOywveydhCDrtpnsnbjri6Qg4oCUIOuyhO2KvOydtCDtgqTtjKjrk5zrpbwg
-6rCA66as7KeAIOyViuuPhOuhnQ0KICAgICR4ID0gW01hdGhdOjpNYXgoMCwgJHdhLlJpZ2h0IC0g
-JFdJTl9XIC0gMTAwKQ0KICAgICR5ID0gW01hdGhdOjpNYXgoMCwgJHdhLlRvcCArIDMwKQ0KICAg
-ICRxID0gW2NoYXJdMzQNCiAgICAkYXJnTGluZSA9ICctLWFwcD0nICsgJHEgKyAkVVJMICsgJHEg
-Kw0KICAgICAgICAgICAgICAgJyAtLXdpbmRvdy1zaXplPScgKyAkV0lOX1cgKyAnLCcgKyAkV0lO
-X0ggKw0KICAgICAgICAgICAgICAgJyAtLXdpbmRvdy1wb3NpdGlvbj0nICsgJHggKyAnLCcgKyAk
-eSArDQogICAgICAgICAgICAgICAnIC0tdXNlci1kYXRhLWRpcj0nICsgJHEgKyAkcHJvZmlsZURp
-ciArICRxICsNCiAgICAgICAgICAgICAgICcgLS1uby1maXJzdC1ydW4gLS1uby1kZWZhdWx0LWJy
-b3dzZXItY2hlY2sgLS1kaXNhYmxlLXN5bmMgLS1kaXNhYmxlLWZlYXR1cmVzPVRyYW5zbGF0ZScN
-CiAgICB0cnkgew0KICAgICAgICBTdGFydC1Qcm9jZXNzIC1GaWxlUGF0aCAkc2NyaXB0OmJyb3dz
-ZXIgLUFyZ3VtZW50TGlzdCAkYXJnTGluZSB8IE91dC1OdWxsDQogICAgfSBjYXRjaCB7DQogICAg
-ICAgIFt2b2lkXVtTeXN0ZW0uV2luZG93cy5Gb3Jtcy5NZXNzYWdlQm94XTo6U2hvdygi67iM6528
-7Jqw7KCA66W8IOyXtOyngCDrqrvtlojsirXri4jri6QuYHJgbiIgKyAkXy5FeGNlcHRpb24uTWVz
-c2FnZSwNCiAgICAgICAgICAgICfruIzrn7DsuZjrgpjsnbgg7Y+s7J247Yq4JywgJ09LJywgJ0Vy
-cm9yJykNCiAgICAgICAgcmV0dXJuDQogICAgfQ0KICAgICRzY3JpcHQ6cGVuZGluZyA9ICR0cnVl
-DQogICAgJHNjcmlwdDphcHBTaG93biA9ICR0cnVlDQp9DQoNCmZ1bmN0aW9uIFNob3ctQXBwIHsN
-CiAgICAkaCA9IEdldC1BcHBXaW5kb3cNCiAgICBpZiAoJGggLWVxIDApIHsgU3RhcnQtQXBwOyBy
-ZXR1cm4gfQ0KICAgIGlmIChbQjlXaW5dOjpJc0ljb25pYyhbSW50UHRyXSRoKSkgew0KICAgICAg
-ICBbdm9pZF1bQjlXaW5dOjpTaG93V2luZG93KFtJbnRQdHJdJGgsIDkpDQogICAgfSBlbHNlIHsN
-CiAgICAgICAgW3ZvaWRdW0I5V2luXTo6U2hvd1dpbmRvdyhbSW50UHRyXSRoLCA1KQ0KICAgIH0N
-CiAgICBTZXQtVG9wTW9zdCAkaA0KICAgIFt2b2lkXVtCOVdpbl06OlNldEZvcmVncm91bmRXaW5k
-b3coW0ludFB0cl0kaCkNCiAgICAkc2NyaXB0OmFwcFNob3duID0gJHRydWUNCn0NCg0KZnVuY3Rp
-b24gVG9nZ2xlLUFwcCB7DQogICAgaWYgKCRzY3JpcHQ6YnVzeSkgeyByZXR1cm4gfQ0KICAgICRz
-Y3JpcHQ6YnVzeSA9ICR0cnVlDQogICAgdHJ5IHsNCiAgICAgICAgJGggPSBHZXQtQXBwV2luZG93
-DQogICAgICAgIGlmICgkaCAtZXEgMCkgeyBTdGFydC1BcHA7IHJldHVybiB9DQogICAgICAgIGlm
-ICgkc2NyaXB0OmFwcFNob3duIC1hbmQgW0I5V2luXTo6SXNXaW5kb3dWaXNpYmxlKFtJbnRQdHJd
-JGgpKSB7DQogICAgICAgICAgICBbdm9pZF1bQjlXaW5dOjpTaG93V2luZG93KFtJbnRQdHJdJGgs
-IDApICAgIyBTV19ISURFIOKAlCBLUE9TIOychOyXkOyEnCDsoJHquLANCiAgICAgICAgICAgICRz
-Y3JpcHQ6YXBwU2hvd24gPSAkZmFsc2UNCiAgICAgICAgfSBlbHNlIHsNCiAgICAgICAgICAgIFNo
-b3ctQXBwDQogICAgICAgIH0NCiAgICB9IGZpbmFsbHkgew0KICAgICAgICAkc2NyaXB0OmJ1c3kg
-PSAkZmFsc2UNCiAgICB9DQp9DQoNCiMgLS0tLS0tLS0tLSDrsoTtirwg7JyE7LmYIOyggOyepS/r
-s7Xsm5AgLS0tLS0tLS0tLQ0KZnVuY3Rpb24gU2F2ZS1Qb3Mgew0KICAgIHRyeSB7DQogICAgICAg
-IFtJTy5GaWxlXTo6V3JpdGVBbGxUZXh0KCRzdGF0ZUZpbGUsICgnezB9LHsxfScgLWYgJGZvcm0u
-TGVmdCwgJGZvcm0uVG9wKSkNCiAgICB9IGNhdGNoIHsgfQ0KfQ0KDQpmdW5jdGlvbiBMb2FkLVBv
-cyB7DQogICAgdHJ5IHsNCiAgICAgICAgaWYgKFRlc3QtUGF0aCAtTGl0ZXJhbFBhdGggJHN0YXRl
-RmlsZSkgew0KICAgICAgICAgICAgJHYgPSAoW0lPLkZpbGVdOjpSZWFkQWxsVGV4dCgkc3RhdGVG
-aWxlKSkuVHJpbSgpIC1zcGxpdCAnLCcNCiAgICAgICAgICAgIGlmICgkdi5MZW5ndGggLWdlIDIp
-IHsNCiAgICAgICAgICAgICAgICAkbHggPSAwDQogICAgICAgICAgICAgICAgJGx5ID0gMA0KICAg
-ICAgICAgICAgICAgIGlmIChbaW50XTo6VHJ5UGFyc2UoJHZbMF0sIFtyZWZdJGx4KSAtYW5kIFtp
-bnRdOjpUcnlQYXJzZSgkdlsxXSwgW3JlZl0kbHkpKSB7DQogICAgICAgICAgICAgICAgICAgIHJl
-dHVybiAoTmV3LU9iamVjdCBTeXN0ZW0uRHJhd2luZy5Qb2ludCgkbHgsICRseSkpDQogICAgICAg
-ICAgICAgICAgfQ0KICAgICAgICAgICAgfQ0KICAgICAgICB9DQogICAgfSBjYXRjaCB7IH0NCiAg
-ICByZXR1cm4gJG51bGwNCn0NCg0KIyAtLS0tLS0tLS0tIO2UjOuhnO2MhSDrsoTtirwgLS0tLS0t
-LS0tLQ0KJGZvcm0gPSBOZXctT2JqZWN0IFN5c3RlbS5XaW5kb3dzLkZvcm1zLkZvcm0NCiRmb3Jt
-LkZvcm1Cb3JkZXJTdHlsZSA9IFtTeXN0ZW0uV2luZG93cy5Gb3Jtcy5Gb3JtQm9yZGVyU3R5bGVd
-OjpOb25lDQokZm9ybS5TdGFydFBvc2l0aW9uICAgPSBbU3lzdGVtLldpbmRvd3MuRm9ybXMuRm9y
-bVN0YXJ0UG9zaXRpb25dOjpNYW51YWwNCiRmb3JtLlNob3dJblRhc2tiYXIgICA9ICRmYWxzZQ0K
-JGZvcm0uVG9wTW9zdCAgICAgICAgID0gJHRydWUNCiRmb3JtLlRleHQgICAgICAgICAgICA9ICfr
-uIzrn7DsuZjrgpjsnbgg7Y+s7J247Yq4Jw0KJGZvcm0uQmFja0NvbG9yICAgICAgID0gW1N5c3Rl
-bS5EcmF3aW5nLkNvbG9yXTo6RnJvbUFyZ2IoMzUsIDkzLCAxMDcpICAgIyAjMjM1ZDZiDQokZm9y
-bS5TaXplICAgICAgICAgICAgPSBOZXctT2JqZWN0IFN5c3RlbS5EcmF3aW5nLlNpemUoODYsIDg2
-KQ0KJGZvcm0uQ3Vyc29yICAgICAgICAgID0gW1N5c3RlbS5XaW5kb3dzLkZvcm1zLkN1cnNvcnNd
-OjpIYW5kDQoNCiMgQWx0K1RhYiDrqqnroZ3sl5Ag64KY7Jik7KeAIOyViuqyjCAo64+E6rWsIOyw
-vSkNCiRmb3JtLkFkZF9IYW5kbGVDcmVhdGVkKHsNCiAgICB0cnkgew0KICAgICAgICAkZXggPSBb
-QjlXaW5dOjpHZXRXaW5kb3dMb25nKCRmb3JtLkhhbmRsZSwgLTIwKQ0KICAgICAgICBbdm9pZF1b
-QjlXaW5dOjpTZXRXaW5kb3dMb25nKCRmb3JtLkhhbmRsZSwgLTIwLCAoJGV4IC1ib3IgMHg4MCkp
-DQogICAgfSBjYXRjaCB7IH0NCn0pDQoNCiR0aXAgPSBOZXctT2JqZWN0IFN5c3RlbS5XaW5kb3dz
-LkZvcm1zLlRvb2xUaXANCiR0aXAuU2V0VG9vbFRpcCgkZm9ybSwgJ+uIhOultOuptCDsoIHrpr0g
-7LC97J20IOyXtOumveuLiOuLpCAvIOygke2emeuLiOuLpC4g7Jqw7YG066atID0g66mU64m0KOyi
-heujjCknKQ0KDQojIOuqqOyEnOumrCDrkaXquIDqsowNCiRwYXRoID0gTmV3LU9iamVjdCBTeXN0
-ZW0uRHJhd2luZy5EcmF3aW5nMkQuR3JhcGhpY3NQYXRoDQokZCA9IDIwDQokcGF0aC5BZGRBcmMo
-MCwgMCwgJGQsICRkLCAxODAsIDkwKQ0KJHBhdGguQWRkQXJjKCgkZm9ybS5XaWR0aCAtICRkKSwg
-MCwgJGQsICRkLCAyNzAsIDkwKQ0KJHBhdGguQWRkQXJjKCgkZm9ybS5XaWR0aCAtICRkKSwgKCRm
-b3JtLkhlaWdodCAtICRkKSwgJGQsICRkLCAwLCA5MCkNCiRwYXRoLkFkZEFyYygwLCAoJGZvcm0u
-SGVpZ2h0IC0gJGQpLCAkZCwgJGQsIDkwLCA5MCkNCiRwYXRoLkNsb3NlRmlndXJlKCkNCiRmb3Jt
-LlJlZ2lvbiA9IE5ldy1PYmplY3QgU3lzdGVtLkRyYXdpbmcuUmVnaW9uKCRwYXRoKQ0KDQokZm9y
-bS5BZGRfUGFpbnQoew0KICAgIHBhcmFtKCRzLCAkZSkNCiAgICAkZyA9ICRlLkdyYXBoaWNzDQog
-ICAgJGcuU21vb3RoaW5nTW9kZSA9IFtTeXN0ZW0uRHJhd2luZy5EcmF3aW5nMkQuU21vb3RoaW5n
-TW9kZV06OkFudGlBbGlhcw0KICAgICRnLlRleHRSZW5kZXJpbmdIaW50ID0gW1N5c3RlbS5EcmF3
-aW5nLlRleHQuVGV4dFJlbmRlcmluZ0hpbnRdOjpBbnRpQWxpYXMNCiAgICAkZk51bSAgPSBOZXct
-T2JqZWN0IFN5c3RlbS5EcmF3aW5nLkZvbnQoJ1NlZ29lIFVJJywgMjIsIFtTeXN0ZW0uRHJhd2lu
-Zy5Gb250U3R5bGVdOjpCb2xkLCBbU3lzdGVtLkRyYXdpbmcuR3JhcGhpY3NVbml0XTo6UGl4ZWwp
-DQogICAgJGZXb3JkID0gTmV3LU9iamVjdCBTeXN0ZW0uRHJhd2luZy5Gb250KCdTZWdvZSBVSScs
-IDEwLCBbU3lzdGVtLkRyYXdpbmcuRm9udFN0eWxlXTo6Qm9sZCwgW1N5c3RlbS5EcmF3aW5nLkdy
-YXBoaWNzVW5pdF06OlBpeGVsKQ0KICAgICR3aGl0ZSA9IE5ldy1PYmplY3QgU3lzdGVtLkRyYXdp
-bmcuU29saWRCcnVzaChbU3lzdGVtLkRyYXdpbmcuQ29sb3JdOjpXaGl0ZSkNCiAgICAkc29mdCAg
-PSBOZXctT2JqZWN0IFN5c3RlbS5EcmF3aW5nLlNvbGlkQnJ1c2goW1N5c3RlbS5EcmF3aW5nLkNv
-bG9yXTo6RnJvbUFyZ2IoMTk1LCAyMjYsIDI0MCwgMjM2KSkNCiAgICAkZm10ICAgPSBOZXctT2Jq
-ZWN0IFN5c3RlbS5EcmF3aW5nLlN0cmluZ0Zvcm1hdA0KICAgICRmbXQuQWxpZ25tZW50ID0gW1N5
-c3RlbS5EcmF3aW5nLlN0cmluZ0FsaWdubWVudF06OkNlbnRlcg0KICAgICRyZWN0MSA9IE5ldy1P
-YmplY3QgU3lzdGVtLkRyYXdpbmcuUmVjdGFuZ2xlRigwLCAxMCwgJGZvcm0uV2lkdGgsIDQwKQ0K
-ICAgICRyZWN0MiA9IE5ldy1PYmplY3QgU3lzdGVtLkRyYXdpbmcuUmVjdGFuZ2xlRigwLCA1Miwg
-JGZvcm0uV2lkdGgsIDIwKQ0KICAgICRnLkRyYXdTdHJpbmcoJzknLCAkZk51bSwgJHdoaXRlLCAk
-cmVjdDEsICRmbXQpDQogICAgJGcuRHJhd1N0cmluZygnUE9JTlQnLCAkZldvcmQsICRzb2Z0LCAk
-cmVjdDIsICRmbXQpDQogICAgJGZOdW0uRGlzcG9zZSgpOyAkZldvcmQuRGlzcG9zZSgpOyAkd2hp
-dGUuRGlzcG9zZSgpOyAkc29mdC5EaXNwb3NlKCk7ICRmbXQuRGlzcG9zZSgpDQp9KQ0KDQokZm9y
-bS5BZGRfTW91c2VEb3duKHsNCiAgICBwYXJhbSgkcywgJGUpDQogICAgaWYgKCRlLkJ1dHRvbiAt
-ZXEgW1N5c3RlbS5XaW5kb3dzLkZvcm1zLk1vdXNlQnV0dG9uc106OkxlZnQpIHsNCiAgICAgICAg
-JHNjcmlwdDpkcmFnID0gJHRydWUNCiAgICAgICAgJHNjcmlwdDptb3ZlZCA9ICRmYWxzZQ0KICAg
-ICAgICAkc2NyaXB0OnN0YXJ0UHQgPSBbU3lzdGVtLldpbmRvd3MuRm9ybXMuQ3Vyc29yXTo6UG9z
-aXRpb24NCiAgICAgICAgJHNjcmlwdDpzdGFydExvYyA9ICRmb3JtLkxvY2F0aW9uDQogICAgfQ0K
-fSkNCg0KJGZvcm0uQWRkX01vdXNlTW92ZSh7DQogICAgcGFyYW0oJHMsICRlKQ0KICAgIGlmICgt
-bm90ICRzY3JpcHQ6ZHJhZykgeyByZXR1cm4gfQ0KICAgICRwID0gW1N5c3RlbS5XaW5kb3dzLkZv
-cm1zLkN1cnNvcl06OlBvc2l0aW9uDQogICAgJGR4ID0gJHAuWCAtICRzY3JpcHQ6c3RhcnRQdC5Y
-DQogICAgJGR5ID0gJHAuWSAtICRzY3JpcHQ6c3RhcnRQdC5ZDQogICAgaWYgKFtNYXRoXTo6QWJz
-KCRkeCkgLWd0IDMgLW9yIFtNYXRoXTo6QWJzKCRkeSkgLWd0IDMpIHsgJHNjcmlwdDptb3ZlZCA9
-ICR0cnVlIH0NCiAgICBpZiAoJHNjcmlwdDptb3ZlZCkgew0KICAgICAgICAkZm9ybS5Mb2NhdGlv
-biA9IE5ldy1PYmplY3QgU3lzdGVtLkRyYXdpbmcuUG9pbnQoKCRzY3JpcHQ6c3RhcnRMb2MuWCAr
-ICRkeCksICgkc2NyaXB0OnN0YXJ0TG9jLlkgKyAkZHkpKQ0KICAgIH0NCn0pDQoNCiRmb3JtLkFk
-ZF9Nb3VzZVVwKHsNCiAgICBwYXJhbSgkcywgJGUpDQogICAgaWYgKCRlLkJ1dHRvbiAtZXEgW1N5
-c3RlbS5XaW5kb3dzLkZvcm1zLk1vdXNlQnV0dG9uc106OkxlZnQpIHsNCiAgICAgICAgJHdhc0Ry
-YWcgPSAkc2NyaXB0Om1vdmVkDQogICAgICAgICRzY3JpcHQ6ZHJhZyA9ICRmYWxzZQ0KICAgICAg
-ICBpZiAoJHdhc0RyYWcpIHsgU2F2ZS1Qb3MgfSBlbHNlIHsgVG9nZ2xlLUFwcCB9DQogICAgfQ0K
-fSkNCg0KIyAtLS0tLS0tLS0tIOyasO2BtOumrSDrqZTribQgLS0tLS0tLS0tLQ0KJG1lbnUgPSBO
-ZXctT2JqZWN0IFN5c3RlbS5XaW5kb3dzLkZvcm1zLkNvbnRleHRNZW51U3RyaXANCiRtaVRvZ2ds
-ZSA9IE5ldy1PYmplY3QgU3lzdGVtLldpbmRvd3MuRm9ybXMuVG9vbFN0cmlwTWVudUl0ZW0oJ+yg
-geumvSDssL0g7Je06riwIC8g7KCR6riwJykNCiRtaVRvZ2dsZS5BZGRfQ2xpY2soeyBUb2dnbGUt
-QXBwIH0pDQpbdm9pZF0kbWVudS5JdGVtcy5BZGQoJG1pVG9nZ2xlKQ0KDQokbWlUb3AgPSBOZXct
-T2JqZWN0IFN5c3RlbS5XaW5kb3dzLkZvcm1zLlRvb2xTdHJpcE1lbnVJdGVtKCftla3sg4Eg7JyE
-7JeQIOqzoOyglScpDQokbWlUb3AuQ2hlY2tPbkNsaWNrID0gJHRydWUNCiRtaVRvcC5DaGVja2Vk
-ID0gJHRydWUNCiRtaVRvcC5BZGRfQ2xpY2soeyAkc2NyaXB0OmtlZXBUb3AgPSAkbWlUb3AuQ2hl
-Y2tlZDsgJGZvcm0uVG9wTW9zdCA9ICRtaVRvcC5DaGVja2VkIH0pDQpbdm9pZF0kbWVudS5JdGVt
-cy5BZGQoJG1pVG9wKQ0KDQokbWlIb21lID0gTmV3LU9iamVjdCBTeXN0ZW0uV2luZG93cy5Gb3Jt
-cy5Ub29sU3RyaXBNZW51SXRlbSgn6rSA66as7J6QIOyghOyytCDtmZTrqbQg7Je06riwJykNCiRt
-aUhvbWUuQWRkX0NsaWNrKHsgU3RhcnQtUHJvY2VzcyAkSE9NRV9VUkwgfCBPdXQtTnVsbCB9KQ0K
-W3ZvaWRdJG1lbnUuSXRlbXMuQWRkKCRtaUhvbWUpDQoNCiRtaVJlc2V0ID0gTmV3LU9iamVjdCBT
-eXN0ZW0uV2luZG93cy5Gb3Jtcy5Ub29sU3RyaXBNZW51SXRlbSgn67KE7Yq8IOychOy5mCDsspjs
-nYzsnLzroZwnKQ0KJG1pUmVzZXQuQWRkX0NsaWNrKHsNCiAgICAkd2EgPSBbU3lzdGVtLldpbmRv
-d3MuRm9ybXMuU2NyZWVuXTo6UHJpbWFyeVNjcmVlbi5Xb3JraW5nQXJlYQ0KICAgICRmb3JtLkxl
-ZnQgPSAkd2EuUmlnaHQgLSAkZm9ybS5XaWR0aCAtIDEyDQogICAgJGZvcm0uVG9wID0gW2ludF0o
-JHdhLlRvcCArICgkd2EuSGVpZ2h0ICogMC4zMikpDQogICAgU2F2ZS1Qb3MNCn0pDQpbdm9pZF0k
-bWVudS5JdGVtcy5BZGQoJG1pUmVzZXQpDQoNClt2b2lkXSRtZW51Lkl0ZW1zLkFkZCgoTmV3LU9i
-amVjdCBTeXN0ZW0uV2luZG93cy5Gb3Jtcy5Ub29sU3RyaXBTZXBhcmF0b3IpKQ0KDQokbWlFeGl0
-ID0gTmV3LU9iamVjdCBTeXN0ZW0uV2luZG93cy5Gb3Jtcy5Ub29sU3RyaXBNZW51SXRlbSgn7KKF
-66OMJykNCiRtaUV4aXQuQWRkX0NsaWNrKHsgJGZvcm0uQ2xvc2UoKSB9KQ0KW3ZvaWRdJG1lbnUu
-SXRlbXMuQWRkKCRtaUV4aXQpDQoNCiRmb3JtLkNvbnRleHRNZW51U3RyaXAgPSAkbWVudQ0KDQoj
-IC0tLS0tLS0tLS0g7JyE7LmYIOyeoeq4sCAtLS0tLS0tLS0tDQokc2NyID0gW1N5c3RlbS5XaW5k
-b3dzLkZvcm1zLlNjcmVlbl06OlByaW1hcnlTY3JlZW4uV29ya2luZ0FyZWENCiRwb3MgPSBMb2Fk
-LVBvcw0KaWYgKCRwb3MgLWVxICRudWxsKSB7DQogICAgJHBvcyA9IE5ldy1PYmplY3QgU3lzdGVt
-LkRyYXdpbmcuUG9pbnQoKCRzY3IuUmlnaHQgLSAkZm9ybS5XaWR0aCAtIDEyKSwgW2ludF0oJHNj
-ci5Ub3AgKyAoJHNjci5IZWlnaHQgKiAwLjMyKSkpDQp9DQppZiAoJHBvcy5YIC1sdCAkc2NyLkxl
-ZnQpIHsgJHBvcy5YID0gJHNjci5MZWZ0IH0NCmlmICgkcG9zLlkgLWx0ICRzY3IuVG9wKSB7ICRw
-b3MuWSA9ICRzY3IuVG9wIH0NCmlmICgkcG9zLlggLWd0ICgkc2NyLlJpZ2h0IC0gNDApKSB7ICRw
-b3MuWCA9ICRzY3IuUmlnaHQgLSAkZm9ybS5XaWR0aCAtIDEyIH0NCmlmICgkcG9zLlkgLWd0ICgk
-c2NyLkJvdHRvbSAtIDQwKSkgeyAkcG9zLlkgPSAkc2NyLkJvdHRvbSAtICRmb3JtLkhlaWdodCAt
-IDEyIH0NCiRmb3JtLkxvY2F0aW9uID0gJHBvcw0KDQojIC0tLS0tLS0tLS0g7ZWt7IOBIOychCDs
-nKDsp4AgKDEuNey0iOuniOuLpCkgLS0tLS0tLS0tLQ0KJHRpbWVyID0gTmV3LU9iamVjdCBTeXN0
-ZW0uV2luZG93cy5Gb3Jtcy5UaW1lcg0KJHRpbWVyLkludGVydmFsID0gMTUwMA0KJHRpbWVyLkFk
-ZF9UaWNrKHsNCiAgICBpZiAoJHNjcmlwdDpwZW5kaW5nKSB7DQogICAgICAgICRocCA9IEdldC1B
-cHBXaW5kb3cNCiAgICAgICAgaWYgKCRocCAtbmUgMCkgew0KICAgICAgICAgICAgU2V0LVRvcE1v
-c3QgJGhwDQogICAgICAgICAgICBbdm9pZF1bQjlXaW5dOjpTZXRGb3JlZ3JvdW5kV2luZG93KFtJ
-bnRQdHJdJGhwKQ0KICAgICAgICAgICAgJHNjcmlwdDpwZW5kaW5nID0gJGZhbHNlDQogICAgICAg
-IH0NCiAgICB9DQogICAgaWYgKC1ub3QgJHNjcmlwdDprZWVwVG9wKSB7IHJldHVybiB9DQogICAg
-aWYgKCRzY3JpcHQ6YXBwU2hvd24pIHsNCiAgICAgICAgJGggPSBHZXQtQXBwV2luZG93DQogICAg
-ICAgIGlmICgkaCAtbmUgMCAtYW5kIFtCOVdpbl06OklzV2luZG93VmlzaWJsZShbSW50UHRyXSRo
-KSkgeyBTZXQtVG9wTW9zdCAkaCB9DQogICAgfQ0KICAgIGlmICgkZm9ybS5Ub3BNb3N0IC1lcSAk
-ZmFsc2UpIHsgJGZvcm0uVG9wTW9zdCA9ICR0cnVlIH0NCiAgICBTZXQtVG9wTW9zdCAoJGZvcm0u
-SGFuZGxlLlRvSW50NjQoKSkNCn0pDQokdGltZXIuU3RhcnQoKQ0KDQokZm9ybS5BZGRfU2hvd24o
-ew0KICAgICMg7LKY7J2MIOy8pCDrlYwg7KCB66a9IOywveydhCDtlajqu5gg7Je07Ja0IOuRlOuL
-pCAo7J2066+4IOyXtOugpCDsnojsnLzrqbQg6re464yA66GcIOuRlOuLpCkNCiAgICAkaCA9IEdl
-dC1BcHBXaW5kb3cNCiAgICBpZiAoJGggLWVxIDApIHsgU3RhcnQtQXBwIH0gZWxzZSB7ICRzY3Jp
-cHQ6YXBwU2hvd24gPSAkdHJ1ZTsgU2hvdy1BcHAgfQ0KfSkNCg0KJGZvcm0uQWRkX0Zvcm1DbG9z
-ZWQoew0KICAgICR0aW1lci5TdG9wKCkNCiAgICB0cnkgeyBbdm9pZF0kc2NyaXB0Om11dGV4LlJl
-bGVhc2VNdXRleCgpIH0gY2F0Y2ggeyB9DQp9KQ0KDQpbU3lzdGVtLldpbmRvd3MuRm9ybXMuQXBw
-bGljYXRpb25dOjpSdW4oJGZvcm0pDQo=
-###B9BASE64END###
+
+:nodir
+echo.
+echo  Could not create the folder: "%DIR%"
+echo  Please check that this Windows account can write to it.
+pause
+exit /b 1
+
+:nocopy
+echo.
+echo  Could not copy this file to the TEMP folder.
+echo  Please save this .bat on the Desktop and run it again.
+pause
+exit /b 1
+
+:nosrc
+echo.
+echo  The embedded widget program could not be read from this file.
+echo  Please download the .bat again from https://brunch9.kr/points/
+del /f /q "%CS%" >nul 2>&1
+pause
+exit /b 1
+
+:nocsc
+echo.
+echo  .NET Framework 4.0 or later was not found on this PC.
+echo  Install it from https://dotnet.microsoft.com/download/dotnet-framework
+echo  and run this file again.
+pause
+exit /b 1
+
+:cfail
+echo.
+echo  The widget program could not be compiled.
+echo  Log file: "%LOG%"
+echo.
+type "%LOG%"
+echo.
+start "" notepad "%LOG%"
+pause
+exit /b 1
+:::B9CS_SOURCE_START
+// =====================================================================
+//  Brunchnine Points - POS floating launcher (build 20261211.1)
+//  A small 9 / POINT button that floats above the POS screen; pressing it
+//  opens (or tucks away) the points window brunch9.kr/points/?admin=1&popup=1.
+//  Pure C# 4/5, WinForms + user32 P/Invoke. Compiled by the Windows built-in
+//  csc.exe as a /target:winexe program: no script host, no encoded payload,
+//  no admin rights and no installer are involved.
+//  This file is pure ASCII - every Korean string is written as \uXXXX.
+// =====================================================================
+using System;
+using System.Diagnostics;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.IO;
+using System.Runtime.InteropServices;
+using System.Text;
+using System.Threading;
+using System.Windows.Forms;
+
+namespace BrunchninePoints
+{
+    internal static class Win32
+    {
+        public const int HwndTopmost = -1;
+        public const int SwpNosize = 0x0001;
+        public const int SwpNomove = 0x0002;
+        public const int SwpNoactivate = 0x0010;
+        public const int GwlExstyle = -20;
+        public const int WsExToolwindow = 0x00000080;
+        public const int SwHide = 0;
+        public const int SwShow = 5;
+        public const int SwRestore = 9;
+
+        public delegate bool EnumProc(IntPtr hWnd, IntPtr lParam);
+
+        [DllImport("user32.dll", SetLastError = true)]
+        public static extern bool SetWindowPos(IntPtr hWnd, IntPtr after, int x, int y, int cx, int cy, int flags);
+
+        [DllImport("user32.dll")]
+        public static extern bool ShowWindow(IntPtr hWnd, int cmd);
+
+        [DllImport("user32.dll")]
+        public static extern bool IsWindow(IntPtr hWnd);
+
+        [DllImport("user32.dll")]
+        public static extern bool IsWindowVisible(IntPtr hWnd);
+
+        [DllImport("user32.dll")]
+        public static extern bool IsIconic(IntPtr hWnd);
+
+        [DllImport("user32.dll")]
+        public static extern bool SetForegroundWindow(IntPtr hWnd);
+
+        [DllImport("user32.dll")]
+        public static extern IntPtr GetForegroundWindow();
+
+        [DllImport("user32.dll")]
+        public static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint pid);
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        public static extern int GetWindowText(IntPtr hWnd, StringBuilder text, int max);
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        public static extern int GetWindowTextLength(IntPtr hWnd);
+
+        [DllImport("user32.dll")]
+        public static extern bool EnumWindows(EnumProc cb, IntPtr lParam);
+
+        [DllImport("user32.dll")]
+        public static extern bool SetProcessDPIAware();
+
+        [DllImport("user32.dll")]
+        public static extern int GetWindowLong(IntPtr hWnd, int index);
+
+        [DllImport("user32.dll")]
+        public static extern int SetWindowLong(IntPtr hWnd, int index, int value);
+
+        // Bring a window to the top without moving, resizing or activating it.
+        public static void KeepOnTop(IntPtr h)
+        {
+            if (h == IntPtr.Zero)
+            {
+                return;
+            }
+            SetWindowPos(h, new IntPtr(HwndTopmost), 0, 0, 0, 0, SwpNosize | SwpNomove | SwpNoactivate);
+        }
+
+        // First visible window of chrome/msedge whose title contains one of the titles.
+        public static IntPtr FindWindow(string[] titles, string[] procs)
+        {
+            IntPtr found = IntPtr.Zero;
+            EnumWindows(delegate(IntPtr h, IntPtr param)
+            {
+                if (found != IntPtr.Zero)
+                {
+                    return false;
+                }
+                if (!IsWindowVisible(h))
+                {
+                    return true;
+                }
+                int len = GetWindowTextLength(h);
+                if (len <= 0)
+                {
+                    return true;
+                }
+                StringBuilder sb = new StringBuilder(len + 2);
+                GetWindowText(h, sb, sb.Capacity);
+                string t = sb.ToString();
+                bool match = false;
+                for (int i = 0; i < titles.Length; i++)
+                {
+                    if (t.IndexOf(titles[i], StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        match = true;
+                        break;
+                    }
+                }
+                if (!match)
+                {
+                    return true;
+                }
+                uint pid;
+                GetWindowThreadProcessId(h, out pid);
+                try
+                {
+                    string pn = Process.GetProcessById((int)pid).ProcessName.ToLowerInvariant();
+                    for (int i = 0; i < procs.Length; i++)
+                    {
+                        if (pn == procs[i])
+                        {
+                            found = h;
+                            return false;
+                        }
+                    }
+                }
+                catch (Exception)
+                {
+                }
+                return true;
+            }, IntPtr.Zero);
+            return found;
+        }
+    }
+
+    internal sealed class Widget : Form
+    {
+        private const string Url = "https://brunch9.kr/points/?admin=1&popup=1";
+        private const string HomeUrl = "https://brunch9.kr/points/?admin=1";
+        private const int WinW = 412;
+        private const int WinH = 662;
+        private const int ButtonSize = 86;
+        private const string Caption = "\uBE0C\uB7F0\uCE58\uB098\uC778 \uD3EC\uC778\uD2B8";
+
+        private readonly string stateDir;
+        private readonly string stateFile;
+        private readonly string profileDir;
+        private readonly string browser;
+        private readonly ToolTip tip;
+        private readonly ContextMenuStrip menu;
+        private ToolStripMenuItem miTop;
+        private System.Windows.Forms.Timer ticker;
+
+        private IntPtr appHwnd = IntPtr.Zero;
+        private bool appShown = false;
+        private bool pending = false;
+        private bool keepTop = true;
+        private bool dragging = false;
+        private bool moved = false;
+        private bool busy = false;
+        private Point startPt = Point.Empty;
+        private Point startLoc = Point.Empty;
+
+        public Widget()
+        {
+            stateDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "BrunchNinePoints");
+            stateFile = Path.Combine(stateDir, "button-pos.txt");
+            profileDir = Path.Combine(stateDir, "chrome-profile");
+            browser = FindBrowser();
+            try
+            {
+                if (!Directory.Exists(stateDir))
+                {
+                    Directory.CreateDirectory(stateDir);
+                }
+            }
+            catch (Exception)
+            {
+            }
+
+            // ---- the floating button itself ----
+            Text = Caption;
+            FormBorderStyle = FormBorderStyle.None;
+            StartPosition = FormStartPosition.Manual;
+            ShowInTaskbar = false;
+            TopMost = true;
+            BackColor = Color.FromArgb(35, 93, 107);
+            Size = new Size(ButtonSize, ButtonSize);
+            Cursor = Cursors.Hand;
+            DoubleBuffered = true;
+
+            using (GraphicsPath path = RoundedRect(new Rectangle(0, 0, ButtonSize, ButtonSize), 20))
+            {
+                Region old = this.Region;
+                this.Region = new Region(path);
+                if (old != null)
+                {
+                    old.Dispose();
+                }
+            }
+
+            tip = new ToolTip();
+            tip.SetToolTip(this, "\uB204\uB974\uBA74 \uC801\uB9BD \uCC3D\uC774 \uC5F4\uB9BD\uB2C8\uB2E4 / \uC811\uD799\uB2C8\uB2E4.\r\n\uC6B0\uD074\uB9AD = \uBA54\uB274(\uC885\uB8CC)");
+
+            // ---- right click menu ----
+            menu = new ContextMenuStrip();
+
+            ToolStripMenuItem miToggle = new ToolStripMenuItem("\uC801\uB9BD \uCC3D \uC5F4\uAE30 / \uC811\uAE30");
+            miToggle.Click += delegate { ToggleApp(); };
+            menu.Items.Add(miToggle);
+
+            miTop = new ToolStripMenuItem("\uD56D\uC0C1 \uC704\uC5D0 \uACE0\uC815");
+            miTop.CheckOnClick = true;
+            miTop.Checked = true;
+            miTop.Click += delegate
+            {
+                keepTop = miTop.Checked;
+                TopMost = miTop.Checked;
+            };
+            menu.Items.Add(miTop);
+
+            ToolStripMenuItem miHome = new ToolStripMenuItem("\uAD00\uB9AC\uC790 \uC804\uCCB4 \uD654\uBA74 \uC5F4\uAE30");
+            miHome.Click += delegate
+            {
+                try
+                {
+                    Process.Start(HomeUrl);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("\uBE0C\uB77C\uC6B0\uC800\uB97C \uC5F4\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4.\r\n" + ex.Message, Caption, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            };
+            menu.Items.Add(miHome);
+
+            ToolStripMenuItem miReset = new ToolStripMenuItem("\uBC84\uD2BC \uC704\uCE58 \uCC98\uC74C\uC73C\uB85C");
+            miReset.Click += delegate
+            {
+                Rectangle wa = Screen.PrimaryScreen.WorkingArea;
+                Left = wa.Right - Width - 12;
+                Top = (int)(wa.Top + (wa.Height * 0.32));
+                SavePos();
+            };
+            menu.Items.Add(miReset);
+
+            menu.Items.Add(new ToolStripSeparator());
+
+            ToolStripMenuItem miExit = new ToolStripMenuItem("\uC885\uB8CC");
+            miExit.Click += delegate { Close(); };
+            menu.Items.Add(miExit);
+
+            ContextMenuStrip = menu;
+
+            // ---- where the button sits ----
+            Rectangle scr = Screen.PrimaryScreen.WorkingArea;
+            Point? saved = LoadPos();
+            Point pos;
+            if (saved.HasValue)
+            {
+                pos = saved.Value;
+            }
+            else
+            {
+                pos = new Point(scr.Right - ButtonSize - 12, (int)(scr.Top + (scr.Height * 0.32)));
+            }
+            if (pos.X < scr.Left)
+            {
+                pos.X = scr.Left;
+            }
+            if (pos.Y < scr.Top)
+            {
+                pos.Y = scr.Top;
+            }
+            if (pos.X > scr.Right - 40)
+            {
+                pos.X = scr.Right - ButtonSize - 12;
+            }
+            if (pos.Y > scr.Bottom - 40)
+            {
+                pos.Y = scr.Bottom - ButtonSize - 12;
+            }
+            Location = pos;
+
+            // ---- keep me (and the points window) on top of the POS ----
+            ticker = new System.Windows.Forms.Timer();
+            ticker.Interval = 1500;
+            ticker.Tick += delegate { OnTick(); };
+            ticker.Start();
+
+            Shown += delegate { OnFirstShow(); };
+            FormClosed += delegate { ticker.Stop(); };
+        }
+
+        private static GraphicsPath RoundedRect(Rectangle r, int radius)
+        {
+            int d = radius * 2;
+            GraphicsPath path = new GraphicsPath();
+            path.AddArc(r.X, r.Y, d, d, 180, 90);
+            path.AddArc(r.Right - d, r.Y, d, d, 270, 90);
+            path.AddArc(r.Right - d, r.Bottom - d, d, d, 0, 90);
+            path.AddArc(r.X, r.Bottom - d, d, d, 90, 90);
+            path.CloseFigure();
+            return path;
+        }
+
+        private static string FindBrowser()
+        {
+            string[] roots = new string[]
+            {
+                Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),
+                Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86),
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData)
+            };
+            string[] rels = new string[]
+            {
+                "Google\\Chrome\\Application\\chrome.exe",
+                "Microsoft\\Edge\\Application\\msedge.exe"
+            };
+            for (int i = 0; i < rels.Length; i++)
+            {
+                for (int j = 0; j < roots.Length; j++)
+                {
+                    if (roots[j] == null || roots[j].Length == 0)
+                    {
+                        continue;
+                    }
+                    string cand = Path.Combine(roots[j], rels[i]);
+                    try
+                    {
+                        if (File.Exists(cand))
+                        {
+                            return cand;
+                        }
+                    }
+                    catch (Exception)
+                    {
+                    }
+                }
+            }
+            return "";
+        }
+
+        // ---- button look ----
+        protected override void OnHandleCreated(EventArgs e)
+        {
+            base.OnHandleCreated(e);
+            try
+            {
+                int ex = Win32.GetWindowLong(Handle, Win32.GwlExstyle);
+                Win32.SetWindowLong(Handle, Win32.GwlExstyle, ex | Win32.WsExToolwindow);
+            }
+            catch (Exception)
+            {
+            }
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            base.OnPaint(e);
+            Graphics g = e.Graphics;
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+            g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAlias;
+            Font fNum = new Font("Segoe UI", 22f, FontStyle.Bold, GraphicsUnit.Pixel);
+            Font fWord = new Font("Segoe UI", 10f, FontStyle.Bold, GraphicsUnit.Pixel);
+            SolidBrush white = new SolidBrush(Color.White);
+            SolidBrush soft = new SolidBrush(Color.FromArgb(195, 226, 240, 236));
+            StringFormat fmt = new StringFormat();
+            try
+            {
+                fmt.Alignment = StringAlignment.Center;
+                fmt.LineAlignment = StringAlignment.Near;
+                RectangleF r1 = new RectangleF(0f, 10f, Width, 40f);
+                RectangleF r2 = new RectangleF(0f, 52f, Width, 20f);
+                g.DrawString("9", fNum, white, r1, fmt);
+                g.DrawString("POINT", fWord, soft, r2, fmt);
+            }
+            finally
+            {
+                fNum.Dispose();
+                fWord.Dispose();
+                white.Dispose();
+                soft.Dispose();
+                fmt.Dispose();
+            }
+        }
+
+        // ---- drag to move, click to open/close ----
+        protected override void OnMouseDown(MouseEventArgs e)
+        {
+            base.OnMouseDown(e);
+            if (e.Button == MouseButtons.Left)
+            {
+                dragging = true;
+                moved = false;
+                startPt = Cursor.Position;
+                startLoc = Location;
+            }
+        }
+
+        protected override void OnMouseMove(MouseEventArgs e)
+        {
+            base.OnMouseMove(e);
+            if (!dragging)
+            {
+                return;
+            }
+            Point p = Cursor.Position;
+            int dx = p.X - startPt.X;
+            int dy = p.Y - startPt.Y;
+            if (Math.Abs(dx) > 3 || Math.Abs(dy) > 3)
+            {
+                moved = true;
+            }
+            if (moved)
+            {
+                Location = new Point(startLoc.X + dx, startLoc.Y + dy);
+            }
+        }
+
+        protected override void OnMouseUp(MouseEventArgs e)
+        {
+            base.OnMouseUp(e);
+            if (e.Button == MouseButtons.Left)
+            {
+                bool wasDrag = moved;
+                dragging = false;
+                if (wasDrag)
+                {
+                    SavePos();
+                }
+                else
+                {
+                    ToggleApp();
+                }
+            }
+        }
+
+        // ---- button position file ----
+        private void SavePos()
+        {
+            try
+            {
+                File.WriteAllText(stateFile, string.Format("{0},{1}", Left, Top));
+            }
+            catch (Exception)
+            {
+            }
+        }
+
+        private Point? LoadPos()
+        {
+            try
+            {
+                if (!File.Exists(stateFile))
+                {
+                    return null;
+                }
+                string[] v = File.ReadAllText(stateFile).Trim().Split(',');
+                if (v.Length < 2)
+                {
+                    return null;
+                }
+                int x;
+                int y;
+                if (int.TryParse(v[0], out x) && int.TryParse(v[1], out y))
+                {
+                    return new Point(x, y);
+                }
+            }
+            catch (Exception)
+            {
+            }
+            return null;
+        }
+
+        // ---- the points window ----
+        private IntPtr GetAppWindow()
+        {
+            if (appHwnd != IntPtr.Zero && Win32.IsWindow(appHwnd))
+            {
+                return appHwnd;
+            }
+            appHwnd = IntPtr.Zero;
+            IntPtr h = Win32.FindWindow(
+                new string[] { "\uBE0C\uB7F0\uCE58\uB098\uC778 \uD3EC\uC778\uD2B8 \u00B7 POS", "brunch9" },
+                new string[] { "chrome", "msedge" });
+            if (h != IntPtr.Zero)
+            {
+                appHwnd = h;
+            }
+            return appHwnd;
+        }
+
+        private void StartApp()
+        {
+            if (browser.Length == 0)
+            {
+                MessageBox.Show(
+                    "Chrome \uB610\uB294 Edge\uAC00 \uD544\uC694\uD569\uB2C8\uB2E4.\r\n\uD06C\uB86C(chrome.google.com)\uC744 \uC124\uCE58\uD55C \uB4A4 \uB2E4\uC2DC \uB20C\uB7EC \uC8FC\uC138\uC694.",
+                    Caption, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            Rectangle wa = Screen.PrimaryScreen.WorkingArea;
+            // Sit just beside the floating button so it never covers the PIN keypad.
+            int x = Math.Max(0, wa.Right - WinW - 100);
+            int y = Math.Max(0, wa.Top + 30);
+            string q = ((char)34).ToString();
+            string argLine = "--app=" + q + Url + q
+                + " --window-size=" + WinW + "," + WinH
+                + " --window-position=" + x + "," + y
+                + " --user-data-dir=" + q + profileDir + q
+                + " --no-first-run --no-default-browser-check --disable-sync --disable-features=Translate";
+            try
+            {
+                ProcessStartInfo psi = new ProcessStartInfo();
+                psi.FileName = browser;
+                psi.Arguments = argLine;
+                psi.UseShellExecute = false;
+                psi.WorkingDirectory = Path.GetDirectoryName(browser);
+                Process.Start(psi);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("\uBE0C\uB77C\uC6B0\uC800\uB97C \uC5F4\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4.\r\n" + ex.Message,
+                    Caption, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            pending = true;
+            appShown = true;
+        }
+
+        private void ShowApp()
+        {
+            IntPtr h = GetAppWindow();
+            if (h == IntPtr.Zero)
+            {
+                StartApp();
+                return;
+            }
+            if (Win32.IsIconic(h))
+            {
+                Win32.ShowWindow(h, Win32.SwRestore);
+            }
+            else
+            {
+                Win32.ShowWindow(h, Win32.SwShow);
+            }
+            Win32.KeepOnTop(h);
+            Win32.SetForegroundWindow(h);
+            appShown = true;
+        }
+
+        private void ToggleApp()
+        {
+            if (busy)
+            {
+                return;
+            }
+            busy = true;
+            try
+            {
+                IntPtr h = GetAppWindow();
+                if (h == IntPtr.Zero)
+                {
+                    StartApp();
+                    return;
+                }
+                if (appShown && Win32.IsWindowVisible(h))
+                {
+                    // Hide it so the POS screen underneath is usable again.
+                    Win32.ShowWindow(h, Win32.SwHide);
+                    appShown = false;
+                }
+                else
+                {
+                    ShowApp();
+                }
+            }
+            finally
+            {
+                busy = false;
+            }
+        }
+
+        private void OnFirstShow()
+        {
+            // Open the points window together with the button, unless it is already up.
+            IntPtr h = GetAppWindow();
+            if (h == IntPtr.Zero)
+            {
+                StartApp();
+            }
+            else
+            {
+                appShown = true;
+                ShowApp();
+            }
+        }
+
+        private void OnTick()
+        {
+            if (pending)
+            {
+                IntPtr hp = GetAppWindow();
+                if (hp != IntPtr.Zero)
+                {
+                    if (keepTop)
+                    {
+                        Win32.KeepOnTop(hp);
+                    }
+                    Win32.SetForegroundWindow(hp);
+                    pending = false;
+                }
+            }
+            if (keepTop && appShown)
+            {
+                IntPtr h = GetAppWindow();
+                if (h != IntPtr.Zero && Win32.IsWindowVisible(h))
+                {
+                    Win32.KeepOnTop(h);
+                }
+            }
+            if (keepTop)
+            {
+                if (!TopMost)
+                {
+                    TopMost = true;
+                }
+                Win32.KeepOnTop(Handle);
+            }
+        }
+    }
+
+    internal static class Program
+    {
+        [STAThread]
+        private static void Main()
+        {
+            // One widget per Windows session.
+            Mutex mutex = null;
+            bool owned = false;
+            try
+            {
+                mutex = new Mutex(true, "Local\\BrunchninePointsNativeWidget", out owned);
+            }
+            catch (Exception)
+            {
+                owned = true;
+            }
+            if (!owned)
+            {
+                return;
+            }
+
+            try
+            {
+                Win32.SetProcessDPIAware();
+            }
+            catch (Exception)
+            {
+            }
+
+            Application.EnableVisualStyles();
+            Application.SetCompatibleTextRenderingDefault(false);
+            try
+            {
+                Application.Run(new Widget());
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "\uBE0C\uB7F0\uCE58\uB098\uC778 \uD3EC\uC778\uD2B8", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                if (mutex != null)
+                {
+                    try
+                    {
+                        mutex.ReleaseMutex();
+                    }
+                    catch (Exception)
+                    {
+                    }
+                    try
+                    {
+                        mutex.Close();
+                    }
+                    catch (Exception)
+                    {
+                    }
+                }
+            }
+        }
+    }
+}
