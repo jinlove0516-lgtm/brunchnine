@@ -591,21 +591,20 @@ namespace BrunchninePoints
 
             int n = word.Length;
             Font f = new Font("Segoe UI", 9f, FontStyle.Bold, GraphicsUnit.Pixel);
-            StringFormat measure = StringFormat.GenericTypographic;
-            StringFormat draw = new StringFormat(StringFormat.GenericTypographic);
+            StringFormat fmt = new StringFormat(StringFormat.GenericTypographic);
             SolidBrush cream = new SolidBrush(Color.FromArgb(243, 233, 212));
             float[] cw = new float[n];
             try
             {
-                draw.Alignment = StringAlignment.Near;
-                draw.LineAlignment = StringAlignment.Center;
-                draw.FormatFlags = StringFormatFlags.NoWrap | StringFormatFlags.NoClip;
+                fmt.Alignment = StringAlignment.Near;
+                fmt.LineAlignment = StringAlignment.Center;
+                fmt.FormatFlags = StringFormatFlags.NoWrap | StringFormatFlags.NoClip;
 
                 float sum = 0f;
                 int i;
                 for (i = 0; i < n; i++)
                 {
-                    cw[i] = g.MeasureString(word.Substring(i, 1), f, PointF.Empty, measure).Width;
+                    cw[i] = g.MeasureString(word.Substring(i, 1), f, PointF.Empty, fmt).Width;
                     sum += cw[i];
                 }
 
@@ -629,7 +628,7 @@ namespace BrunchninePoints
                 for (i = 0; i < n; i++)
                 {
                     g.DrawString(word.Substring(i, 1), f, cream,
-                        new RectangleF(x, 0f, cw[i] + 4f, h), draw);
+                        new RectangleF(x, 0f, cw[i] + 4f, h), fmt);
                     x += cw[i] + gap;
                 }
             }
@@ -637,7 +636,7 @@ namespace BrunchninePoints
             {
                 f.Dispose();
                 cream.Dispose();
-                draw.Dispose();
+                fmt.Dispose();
             }
         }
 
