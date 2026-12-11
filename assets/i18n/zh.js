@@ -30,7 +30,7 @@ window.B9_DICT.zh = {
   "nav.faq": "常见问题",
   "sigbanner.aria": "查看招牌菜单展示",
   "sigbanner.title": "五道招牌，一屏看完",
-  "sigbanner.desc": "从焦糖法式吐司到松露玉棋，滑动浏览我们的招牌菜。",
+  "sigbanner.desc": "早午餐9 精选五道 — 以色彩与照片滑动浏览的招牌展示。",
   "sigbanner.cta": "去看看",
   "nav.phone": "致电 02-6373-4123",
   "nav.reserve": "NAVER预约",

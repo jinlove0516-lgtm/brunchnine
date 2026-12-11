@@ -58,11 +58,11 @@
   } catch (e) {}
 
   var TITLES = {
-    ko: '브런치나인 시그니처 메뉴 | 크렘 브릴레 프렌치 토스트·트러플 뇨끼',
-    en: 'Brunch Nine Signature | Crème Brûlée French Toast & Truffle Gnocchi',
-    ja: 'ブランチナイン シグネチャー | クレームブリュレフレンチトースト・トリュフニョッキ',
-    zh: '早午餐9 招牌菜单 | 焦糖法式吐司·松露玉棋',
-    fr: 'Brunch Nine Signature | French toast brûlé et gnocchi à la truffe'
+    ko: '브런치나인 시그니처 메뉴 | 크렘 브릴레 프렌치 토스트·베이컨 크림 뇨끼',
+    en: 'Brunch Nine Signature | Crème Brûlée French Toast & Bacon Cream Gnocchi',
+    ja: 'ブランチナイン シグネチャー | クレームブリュレフレンチトースト・ベーコンクリームニョッキ',
+    zh: '早午餐9 招牌菜单 | 焦糖法式吐司·培根奶油玉棋',
+    fr: 'Brunch Nine Signature | French toast brûlé et gnocchi à la crème de bacon'
   };
   var ARIA = {
     ko: { menu: '시그니처 메뉴', prev: '이전 메뉴', next: '다음 메뉴', region: '시그니처 메뉴 쇼케이스' },

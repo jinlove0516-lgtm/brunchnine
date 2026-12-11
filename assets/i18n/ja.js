@@ -30,7 +30,7 @@ window.B9_DICT.ja = {
   "nav.faq": "よくある質問",
   "sigbanner.aria": "シグネチャーメニューのショーケースを見る",
   "sigbanner.title": "5皿をひとつの画面で",
-  "sigbanner.desc": "クレームブリュレフレンチトーストからトリュフニョッキまで、めくって楽しむシグネチャー。",
+  "sigbanner.desc": "ブランチナインが選ぶ5皿 — 色と写真でめくるシグネチャーショーケース。",
   "sigbanner.cta": "見てみる",
   "nav.phone": "02-6373-4123 電話でお問い合わせ",
   "nav.reserve": "NAVER予約",

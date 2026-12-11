@@ -62,7 +62,7 @@
   var PALETTE = {
     'creme-brulee-french-toast': { bg: '#8A5227', bg2: '#4A280F', accent: '#F3C68B', deep: '#43230C' },
     'dual-sampler':             { bg: '#24314A', bg2: '#121B2B', accent: '#D8B36A', deep: '#0F1725' },
-    'truffle-mushroom-gnocchi': { bg: '#46543A', bg2: '#232C1C', accent: '#D6DEB7', deep: '#1D2516' },
+    'bacon-cream-gnocchi':    { bg: '#7E5A3C', bg2: '#412C1C', accent: '#EBCBA2', deep: '#332013' },
     'spicy-rose-linguine':      { bg: '#96443C', bg2: '#581F1C', accent: '#F2C1AF', deep: '#481714' },
     'warm-mediterranean-salad': { bg: '#5F6E48', bg2: '#333E26', accent: '#DDE4C2', deep: '#2A3420' }
   };
@@ -73,7 +73,7 @@
   var CHIPS = [
     { id: 'creme-brulee-french-toast', label: { ko: '달콤한 디저트', en: 'Sweet dessert', ja: '甘いデザート', zh: '甜点时间', fr: 'Douceur sucrée' } },
     { id: 'dual-sampler', label: { ko: '든든한 아침', en: 'Filling breakfast', ja: 'しっかり朝食', zh: '吃饱早餐', fr: 'Petit-déj copieux' } },
-    { id: 'truffle-mushroom-gnocchi', label: { ko: '꾸덕한 크림 뇨끼', en: 'Creamy gnocchi', ja: '濃厚クリームニョッキ', zh: '浓郁奶油玉棋', fr: 'Gnocchi crémeux' } },
+    { id: 'bacon-cream-gnocchi', label: { ko: '꾸덕한 크림 뇨끼', en: 'Creamy gnocchi', ja: '濃厚クリームニョッキ', zh: '浓郁奶油玉棋', fr: 'Gnocchi crémeux' } },
     { id: 'spicy-rose-linguine', label: { ko: '매콤한 파스타', en: 'Spicy pasta', ja: 'ピリ辛パスタ', zh: '香辣意面', fr: 'Pâtes relevées' } },
     { id: 'warm-mediterranean-salad', label: { ko: '색다른 샐러드', en: 'Unique Salad', ja: 'ひと味違うサラダ', zh: '特色沙拉', fr: 'Salade originale' } },
     { id: 'dual-sampler', label: { ko: '데이트·모임', en: 'Date & friends', ja: 'デート・集まり', zh: '约会·聚会', fr: 'Rencontre & amis' } }

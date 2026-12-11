@@ -104,11 +104,11 @@ window.B9_SHOWCASE = {
    "fr": "Assiettes brunch"
   },
   "desc": {
-   "ko": "디저트 방식의 프렌치 토스트. 직접 만든 크렘브륄레 크림에 설탕을 토치해 바삭하게 깨지는 재미를 더했습니다. 트러플 콩포트, 레몬커드 크림, 말차버터, 얼그레이 크림, 생크림, 바나나 브륄레와 계절 과일을 곁들입니다.",
-   "en": "Dessert-style French toast with house-made crème brûlée cream, torched sugar for a crisp crackle, served with seasonal fruit and truffle compote.",
-   "ja": "デザートスタイルのフレンチトースト。手作りのクレームブリュレクリームに砂糖を炙り、季節のフルーツとトリュフコンポートを添えています。",
-   "zh": "甜点风格法式吐司，配自制焦糖布蕾奶油、炙烤砂糖、当季水果与松露果酱。",
-   "fr": "Un french toast façon dessert, avec une crème brûlée maison, du sucre caramélisé, des fruits de saison et une compotée de truffe."
+   "ko": "직접 만든 크렘브륄레 크림에 설탕을 토치해 바삭하게. 계절 과일을 곁들인 디저트 토스트.",
+   "en": "Dessert-style French toast with torched crème brûlée cream and seasonal fruit.",
+   "ja": "手作りクレームブリュレクリームを炙り、季節のフルーツを添えたデザートトースト。",
+   "zh": "自制焦糖布蕾奶油炙烤至脆，搭配当季水果的甜点吐司。",
+   "fr": "French toast façon dessert : crème brûlée maison torchée et fruits de saison."
   },
   "serves": {
    "ko": "1인",
@@ -134,13 +134,13 @@ window.B9_SHOWCASE = {
   "thumb": "/assets/showcase/creme-brulee-french-toast-thumb.webp"
  },
  {
-  "id": "truffle-mushroom-gnocchi",
+  "id": "bacon-cream-gnocchi",
   "name": {
-   "ko": "트러플 머쉬룸",
-   "en": "Truffle Mushroom Gnocchi",
-   "ja": "トリュフマッシュルーム",
-   "zh": "松露蘑菇",
-   "fr": "Champignons à la truffe"
+   "ko": "베이컨 크림",
+   "en": "Bacon Cream Gnocchi",
+   "ja": "ベーコンクリーム",
+   "zh": "培根奶油",
+   "fr": "Crème au bacon"
   },
   "cat": {
    "ko": "뇨끼",
@@ -150,28 +150,28 @@ window.B9_SHOWCASE = {
    "fr": "Gnocchi"
   },
   "desc": {
-   "ko": "트러플 오일을 더해 버섯의 깊은 풍미와 부드러운 크림이 어우러지는 뇨끼.",
-   "en": "Mushrooms in a smooth cream sauce finished with truffle oil.",
-   "ja": "トリュフオイルで、きのこの深い風味とまろやかなクリームを合わせました。",
-   "zh": "松露油带出蘑菇风味，奶油柔和。",
-   "fr": "Gnocchi à la crème douce et à l'huile de truffe, avec le goût profond des champignons."
+   "ko": "베이컨의 짭조름함과 부드러운 크림 소스. 관자와 구운 새우를 곁들인 뇨끼.",
+   "en": "Savory bacon in a smooth cream sauce, with scallop and grilled shrimp.",
+   "ja": "ベーコンの塩気とまろやかなクリームソース。ホタテと焼き海老を添えました。",
+   "zh": "培根咸香配柔滑奶油酱，佐以扇贝与烤虾。",
+   "fr": "Bacon et crème onctueuse, accompagnés de pétoncle et de crevettes grillées."
   },
   "serves": null,
-  "price": "22,900",
+  "price": "20,900",
   "set": null,
   "wm": [
-   "TRUFFLE",
-   "GNOCCHI"
+   "BACON",
+   "CREAM"
   ],
   "palette": {
-   "bg": "#4C5C40",
-   "bg2": "#2C3726",
-   "ink": "#F7F2E3",
-   "accent": "#D3DCB6",
-   "active": "#2C3726"
+   "bg": "#7E5A3C",
+   "bg2": "#412C1C",
+   "ink": "#FFF4E4",
+   "accent": "#EBCBA2",
+   "active": "#412C1C"
   },
-  "img": "/assets/showcase/truffle-mushroom-gnocchi.webp",
-  "thumb": "/assets/showcase/truffle-mushroom-gnocchi-thumb.webp"
+  "img": "/assets/showcase/bacon-cream-gnocchi.webp",
+  "thumb": "/assets/showcase/bacon-cream-gnocchi-thumb.webp"
  },
  {
   "id": "spicy-rose-linguine",
@@ -190,11 +190,11 @@ window.B9_SHOWCASE = {
    "fr": "Pâtes"
   },
   "desc": {
-   "ko": "토마토와 크림을 베이스로 매콤하게 완성한 로제 크림 파스타.",
-   "en": "Linguine in a spicy tomato cream sauce.",
-   "ja": "トマトとクリームをベースに辛く仕上げたロゼクリームパスタ。",
-   "zh": "番茄与奶油为底，香辣浓郁。",
-   "fr": "Pâtes à la crème rosée relevée, à base de tomate et de crème."
+   "ko": "토마토와 크림을 베이스로 매콤하게. 구운 새우를 곁들인 로제 크림 링귀니.",
+   "en": "Spicy tomato cream linguine with grilled shrimp.",
+   "ja": "トマトとクリームの辛口ロゼソースに、焼き海老を添えたリングイネ。",
+   "zh": "番茄奶油为底，微辣浓香，佐以烤虾的玫瑰奶油扁面。",
+   "fr": "Linguine à la crème rosée relevée, tomate et crevettes grillées."
   },
   "serves": null,
   "price": "18,900",
@@ -230,11 +230,11 @@ window.B9_SHOWCASE = {
    "fr": "Salades"
   },
   "desc": {
-   "ko": "방울토마토와 새송이버섯, 브로콜리, 애호박, 그린빈, 파프리카를 따뜻하게 조리하고 직접 만든 머스타드 드레싱을 뿌려 완성합니다.",
-   "en": "Warm cherry tomatoes, king oyster mushrooms, broccoli, zucchini, green beans and bell pepper with house-made mustard dressing.",
-   "ja": "ミニトマト、エリンギ、ブロッコリー、ズッキーニ、いんげん、パプリカを温かく調理し、手作りマスタードドレッシングで仕上げます。",
-   "zh": "小番茄、杏鲍菇、西兰花、西葫芦、四季豆与彩椒温热烹调，淋上自制芥末酱。",
-   "fr": "Tomates cerises, pleurotes, brocoli, courgette, haricots verts et poivrons cuits chaudement, nappés d'une vinaigrette maison à la moutarde."
+   "ko": "따뜻하게 조리한 채소에 직접 만든 머스타드 드레싱을 뿌려 완성합니다.",
+   "en": "Warmly cooked vegetables with house-made mustard dressing.",
+   "ja": "温かく調理した野菜に、手作りマスタードドレッシングを。",
+   "zh": "温热烹调的蔬菜，淋上自制芥末酱。",
+   "fr": "Légumes tiédis et vinaigrette maison à la moutarde."
   },
   "serves": null,
   "price": "16,900",
@@ -270,11 +270,11 @@ window.B9_SHOWCASE = {
    "fr": "Assiettes brunch"
   },
   "desc": {
-   "ko": "브런치나인 대표 샘플러. 허니버터·말차버터·흑임자버터를 두른 브레드에 직접 만든 리코타, 바나나 브륄레, 에그스크램블, 베이컨 2장, 소시지 1/2, 샐러드와 베이크드빈, 방울토마토를 한 접시에 담고 특제소스를 곁들였습니다.",
-   "en": "Our signature sampler with house sauce: French toast with honey, matcha and black sesame butters, house-made ricotta, scrambled eggs, two slices of bacon, half a sausage, salad, baked beans, cherry tomatoes and caramelized banana.",
-   "ja": "ブランチナインの代表サンプラー。特製ソース付き。はちみつ・抹茶・黒ごまバターのパンに、手作りリコッタ、スクランブルエッグ、ベーコン2枚、ソーセージ1/2、サラダ、ベイクドビーンズ、ミニトマト、バナナブリュレを一皿に。",
-   "zh": "早午餐9 招牌拼盘，配特制酱。蜂蜜、抹茶、黑芝麻黄油面包，加自制里科塔、炒蛋、培根2片、半根香肠、沙拉、茄汁豆、小番茄与焦糖香蕉。",
-   "fr": "Le sampler signature de Brunch Nine : pain beurré au miel, au matcha et au sésame noir, ricotta maison, banane brûlée, œufs brouillés, bacon, demi-saucisse, salade, baked beans, tomates cerises et sauce maison."
+   "ko": "대표 샘플러. 프렌치 토스트에 리코타·스크램블·베이컨·소시지를 한 접시에.",
+   "en": "Our signature sampler: French toast, ricotta, scrambled eggs, bacon and sausage.",
+   "ja": "看板サンプラー。フレンチトーストにリコッタ、スクランブルエッグ、ベーコン、ソーセージを一皿に。",
+   "zh": "招牌拼盘：法式吐司、里科塔、炒蛋、培根与香肠，一盘尽享。",
+   "fr": "Le sampler signature : french toast, ricotta, œufs brouillés, bacon et saucisse."
   },
   "serves": {
    "ko": "1~2인",

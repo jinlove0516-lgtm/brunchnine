@@ -117,7 +117,7 @@ def panel_html(tab, common, lang='ko'):
 
 def board_html(common, tabs, lang='ko'):
     ui = common['ui']
-    out = ['<div class="menu-board" data-menu-board data-lang="%s">' % lang]
+    out = ['<div class="menu-board" id="menu-board" data-menu-board data-lang="%s">' % lang]
     out.append('<div class="menu-board-head reveal">')
     out.append('<p class="eyebrow"><span class="eyebrow-dot"></span>FULL MENU · 3.1</p>')
     out.append('<h3 class="menu-board-title" id="menuBoardTitle">%s</h3>' % esc(ui['menuBoardTitle'][lang]))

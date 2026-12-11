@@ -27,7 +27,7 @@ window.B9_DICT.fr = {
   "nav.faq": "FAQ",
   "sigbanner.aria": "Ouvrir la vitrine des plats signature",
   "sigbanner.title": "Cinq assiettes, un seul écran",
-  "sigbanner.desc": "Du french toast brûlé aux gnocchi à la truffe — faites défiler nos assiettes signature.",
+  "sigbanner.desc": "Cinq assiettes signature — une vitrine à faire défiler en couleurs et en photos.",
   "sigbanner.cta": "Découvrir",
   "nav.phone": "Appeler le 02-6373-4123",
   "nav.reserve": "Réservation Naver",

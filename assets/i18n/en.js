@@ -25,7 +25,7 @@ window.B9_DICT.en = {
   /* signature showcase */
   "sigbanner.aria": "Open the signature menu showcase",
   "sigbanner.title": "Five plates, one screen",
-  "sigbanner.desc": "Crème brûlée French toast, truffle mushroom gnocchi and more — swipe through our signature plates.",
+  "sigbanner.desc": "Five plates we are known for — a signature showcase to swipe through in colour and photos.",
   "sigbanner.cta": "Take a look",
 
   /* nav */

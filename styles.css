@@ -2876,7 +2876,7 @@ html[lang="ja"] .header-actions .btn-sm{ font-size:.8rem; padding-left:16px; pad
 /* =========================================================
    3.1 전체 메뉴판 · 카테고리 탭
    ========================================================= */
-.menu-board{ margin-top:clamp(44px,6vw,76px); }
+.menu-board{ margin-top:clamp(44px,6vw,76px); scroll-margin-top:calc(var(--header-h) + 12px); }
 .menu-board-head{ margin-bottom:18px; }
 .menu-board-title{
   font-family:var(--serif); font-weight:600;
@@ -4185,6 +4185,7 @@ button.mbest-name:hover{ color:var(--n-gold); }
 .menu-board .mb-tabs{
   background:linear-gradient(180deg, #0B2A22 0%, #0B2A22 76%, rgba(11,42,34,0) 100%);
 }
+#menu-board{ scroll-margin-top:calc(var(--header-h) + 12px); }
 
 /* ---------- SPACE ---------- */
 
