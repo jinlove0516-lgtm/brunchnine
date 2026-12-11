@@ -8,7 +8,7 @@ rem  this file; it is extracted with findstr/more and compiled by the
 rem  .NET Framework csc.exe that already ships with Windows.
 rem ====================================================================
 
-set "APPVER=20261211.1"
+set "APPVER=20261211.2"
 set "DIR=%LOCALAPPDATA%\BrunchNinePoints"
 set "EXE=%DIR%\Brunch9Point.exe"
 set "NEW=%DIR%\Brunch9Point.new.exe"
@@ -105,9 +105,11 @@ pause
 exit /b 1
 :::B9CS_SOURCE_START
 // =====================================================================
-//  Brunchnine Points - POS floating launcher (build 20261211.1)
-//  A small 9 / POINT button that floats above the POS screen; pressing it
-//  opens (or tucks away) the points window brunch9.kr/points/?admin=1&popup=1.
+//  Brunchnine Points - POS floating launcher (build 20261211.2)
+//  A slim 68x34 gold-edged "9 POINT" pill that floats above the POS screen;
+//  pressing it opens (or tucks away) the points window .../points/?admin=1&popup=1.
+//  Sizing is pinned (AutoScaleMode.None + ClientSize + GraphicsUnit.Pixel) so
+//  Windows DPI scaling cannot stretch the window or shift the drawn text.
 //  Pure C# 4/5, WinForms + user32 P/Invoke. Compiled by the Windows built-in
 //  csc.exe as a /target:winexe program: no script host, no encoded payload,
 //  no admin rights and no installer are involved.
@@ -255,7 +257,9 @@ namespace BrunchninePoints
         private const string HomeUrl = "https://brunch9.kr/points/?admin=1";
         private const int WinW = 412;
         private const int WinH = 662;
-        private const int ButtonSize = 86;
+        private const int ButtonW = 68;
+        private const int ButtonH = 34;
+        private const int ButtonRadius = 10;
         private const string Caption = "\uBE0C\uB7F0\uCE58\uB098\uC778 \uD3EC\uC778\uD2B8";
 
         private readonly string stateDir;
@@ -300,20 +304,19 @@ namespace BrunchninePoints
             StartPosition = FormStartPosition.Manual;
             ShowInTaskbar = false;
             TopMost = true;
-            BackColor = Color.FromArgb(35, 93, 107);
-            Size = new Size(ButtonSize, ButtonSize);
+            // No WinForms auto scaling: the pill keeps its exact pixel size and
+            // its drawing is laid out from ClientSize, so a 125 / 150 / 200 %
+            // display cannot stretch it or push the text off centre.
+            AutoScaleMode = AutoScaleMode.None;
+            BackColor = Color.FromArgb(29, 78, 90);
+            ClientSize = new Size(ButtonW, ButtonH);
+            MinimumSize = new Size(ButtonW, ButtonH);
+            MaximumSize = new Size(ButtonW, ButtonH);
             Cursor = Cursors.Hand;
+            SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint
+                | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true);
             DoubleBuffered = true;
-
-            using (GraphicsPath path = RoundedRect(new Rectangle(0, 0, ButtonSize, ButtonSize), 20))
-            {
-                Region old = this.Region;
-                this.Region = new Region(path);
-                if (old != null)
-                {
-                    old.Dispose();
-                }
-            }
+            ApplyShape();
 
             tip = new ToolTip();
             tip.SetToolTip(this, "\uB204\uB974\uBA74 \uC801\uB9BD \uCC3D\uC774 \uC5F4\uB9BD\uB2C8\uB2E4 / \uC811\uD799\uB2C8\uB2E4.\r\n\uC6B0\uD074\uB9AD = \uBA54\uB274(\uC885\uB8CC)");
@@ -352,9 +355,7 @@ namespace BrunchninePoints
             ToolStripMenuItem miReset = new ToolStripMenuItem("\uBC84\uD2BC \uC704\uCE58 \uCC98\uC74C\uC73C\uB85C");
             miReset.Click += delegate
             {
-                Rectangle wa = Screen.PrimaryScreen.WorkingArea;
-                Left = wa.Right - Width - 12;
-                Top = (int)(wa.Top + (wa.Height * 0.32));
+                Location = DefaultPosition();
                 SavePos();
             };
             menu.Items.Add(miReset);
@@ -368,34 +369,15 @@ namespace BrunchninePoints
             ContextMenuStrip = menu;
 
             // ---- where the button sits ----
-            Rectangle scr = Screen.PrimaryScreen.WorkingArea;
             Point? saved = LoadPos();
-            Point pos;
             if (saved.HasValue)
             {
-                pos = saved.Value;
+                Location = FitToScreen(saved.Value, Screen.PrimaryScreen.WorkingArea);
             }
             else
             {
-                pos = new Point(scr.Right - ButtonSize - 12, (int)(scr.Top + (scr.Height * 0.32)));
+                Location = DefaultPosition();
             }
-            if (pos.X < scr.Left)
-            {
-                pos.X = scr.Left;
-            }
-            if (pos.Y < scr.Top)
-            {
-                pos.Y = scr.Top;
-            }
-            if (pos.X > scr.Right - 40)
-            {
-                pos.X = scr.Right - ButtonSize - 12;
-            }
-            if (pos.Y > scr.Bottom - 40)
-            {
-                pos.Y = scr.Bottom - ButtonSize - 12;
-            }
-            Location = pos;
 
             // ---- keep me (and the points window) on top of the POS ----
             ticker = new System.Windows.Forms.Timer();
@@ -407,16 +389,50 @@ namespace BrunchninePoints
             FormClosed += delegate { ticker.Stop(); };
         }
 
-        private static GraphicsPath RoundedRect(Rectangle r, int radius)
+        private static GraphicsPath RoundRect(RectangleF r, float radius)
         {
-            int d = radius * 2;
+            float d = radius * 2f;
+            if (d > r.Width)
+            {
+                d = r.Width;
+            }
+            if (d > r.Height)
+            {
+                d = r.Height;
+            }
             GraphicsPath path = new GraphicsPath();
-            path.AddArc(r.X, r.Y, d, d, 180, 90);
-            path.AddArc(r.Right - d, r.Y, d, d, 270, 90);
-            path.AddArc(r.Right - d, r.Bottom - d, d, d, 0, 90);
-            path.AddArc(r.X, r.Bottom - d, d, d, 90, 90);
+            path.AddArc(r.X, r.Y, d, d, 180f, 90f);
+            path.AddArc(r.Right - d, r.Y, d, d, 270f, 90f);
+            path.AddArc(r.Right - d, r.Bottom - d, d, d, 0f, 90f);
+            path.AddArc(r.X, r.Bottom - d, d, d, 90f, 90f);
             path.CloseFigure();
             return path;
+        }
+
+        // Clip the window to the pill so the corners let the POS show through.
+        private void ApplyShape()
+        {
+            int cw = ClientSize.Width;
+            int ch = ClientSize.Height;
+            if (cw < 8 || ch < 8)
+            {
+                return;
+            }
+            using (GraphicsPath path = RoundRect(new RectangleF(0f, 0f, cw, ch), ButtonRadius))
+            {
+                Region old = this.Region;
+                this.Region = new Region(path);
+                if (old != null)
+                {
+                    old.Dispose();
+                }
+            }
+        }
+
+        protected override void OnSizeChanged(EventArgs e)
+        {
+            base.OnSizeChanged(e);
+            ApplyShape();
         }
 
         private static string FindBrowser()
@@ -475,28 +491,153 @@ namespace BrunchninePoints
             base.OnPaint(e);
             Graphics g = e.Graphics;
             g.SmoothingMode = SmoothingMode.AntiAlias;
-            g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAlias;
-            Font fNum = new Font("Segoe UI", 22f, FontStyle.Bold, GraphicsUnit.Pixel);
-            Font fWord = new Font("Segoe UI", 10f, FontStyle.Bold, GraphicsUnit.Pixel);
-            SolidBrush white = new SolidBrush(Color.White);
-            SolidBrush soft = new SolidBrush(Color.FromArgb(195, 226, 240, 236));
+            g.PixelOffsetMode = PixelOffsetMode.HighQuality;
+            g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
+
+            float w = (float)ClientSize.Width;
+            float h = (float)ClientSize.Height;
+            if (w < 12f || h < 10f)
+            {
+                return;
+            }
+
+            // Body: deep emerald-teal gradient running 45 degrees down-right.
+            float inset = 0.75f;
+            RectangleF body = new RectangleF(inset, inset, w - inset * 2f, h - inset * 2f);
+            using (GraphicsPath pill = RoundRect(body, ButtonRadius))
+            {
+                using (LinearGradientBrush fill = new LinearGradientBrush(
+                    new RectangleF(0f, 0f, w, h),
+                    Color.FromArgb(29, 78, 90),
+                    Color.FromArgb(35, 93, 107),
+                    45f))
+                {
+                    g.FillPath(fill, pill);
+                }
+
+                // 1.5 px champagne gold frame, drawn inside the body path.
+                using (Pen edge = new Pen(Color.FromArgb(212, 180, 117), 1.5f))
+                {
+                    edge.LineJoin = LineJoin.Round;
+                    g.DrawPath(edge, pill);
+                }
+            }
+
+            // Gentle inner highlight along the top edge - the "glass" line.
+            using (GraphicsPath glow = RoundRect(
+                new RectangleF(2.25f, 2.25f, w - 4.5f, h - 4.5f),
+                Math.Max(2f, ButtonRadius - 1.5f)))
+            using (Pen hairline = new Pen(Color.FromArgb(46, 255, 248, 232), 1f))
+            {
+                g.SetClip(new RectangleF(0f, 0f, w, h * 0.55f));
+                g.DrawPath(hairline, glow);
+                g.ResetClip();
+            }
+
+            DrawBadge(g, w, h);
+            DrawWord(g, w, h);
+        }
+
+        // Gold coin with the brand digit, left side of the pill.
+        private void DrawBadge(Graphics g, float w, float h)
+        {
+            float d = 17f;
+            float cx = 4.5f + d * 0.5f;
+            float cy = h * 0.5f;
+            RectangleF coin = new RectangleF(cx - d * 0.5f, cy - d * 0.5f, d, d);
+
+            using (LinearGradientBrush gold = new LinearGradientBrush(
+                new RectangleF(coin.X, coin.Y, d, d),
+                Color.FromArgb(249, 233, 194),
+                Color.FromArgb(196, 154, 88),
+                90f))
+            {
+                g.FillEllipse(gold, coin);
+            }
+            using (Pen ring = new Pen(Color.FromArgb(120, 255, 250, 238), 1f))
+            {
+                g.DrawEllipse(ring, new RectangleF(coin.X + 0.5f, coin.Y + 0.5f, d - 1f, d - 1f));
+            }
+
+            Font f = new Font("Segoe UI", 11.5f, FontStyle.Bold, GraphicsUnit.Pixel);
+            SolidBrush ink = new SolidBrush(Color.FromArgb(19, 52, 60));
             StringFormat fmt = new StringFormat();
             try
             {
                 fmt.Alignment = StringAlignment.Center;
-                fmt.LineAlignment = StringAlignment.Near;
-                RectangleF r1 = new RectangleF(0f, 10f, Width, 40f);
-                RectangleF r2 = new RectangleF(0f, 52f, Width, 20f);
-                g.DrawString("9", fNum, white, r1, fmt);
-                g.DrawString("POINT", fWord, soft, r2, fmt);
+                fmt.LineAlignment = StringAlignment.Center;
+                // +0.5 px optical nudge: line boxes carry descender space.
+                g.DrawString("9", f, ink, new RectangleF(coin.X, coin.Y + 0.5f, d, d), fmt);
             }
             finally
             {
-                fNum.Dispose();
-                fWord.Dispose();
-                white.Dispose();
-                soft.Dispose();
+                f.Dispose();
+                ink.Dispose();
                 fmt.Dispose();
+            }
+        }
+
+        // "POINT" in champagne cream, letter-spaced and centred in the right half.
+        private void DrawWord(Graphics g, float w, float h)
+        {
+            string word = "POINT";
+            float left = 24f;
+            float right = w - 4.5f;
+            float span = right - left;
+            if (span < 12f)
+            {
+                return;
+            }
+
+            int n = word.Length;
+            Font f = new Font("Segoe UI", 9f, FontStyle.Bold, GraphicsUnit.Pixel);
+            StringFormat measure = StringFormat.GenericTypographic;
+            StringFormat draw = new StringFormat(StringFormat.GenericTypographic);
+            SolidBrush cream = new SolidBrush(Color.FromArgb(243, 233, 212));
+            float[] cw = new float[n];
+            try
+            {
+                draw.Alignment = StringAlignment.Near;
+                draw.LineAlignment = StringAlignment.Center;
+                draw.FormatFlags = StringFormatFlags.NoWrap | StringFormatFlags.NoClip;
+
+                float sum = 0f;
+                int i;
+                for (i = 0; i < n; i++)
+                {
+                    cw[i] = g.MeasureString(word.Substring(i, 1), f, PointF.Empty, measure).Width;
+                    sum += cw[i];
+                }
+
+                // Spread the letters evenly over the free width, within taste limits.
+                float gap = 0.9f;
+                if (n > 1)
+                {
+                    gap = (span - sum) / (float)(n - 1);
+                }
+                if (gap > 1.4f)
+                {
+                    gap = 1.4f;
+                }
+                if (gap < 0.35f)
+                {
+                    gap = 0.35f;
+                }
+
+                float total = sum + gap * (float)(n - 1);
+                float x = left + (span - total) * 0.5f;
+                for (i = 0; i < n; i++)
+                {
+                    g.DrawString(word.Substring(i, 1), f, cream,
+                        new RectangleF(x, 0f, cw[i] + 4f, h), draw);
+                    x += cw[i] + gap;
+                }
+            }
+            finally
+            {
+                f.Dispose();
+                cream.Dispose();
+                draw.Dispose();
             }
         }
 
@@ -552,6 +693,35 @@ namespace BrunchninePoints
         }
 
         // ---- button position file ----
+        // Top right of the screen, just left of the KPOS close button: the date
+        // row stays readable and no menu cell is covered.
+        private Point DefaultPosition()
+        {
+            Rectangle wa = Screen.PrimaryScreen.WorkingArea;
+            return FitToScreen(new Point(wa.Right - 150, wa.Top + 14), wa);
+        }
+
+        private Point FitToScreen(Point pos, Rectangle wa)
+        {
+            if (pos.X < wa.Left + 2)
+            {
+                pos.X = wa.Left + 2;
+            }
+            if (pos.Y < wa.Top + 2)
+            {
+                pos.Y = wa.Top + 2;
+            }
+            if (pos.X + Width > wa.Right - 2)
+            {
+                pos.X = wa.Right - Width - 2;
+            }
+            if (pos.Y + Height > wa.Bottom - 2)
+            {
+                pos.Y = wa.Bottom - Height - 2;
+            }
+            return pos;
+        }
+
         private void SavePos()
         {
             try
