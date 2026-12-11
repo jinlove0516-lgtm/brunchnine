@@ -58,11 +58,22 @@
       var alt = doc.getElementById('pwaSheetAlt');
       if (alt) alt.hidden = false;
     }
+    maybeShowPill();
     scheduleIosHint();
+  }
+
+  /* 첫 화면(히어로 CTA)은 그대로 두고, 조금 스크롤한 뒤에 알약 버튼을 띄운다 */
+  function maybeShowPill() {
+    if (!doc.body.classList.contains('pwa-ready')) return;
+    if (doc.body.classList.contains('pwa-pill')) return;
+    if ((window.pageYOffset || doc.documentElement.scrollTop || 0) > 240) {
+      doc.body.classList.add('pwa-pill');
+    }
   }
 
   function hideUI() {
     doc.body.classList.remove('pwa-ready');
+    doc.body.classList.remove('pwa-pill');
     closeSheet(true);
   }
 
@@ -88,8 +99,8 @@
     lastFocus = doc.activeElement;
     doc.body.classList.add('pwa-sheet-open');
     sheet.setAttribute('aria-hidden', 'false');
-    var btn = doc.getElementById('pwaSheetClose');
-    if (btn) setTimeout(function () { try { btn.focus(); } catch (e) {} }, 80);
+    var card = sheet.querySelector('.pwa-sheet-card');
+    if (card) setTimeout(function () { try { card.focus(); } catch (e) {} }, 80);
     ga('pwa_guide_open', { reason: reason || 'tap' });
   }
 
@@ -153,9 +164,11 @@
         if (!doc.body.classList.contains('pwa-sheet-open')) return;
         if (sheet && !sheet.contains(e.target)) closeSheet(false);
       }, true);
+      window.addEventListener('scroll', maybeShowPill, { passive: true });
     }
 
     /* beforeinstallprompt 가 이미 잡혀 있으면 바로 노출 */
+    maybeShowPill();
     if (deferred) showUI();
     else if (isIOS && !isInApp) showUI();
     else if (alreadyInstalled) hideUI();

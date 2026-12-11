@@ -4416,7 +4416,7 @@ button.mbest-name:hover{ color:var(--n-gold); }
   white-space:nowrap; cursor:pointer;
   transition:border-color .3s, color .3s, transform .3s, background .3s;
 }
-body.pwa-ready .pwa-install{ display:inline-flex; }
+body.pwa-ready.pwa-pill .pwa-install{ display:inline-flex; }
 .pwa-install:hover{ border-color:#fff; color:#fff; transform:translateY(-1px); }
 .pwa-install:focus-visible{ outline:2px solid var(--royal,#1D5FD6); outline-offset:3px; }
 .pwa-install svg{ width:15px; height:15px; display:block; flex:none; }
@@ -4443,8 +4443,7 @@ body.pwa-sheet-open .pwa-sheet{
 }
 body.nav-open .pwa-sheet{ opacity:0; visibility:hidden; pointer-events:none; }
 .pwa-sheet-card{
-  position:relative;
-  padding:20px 20px 17px;
+  position:relative;  padding:20px 20px 17px;
   border-radius:20px;
   border:1px solid rgba(200,166,98,.55);
   background:linear-gradient(180deg,#FFFAF1 0%,#F8F2E6 100%);
@@ -4453,6 +4452,7 @@ body.nav-open .pwa-sheet{ opacity:0; visibility:hidden; pointer-events:none; }
   font-family:var(--sans);
   text-align:left;
 }
+.pwa-sheet-card:focus{ outline:none; }
 .pwa-sheet-x{
   position:absolute; top:9px; right:9px;
   width:30px; height:30px; display:grid; place-items:center;
@@ -4503,7 +4503,7 @@ body.nav-open .pwa-sheet{ opacity:0; visibility:hidden; pointer-events:none; }
   .pwa-install svg{ width:14px; height:14px; }
   .pwa-sheet{ width:min(93vw,352px); }
   /* 설치 버튼이 한 줄 더 서므로 푸터 아래 여백을 늘린다 */
-  body.pwa-ready .site-footer{ padding-bottom:calc(32px + 150px); }
+  body.pwa-ready.pwa-pill .site-footer{ padding-bottom:calc(32px + 150px); }
 }
 
 @media (prefers-reduced-motion:reduce){
