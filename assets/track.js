@@ -17,7 +17,7 @@
   }
 
   function mapOf(href) {
-    if (href.indexOf('map.naver.com') > -1) return 'naver';
+    if (href.indexOf('map.naver.com') > -1 || href.indexOf('m.place.naver.com') > -1) return 'naver';
     if (href.indexOf('map.kakao.com') > -1 || href.indexOf('place.map.kakao.com') > -1) return 'kakao';
     if (href.indexOf('google.com/maps') > -1 || href.indexOf('maps.google.com') > -1) return 'google';
     return '';
