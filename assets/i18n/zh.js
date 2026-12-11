@@ -314,5 +314,17 @@ window.B9_DICT.zh = {
   "footer.link7": "NAVER Place",
   "footer.note": "入选2027 Blue Ribbon Survey 首尔 · 2026 WINTER SEASON",
   "mbest.sub": "每天早晨更新真实的门店点单数据，每月1日重新统计。",
-  "mbest.updated": "截至 {date}"
+  "mbest.updated": "截至 {date}",
+
+  /* PWA · 添加到主屏幕 */
+  "pwa.install": "安装应用",
+  "pwa.addHome": "添加到主屏幕",
+  "pwa.installAria": "将早午餐9添加到主屏幕",
+  "pwa.footer": "将应用添加到主屏幕",
+  "pwa.close": "关闭",
+  "pwa.iosTitle": "添加到主屏幕",
+  "pwa.iosStep1": "点按底部的分享按钮（□↑）",
+  "pwa.iosStep2": "选择「添加到主屏幕」",
+  "pwa.iosHint": "添加后即可像应用一样直接打开。",
+  "pwa.iosSafari": "当前浏览器无法添加，请在 Safari 中打开。"
 };

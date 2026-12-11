@@ -4392,3 +4392,125 @@ button.mbest-name:hover{ color:var(--n-gold); }
   .footer-info{ border-left:1px solid var(--n-line-soft); padding-left:clamp(20px,3vw,36px); }
   .footer-links{ border-left:1px solid var(--n-line-soft); padding-left:clamp(20px,3vw,36px); }
 }
+
+/* =========================================================
+   PWA · 홈 화면에 추가 (2026-12)
+   왼쪽 아래 '앱으로 설치' 알약 버튼 + iOS '공유 → 홈 화면에 추가' 안내 카드
+   BGM 토글·맨 위로와 같은 딥그린 + 샴페인 결로 맞춘다.
+   ========================================================= */
+
+.floating-actions{ display:flex; flex-direction:column; align-items:flex-start; gap:9px; }
+
+.pwa-install{
+  pointer-events:auto;
+  display:none; align-items:center; gap:6px;
+  height:38px; padding:0 15px 0 11px;
+  border-radius:999px;
+  border:1px solid rgba(200,166,98,.85);
+  background:rgba(8,37,27,.95);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  box-shadow:0 14px 30px -18px rgba(0,0,0,.85), 0 2px 6px rgba(0,0,0,.12);
+  color:var(--champagne-soft,#EBD9B0);
+  font-family:var(--sans);
+  font-size:.72rem; font-weight:700; letter-spacing:.07em; line-height:1;
+  white-space:nowrap; cursor:pointer;
+  transition:border-color .3s, color .3s, transform .3s, background .3s;
+}
+body.pwa-ready .pwa-install{ display:inline-flex; }
+.pwa-install:hover{ border-color:#fff; color:#fff; transform:translateY(-1px); }
+.pwa-install:focus-visible{ outline:2px solid var(--royal,#1D5FD6); outline-offset:3px; }
+.pwa-install svg{ width:15px; height:15px; display:block; flex:none; }
+.pwa-txt-home{ display:none; }
+body.pwa-mode-ios .pwa-txt-install{ display:none; }
+body.pwa-mode-ios .pwa-txt-home{ display:inline; }
+
+/* 푸터 링크 — 설치할 수 있는 상태에서만 한 줄로 보인다 */
+.footer-install{ display:none; }
+body.pwa-ready .footer-install{ display:inline; }
+
+/* iOS 등 '공유 → 홈 화면에 추가' 두 줄 안내 */
+.pwa-sheet{
+  position:fixed; z-index:95;
+  left:50%; bottom:calc(clamp(16px,3vw,26px) + env(safe-area-inset-bottom,0px));
+  width:min(92vw,372px);
+  transform:translate(-50%,14px);
+  opacity:0; visibility:hidden; pointer-events:none;
+  transition:opacity .32s cubic-bezier(.2,.6,.2,1), transform .32s cubic-bezier(.2,.6,.2,1), visibility .32s;
+}
+body.pwa-sheet-open .pwa-sheet{
+  opacity:1; visibility:visible; pointer-events:auto;
+  transform:translate(-50%,0);
+}
+body.nav-open .pwa-sheet{ opacity:0; visibility:hidden; pointer-events:none; }
+.pwa-sheet-card{
+  position:relative;
+  padding:20px 20px 17px;
+  border-radius:20px;
+  border:1px solid rgba(200,166,98,.55);
+  background:linear-gradient(180deg,#FFFAF1 0%,#F8F2E6 100%);
+  box-shadow:0 30px 60px -28px rgba(8,37,27,.6), 0 2px 8px rgba(8,37,27,.1);
+  color:var(--ink,#1B2621);
+  font-family:var(--sans);
+  text-align:left;
+}
+.pwa-sheet-x{
+  position:absolute; top:9px; right:9px;
+  width:30px; height:30px; display:grid; place-items:center;
+  border:0; border-radius:50%;
+  background:transparent; color:rgba(27,38,33,.5);
+  font-size:15px; line-height:1; cursor:pointer;
+  transition:background .2s, color .2s;
+}
+.pwa-sheet-x:hover{ background:rgba(15,58,44,.07); color:var(--forest,#0F3A2C); }
+.pwa-sheet-x:focus-visible{ outline:2px solid var(--royal,#1D5FD6); outline-offset:2px; }
+.pwa-sheet-eyebrow{
+  margin:0 0 5px; font-size:.6rem; font-weight:700;
+  letter-spacing:.24em; color:var(--champagne,#C8A662);
+}
+.pwa-sheet-title{
+  margin:0 0 12px; padding-right:26px;
+  font-family:var(--serif); font-size:1.06rem; font-weight:700;
+  letter-spacing:-.01em; color:var(--forest-deep,#08251B);
+}
+.pwa-sheet-steps{ display:flex; flex-direction:column; gap:8px; }
+.pwa-sheet-steps li{
+  display:flex; align-items:flex-start; gap:9px;
+  font-size:.82rem; line-height:1.5; color:rgba(27,38,33,.86);
+}
+.pwa-step-no{
+  flex:none; width:19px; height:19px; margin-top:1px;
+  display:grid; place-items:center;
+  border-radius:50%;
+  background:rgba(200,166,98,.22);
+  border:1px solid rgba(200,166,98,.5);
+  color:var(--forest,#0F3A2C);
+  font-size:.62rem; font-weight:800; line-height:1;
+}
+.pwa-sheet-steps b{ font-weight:700; color:var(--forest-deep,#08251B); }
+.pwa-sheet-hint{
+  margin:11px 0 0; font-size:.68rem; line-height:1.5;
+  color:rgba(27,38,33,.55);
+}
+.pwa-sheet-hint[hidden], .pwa-sheet-alt[hidden]{ display:none; }
+.pwa-sheet-alt{
+  margin:6px 0 0; padding-top:8px;
+  border-top:1px solid rgba(200,166,98,.3);
+  font-size:.68rem; line-height:1.5; color:rgba(27,38,33,.6);
+}
+
+@media (max-width:680px){
+  .pwa-install{ height:35px; padding:0 13px 0 9px; gap:5px; font-size:.65rem; letter-spacing:.06em; }
+  .pwa-install svg{ width:14px; height:14px; }
+  .pwa-sheet{ width:min(93vw,352px); }
+  /* 설치 버튼이 한 줄 더 서므로 푸터 아래 여백을 늘린다 */
+  body.pwa-ready .site-footer{ padding-bottom:calc(32px + 150px); }
+}
+
+@media (prefers-reduced-motion:reduce){
+  .pwa-install:hover{ transform:none; }
+  .pwa-sheet{ transition:none; }
+}
+
+@media print{
+  .pwa-install, .pwa-sheet, .footer-install{ display:none !important; }
+}

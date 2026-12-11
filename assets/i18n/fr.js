@@ -298,5 +298,17 @@ window.B9_DICT.fr = {
   "footer.link7": "Naver Place",
   "footer.note": "Classé au Blue Ribbon Survey 2027 de Séoul · SAISON HIVER 2026",
   "mbest.sub": "Mise à jour chaque matin avec les commandes réelles du café. Le classement repart de zéro le 1er de chaque mois.",
-  "mbest.updated": "Au {date}"
+  "mbest.updated": "Au {date}",
+
+  /* PWA · ajouter à l’écran d’accueil */
+  "pwa.install": "Installer l’app",
+  "pwa.addHome": "Ajouter à l’écran d’accueil",
+  "pwa.installAria": "Ajouter Brunch Nine à l’écran d’accueil",
+  "pwa.footer": "Ajouter l’app à l’écran d’accueil",
+  "pwa.close": "Fermer",
+  "pwa.iosTitle": "Ajouter à l’écran d’accueil",
+  "pwa.iosStep1": "Touchez le bouton Partager (□↑) en bas",
+  "pwa.iosStep2": "Choisissez « Sur l’écran d’accueil »",
+  "pwa.iosHint": "Une fois ajouté, le site s’ouvre comme une app.",
+  "pwa.iosSafari": "Ce navigateur ne permet pas l’ajout. Ouvrez cette page dans Safari."
 };

@@ -333,5 +333,17 @@ window.B9_DICT.en = {
   "footer.link7": "Naver Place",
   "footer.note": "Listed in the 2027 Blue Ribbon Survey, Seoul · 2026 WINTER SEASON",
   "mbest.sub": "Updated every morning with real orders from our cafe. The ranking starts fresh on the 1st of each month.",
-  "mbest.updated": "As of {date}"
+  "mbest.updated": "As of {date}",
+
+  /* PWA · add to home screen */
+  "pwa.install": "Install app",
+  "pwa.addHome": "Add to Home Screen",
+  "pwa.installAria": "Add Brunch Nine to your home screen",
+  "pwa.footer": "Save to home screen",
+  "pwa.close": "Close",
+  "pwa.iosTitle": "Add to Home Screen",
+  "pwa.iosStep1": "Tap the Share button (□↑) at the bottom",
+  "pwa.iosStep2": "Choose “Add to Home Screen”",
+  "pwa.iosHint": "Once added, it opens like an app.",
+  "pwa.iosSafari": "This browser can’t add the app. Please open this page in Safari."
 };

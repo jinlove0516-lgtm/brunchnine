@@ -16,6 +16,13 @@
 <link rel="alternate" hreflang="fr" href="https://brunch9.kr/?lang=fr">
 <link rel="alternate" hreflang="x-default" href="https://brunch9.kr/">
 <meta name="theme-color" content="#1E4D3B">
+<!-- 홈 화면에 추가(PWA) — 루트 홈페이지용. /cal-9/ 는 자체 manifest(scope "/cal-9/")를 쓴다 -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="브런치나인">
+<meta name="application-name" content="브런치나인">
+<link rel="manifest" href="/manifest.json?v=20261211pwa">
 <script>
 /* 언어 결정: ?lang= 가 있을 때만 그 언어, 없으면 항상 한국어. (이전 선택을 저장해 두고 되살리지 않는다) */
 (function(){try{
@@ -63,8 +70,9 @@
 <meta name="twitter:image" content="https://brunch9.kr/assets/og-image.jpg">
 
 <link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192">
 <link rel="icon" type="image/png" href="assets/icon-512.png" sizes="512x512">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1370,6 +1378,7 @@
       <a href="#visit" data-i18n="footer.link5">매장 안내</a>
       <a href="#game" data-i18n="footer.link6">🎄 게임 3종 즐기기</a>
       <a href="https://map.naver.com/p/entry/place/1603750363" target="_blank" rel="noopener" data-i18n="footer.link7">네이버 플레이스</a>
+      <a class="footer-install" href="#install" data-pwa-trigger><span aria-hidden="true">📲</span> <span data-i18n="pwa.footer">홈 화면에 앱으로 추가</span></a>
     </div>
   </div>
   <div class="wrap footer-bottom">
@@ -1383,6 +1392,11 @@
 <!-- 카페 BGM 플레이어 · 맨 위로 -->
 <audio id="bgmAudio" src="assets/bgm-cafe-xmas.mp3" loop preload="auto" playsinline></audio>
 <div class="floating-actions">
+  <button class="pwa-install" id="pwaInstall" type="button" aria-label="브런치나인 홈 화면에 추가" data-i18n-attr="aria-label:pwa.installAria">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.2" y="2.6" width="11.6" height="18.8" rx="2.4"/><path d="M10.5 5.4h3"/><path d="M12 10.4v5.1"/><path d="M9.9 13.3 12 15.4l2.1-2.1"/></svg>
+    <span class="pwa-txt-install" data-i18n="pwa.install">앱으로 설치</span>
+    <span class="pwa-txt-home" data-i18n="pwa.addHome">홈 화면에 추가</span>
+  </button>
   <button class="bgm-toggle" id="bgmToggle" type="button" aria-pressed="false" aria-label="카페 BGM 켜기" data-state="off">
     <span class="bgm-ico" aria-hidden="true">
       <svg class="bgm-ico-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 8.6H3.4v6.8h3.1L11 19V5Z"/><path d="M15.2 8.9a4.4 4.4 0 0 1 0 6.2"/><path d="M18 6.2a8.2 8.2 0 0 1 0 11.6"/></svg>
@@ -1391,6 +1405,22 @@
     <span class="bgm-txt">BGM <b>ON</b></span>
   </button>
 </div>
+
+<!-- 홈 화면에 추가 안내 (iOS 사파리 등) -->
+<div class="pwa-sheet" id="pwaSheet" role="dialog" aria-labelledby="pwaSheetTitle" aria-hidden="true">
+  <div class="pwa-sheet-card">
+    <button class="pwa-sheet-x" id="pwaSheetClose" type="button" aria-label="닫기" data-i18n-attr="aria-label:pwa.close">✕</button>
+    <p class="pwa-sheet-eyebrow">BRUNCH NINE APP</p>
+    <h2 class="pwa-sheet-title" id="pwaSheetTitle" data-i18n="pwa.iosTitle">홈 화면에 추가</h2>
+    <ol class="pwa-sheet-steps">
+      <li><span class="pwa-step-no" aria-hidden="true">1</span><span data-i18n="pwa.iosStep1">하단 <b>공유</b> 버튼(□↑)을 누릅니다</span></li>
+      <li><span class="pwa-step-no" aria-hidden="true">2</span><span data-i18n="pwa.iosStep2"><b>홈 화면에 추가</b>를 선택합니다</span></li>
+    </ol>
+    <p class="pwa-sheet-hint" data-i18n="pwa.iosHint">한 번 추가하면 앱처럼 바로 열립니다.</p>
+    <p class="pwa-sheet-alt" id="pwaSheetAlt" hidden data-i18n="pwa.iosSafari">지금 브라우저에서는 추가할 수 없어요. 사파리에서 열어 주세요.</p>
+  </div>
+</div>
+
 <button class="to-top" id="toTop" type="button" aria-label="맨 위로" data-i18n-attr="aria-label:a11y.toTop">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
@@ -1400,6 +1430,7 @@
 <script src="showcase/menu.js?v=20261210bgm" defer></script>
 <script src="assets/signature-stage.js?v=20261210chip" defer></script>
 <script src="script.js?v=20261210bgm" defer></script>
+<script src="assets/pwa-install.js?v=20261211pwa" defer></script>
 <script>
 /* 시그니처 쇼케이스 배너 — 현재 언어를 /showcase/ 로 넘긴다 */
 (function () {

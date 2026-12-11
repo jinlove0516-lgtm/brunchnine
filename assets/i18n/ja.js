@@ -314,5 +314,17 @@ window.B9_DICT.ja = {
   "footer.link7": "NAVERプレイス",
   "footer.note": "ブルーリボンサーベイ ソウル2027 掲載 · 2026 WINTER SEASON",
   "mbest.sub": "店舗での実際のご注文データを毎朝反映しています。毎月1日に新しく集計します。",
-  "mbest.updated": "{date} 集計時点"
+  "mbest.updated": "{date} 集計時点",
+
+  /* PWA · ホーム画面に追加 */
+  "pwa.install": "アプリをインストール",
+  "pwa.addHome": "ホーム画面に追加",
+  "pwa.installAria": "ブランチナインをホーム画面に追加",
+  "pwa.footer": "ホーム画面にアプリを追加",
+  "pwa.close": "閉じる",
+  "pwa.iosTitle": "ホーム画面に追加",
+  "pwa.iosStep1": "画面下の共有ボタン（□↑）をタップします",
+  "pwa.iosStep2": "「ホーム画面に追加」を選びます",
+  "pwa.iosHint": "一度追加すれば、アプリのようにすぐ開きます。",
+  "pwa.iosSafari": "このブラウザでは追加できません。Safari で開いてください。"
 };
