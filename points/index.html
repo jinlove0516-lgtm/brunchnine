@@ -2839,7 +2839,12 @@ body.is-pad .padok .bar i{background:#235d6b}
   var popupParam = /[?&]popup/.test(q);
   var fullParam = /[?&]full/.test(q);
   function popupFit(){ return window.innerWidth <= 440 && window.innerHeight <= 720; }
-  function applyPopup(){ $('body').classList.toggle('is-popup', isAdmin && !fullParam && (popupParam || popupFit())); }
+  function applyPopup(){
+    var on = isAdmin && !fullParam && (popupParam || popupFit());
+    $('body').classList.toggle('is-popup', on);
+    /* POS 위젯이 창을 찾을 때 쓰는 제목 — 일반 창(브런치나인 포인트)과 겹치지 않게 */
+    document.title = on ? '브런치나인 포인트 · POS' : '브런치나인 포인트';
+  }
   applyPopup();
   if(!popupParam) window.addEventListener('resize', applyPopup);
 
