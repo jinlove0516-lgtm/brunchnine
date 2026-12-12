@@ -6,12 +6,9 @@ rem  Windows 10 / 11, no install, no admin rights, no script host.
 rem  This file is pure ASCII. The C# source sits at the very end of
 rem  this file; it is extracted with findstr/more and compiled by the
 rem  .NET Framework csc.exe that already ships with Windows.
-rem  The first run also drops a copy of the widget into this user's
-rem  Startup folder, so the button is back on screen every time the
-rem  POS PC is switched on. No console, no script host, no registry.
 rem ====================================================================
 
-set "APPVER=20261212.1"
+set "APPVER=20261211.2"
 set "DIR=%LOCALAPPDATA%\BrunchNinePoints"
 set "EXE=%DIR%\Brunch9Point.exe"
 set "NEW=%DIR%\Brunch9Point.new.exe"
@@ -108,16 +105,11 @@ pause
 exit /b 1
 :::B9CS_SOURCE_START
 // =====================================================================
-//  Brunchnine Points - POS floating launcher (build 20261212.1)
+//  Brunchnine Points - POS floating launcher (build 20261211.2)
 //  A slim 68x34 gold-edged "9 POINT" pill that floats above the POS screen;
 //  pressing it opens (or tucks away) the points window .../points/?admin=1&popup=1.
 //  Sizing is pinned (AutoScaleMode.None + ClientSize + GraphicsUnit.Pixel) so
 //  Windows DPI scaling cannot stretch the window or shift the drawn text.
-//  On the first run the program copies itself into the current user's Startup
-//  folder (Startup\Brunch9Point.exe), so the pill comes back by itself every
-//  time the POS PC is switched on - a winexe copy, so no console window flashes
-//  and no script host or registry Run key is involved. Started that way it shows
-//  only the pill and leaves the POS screen alone until it is touched.
 //  Pure C# 4/5, WinForms + user32 P/Invoke. Compiled by the Windows built-in
 //  csc.exe as a /target:winexe program: no script host, no encoded payload,
 //  no admin rights and no installer are involved.
@@ -132,12 +124,6 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using System.Windows.Forms;
-
-[assembly: System.Reflection.AssemblyTitle("Brunch Nine Point Widget")]
-[assembly: System.Reflection.AssemblyProduct("Brunchnine Points")]
-[assembly: System.Reflection.AssemblyCompany("Brunchnine")]
-[assembly: System.Reflection.AssemblyVersion("2026.12.12.1")]
-[assembly: System.Reflection.AssemblyFileVersion("2026.12.12.1")]
 
 namespace BrunchninePoints
 {
@@ -265,160 +251,6 @@ namespace BrunchninePoints
         }
     }
 
-
-    // ---- Windows Start-up registration -----------------------------------
-    // Windows launches the .exe / .lnk / .bat files that sit in this user's
-    // Startup folder. The widget keeps a copy of its own winexe there, so the
-    // pill returns by itself after every POS reboot and nothing flashes: a
-    // winexe has no console window, and no script host, encoded payload or
-    // registry Run key is involved (AhnLab Safe Transaction flags those).
-    // The copy is refreshed only when a newer build runs here, and every step
-    // is best effort - a locked Startup folder must never stop the widget.
-    internal static class AutoStart
-    {
-        public const string CopyName = "Brunch9Point.exe";
-
-        public static string Folder()
-        {
-            try
-            {
-                return Environment.GetFolderPath(Environment.SpecialFolder.Startup);
-            }
-            catch (Exception)
-            {
-                return "";
-            }
-        }
-
-        public static string Target()
-        {
-            string d = Folder();
-            if (d == null || d.Length == 0)
-            {
-                return "";
-            }
-            return Path.Combine(d, CopyName);
-        }
-
-        public static string Self()
-        {
-            try
-            {
-                return Application.ExecutablePath;
-            }
-            catch (Exception)
-            {
-                return "";
-            }
-        }
-
-        private static bool SameFile(string a, string b)
-        {
-            try
-            {
-                return string.Equals(Path.GetFullPath(a), Path.GetFullPath(b), StringComparison.OrdinalIgnoreCase);
-            }
-            catch (Exception)
-            {
-                return false;
-            }
-        }
-
-        // True when Windows started us from the Startup folder copy.
-        public static bool RunningFromStartup()
-        {
-            string t = Target();
-            string x = Self();
-            return t.Length != 0 && x.Length != 0 && SameFile(t, x);
-        }
-
-        // Put this build into the Startup folder (first run) or refresh an older
-        // copy left by a previous build. Returns true when the entry is there.
-        public static bool Ensure()
-        {
-            try
-            {
-                string t = Target();
-                string x = Self();
-                if (t.Length == 0 || x.Length == 0)
-                {
-                    Log("startup folder not found");
-                    return false;
-                }
-                if (SameFile(t, x))
-                {
-                    // Already running from the Startup copy.
-                    return true;
-                }
-                if (File.Exists(t) && SameBuild(t, x))
-                {
-                    return true;
-                }
-                string dir = Path.GetDirectoryName(t);
-                if (dir != null && dir.Length > 0 && !Directory.Exists(dir))
-                {
-                    Directory.CreateDirectory(dir);
-                }
-                File.Copy(x, t, true);
-                bool ok = File.Exists(t);
-                Log(ok ? "startup entry ready: " + t : "startup copy missing after copy");
-                return ok;
-            }
-            catch (Exception ex)
-            {
-                Log("startup entry failed: " + ex.Message);
-                return false;
-            }
-        }
-
-        private static bool SameBuild(string copy, string self)
-        {
-            string a = VersionOf(copy);
-            string b = VersionOf(self);
-            return a.Length != 0 && a == b;
-        }
-
-        private static string VersionOf(string path)
-        {
-            try
-            {
-                FileVersionInfo v = FileVersionInfo.GetVersionInfo(path);
-                if (v == null || v.FileVersion == null)
-                {
-                    return "";
-                }
-                return v.FileVersion.Trim();
-            }
-            catch (Exception)
-            {
-                return "";
-            }
-        }
-
-        // Small breadcrumb in %LOCALAPPDATA%\BrunchNinePoints\startup.log so a
-        // blocked or unwritable Startup folder can be seen afterwards.
-        public static void Log(string line)
-        {
-            try
-            {
-                string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "BrunchNinePoints");
-                if (!Directory.Exists(dir))
-                {
-                    Directory.CreateDirectory(dir);
-                }
-                string file = Path.Combine(dir, "startup.log");
-                if (File.Exists(file) && new FileInfo(file).Length > 16384)
-                {
-                    File.Delete(file);
-                }
-                File.AppendAllText(file, DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "  " + line + Environment.NewLine, Encoding.UTF8);
-            }
-            catch (Exception)
-            {
-            }
-        }
-    }
-
     internal sealed class Widget : Form
     {
         private const string Url = "https://brunch9.kr/points/?admin=1&popup=1";
@@ -431,7 +263,6 @@ namespace BrunchninePoints
         private const string Caption = "\uBE0C\uB7F0\uCE58\uB098\uC778 \uD3EC\uC778\uD2B8";
 
         private readonly string stateDir;
-        private readonly bool autoStarted;
         private readonly string stateFile;
         private readonly string profileDir;
         private readonly string browser;
@@ -450,9 +281,8 @@ namespace BrunchninePoints
         private Point startPt = Point.Empty;
         private Point startLoc = Point.Empty;
 
-        public Widget(bool startedByWindows)
+        public Widget()
         {
-            autoStarted = startedByWindows;
             stateDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "BrunchNinePoints");
             stateFile = Path.Combine(stateDir, "button-pos.txt");
             profileDir = Path.Combine(stateDir, "chrome-profile");
@@ -529,10 +359,6 @@ namespace BrunchninePoints
                 SavePos();
             };
             menu.Items.Add(miReset);
-
-            ToolStripMenuItem miStart = new ToolStripMenuItem("\uC2DC\uC791\uD504\uB85C\uADF8\uB7A8 \uC790\uB3D9 \uC2E4\uD589 \uD655\uC778");
-            miStart.Click += delegate { ShowStartupState(); };
-            menu.Items.Add(miStart);
 
             menu.Items.Add(new ToolStripSeparator());
 
@@ -1043,12 +869,6 @@ namespace BrunchninePoints
 
         private void OnFirstShow()
         {
-            // Windows started us at logon: show only the pill. The points window is
-            // one tap away and must not cover the POS screen while the POS boots.
-            if (autoStarted)
-            {
-                return;
-            }
             // Open the points window together with the button, unless it is already up.
             IntPtr h = GetAppWindow();
             if (h == IntPtr.Zero)
@@ -1060,27 +880,6 @@ namespace BrunchninePoints
                 appShown = true;
                 ShowApp();
             }
-        }
-
-        // Right-click menu: say clearly whether the pill comes back at logon,
-        // and put it back in the Startup folder if it went missing.
-        private void ShowStartupState()
-        {
-            bool ok = AutoStart.Ensure();
-            string t = AutoStart.Target();
-            string msg;
-            if (ok)
-            {
-                msg = "PC\uB97C \uCF24 \uB54C\uB9C8\uB2E4 \uC774 9 POINT \uBC84\uD2BC\uC774 \uC790\uB3D9\uC73C\uB85C \uB739\uB2C8\uB2E4. \uB4F1\uB85D \uD30C\uC77C:\r\n" + t;
-            }
-            else
-            {
-                msg = "PC \uC2DC\uC791 \uC2DC \uC790\uB3D9 \uC2E4\uD589\uC744 \uB4F1\uB85D\uD558\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4. \uB4F1\uB85D \uC704\uCE58:\r\n"
-                    + (t.Length != 0 ? t : "%APPDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\Startup")
-                    + "\r\n\r\n\uBCF4\uC548 \uD504\uB85C\uADF8\uB7A8\uC774 \uB9C9\uC558\uC744 \uC218 \uC788\uC2B5\uB2C8\uB2E4.\r\n\uB85C\uADF8: %LOCALAPPDATA%\\BrunchNinePoints\\startup.log";
-            }
-            MessageBox.Show(msg, Caption,
-                MessageBoxButtons.OK, ok ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
         }
 
         private void OnTick()
@@ -1146,22 +945,11 @@ namespace BrunchninePoints
             {
             }
 
-            // One run registers the pill in the POS PC's Start-up folder.
-            bool startedByWindows = false;
-            try
-            {
-                startedByWindows = AutoStart.RunningFromStartup();
-                AutoStart.Ensure();
-            }
-            catch (Exception)
-            {
-            }
-
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             try
             {
-                Application.Run(new Widget(startedByWindows));
+                Application.Run(new Widget());
             }
             catch (Exception ex)
             {
