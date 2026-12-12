@@ -40,6 +40,12 @@
     --c-biz:#3a7f96;
     --c-debt:#7d6ba6;
     --ok:#3f8a6b;
+    --p-todo:#2a6f7f;
+    --p-today:#a8792a;
+    --p-known:#3f8a6b;
+    --p-missed:#c4664a;
+    --p-hold:#7d6ba6;
+    --p-research:#3a7f96;
     --shadow:0 10px 30px rgba(18,52,61,.10);
   }
   @media (prefers-color-scheme: dark){
@@ -60,6 +66,12 @@
       --c-biz:#71b3c7;
       --c-debt:#a998ce;
       --ok:#6dbb95;
+      --p-todo:#8ec7d4;
+      --p-today:#e0bd72;
+      --p-known:#6dbb95;
+      --p-missed:#e08c6d;
+      --p-hold:#a998ce;
+      --p-research:#71b3c7;
       --shadow:0 12px 34px rgba(0,0,0,.35);
     }
   }
@@ -132,6 +144,12 @@
   .cell.sun .d{color:var(--c-review)}
   .cell.sat .d{color:var(--c-biz)}
   .cell.today{box-shadow:inset 0 0 0 1.5px var(--gold);border-radius:8px}
+  .cell.pm::after{content:'';position:absolute;top:3px;right:4px;width:5px;height:5px;border-radius:50%;background:var(--p-todo)}
+  .cell.pm-missed::after{background:var(--p-missed)}
+  .cell.pm-today::after{background:var(--p-today)}
+  .cell.pm-hold::after{background:var(--p-hold)}
+  .cell.pm-research::after{background:var(--p-research)}
+  .cell.sel.pm::after{box-shadow:0 0 0 1.5px var(--sel-bg)}
   .cell.sel{background:var(--sel-bg)}
   .cell.sel .d,.cell.sel .cnt{color:var(--sel-fg);opacity:1}
   .cell.sel.today{box-shadow:inset 0 0 0 1.5px var(--gold)}
@@ -166,11 +184,66 @@
   .pill.done{color:var(--ok);border-color:rgba(63,138,107,.4)}
   .pill.next{color:var(--gold);border-color:rgba(200,155,60,.45)}
   .pill.wait{color:var(--c-debt);border-color:rgba(125,107,166,.4)}
+  .pill.pp{font-weight:700;border-color:currentColor;opacity:.92}
+  .pp.todo{color:var(--p-todo)}
+  .pp.today{color:var(--p-today)}
+  .pp.known{color:var(--p-known)}
+  .pp.missed{color:var(--p-missed)}
+  .pp.hold{color:var(--p-hold)}
+  .pp.research{color:var(--p-research)}
+
+  /* 플랜·할일 현황판 */
+  .planboard{position:relative;margin:13px 0 2px;padding:13px 13px 11px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+  .planboard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--gold),rgba(200,155,60,0))}
+  .pb-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+  .pb-title{font-family:var(--f-display);font-size:15.5px;font-weight:400;letter-spacing:.01em}
+  .pb-sub{font-family:var(--f-mono);font-size:10.5px;color:var(--muted)}
+  .pb-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .pb-tile{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;padding:7px 8px 6px;border:1px solid var(--line);border-radius:11px;background:var(--surface-2);color:var(--text);font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+  .pb-tile .k{max-width:100%;font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pb-tile .v{font-family:var(--f-mono);font-size:16px;font-weight:700;line-height:1.1}
+  .pb-tile .v small{font-family:var(--f-body);font-size:9px;font-weight:600;color:var(--muted);margin-left:1px}
+  .pb-tile[data-p="today"] .v{color:var(--p-today)}
+  .pb-tile[data-p="todo"] .v{color:var(--p-todo)}
+  .pb-tile[data-p="known"] .v{color:var(--p-known)}
+  .pb-tile[data-p="missed"] .v{color:var(--p-missed)}
+  .pb-tile[data-p="hold"] .v{color:var(--p-hold)}
+  .pb-tile[data-p="research"] .v{color:var(--p-research)}
+  .pb-tile.on{border-color:var(--gold);background:rgba(200,155,60,.12)}
+  .pb-listhead{display:flex;align-items:center;gap:7px;margin:12px 0 4px;font-size:11.5px;font-weight:700;color:var(--muted)}
+  .pb-listhead::after{content:'';flex:1;height:1px;background:var(--line)}
+  .pb-reset{flex:0 0 auto;border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-size:10px;padding:2px 8px;border-radius:999px;cursor:pointer}
+  .pb-row{display:grid;grid-template-columns:46px minmax(0,1fr);gap:8px;width:100%;margin:0;padding:7px 2px;border:0;border-bottom:1px dashed var(--line);background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+  .pb-row:last-of-type{border-bottom:0}
+  .pb-row .dt{font-family:var(--f-mono);font-size:10.5px;color:var(--muted);line-height:1.35;padding-top:1px}
+  .pb-row .dt b{display:block;font-size:11.5px;color:var(--text);font-weight:700}
+  .pb-row .ti{min-width:0;font-size:12.5px;font-weight:650;line-height:1.36;letter-spacing:-.01em}
+  .pb-row .ti em{font-style:normal;font-weight:700}
+  .pb-row .ti span.sub{display:block;margin-top:2px;font-size:10.5px;font-weight:400;color:var(--muted);line-height:1.42;word-break:keep-all}
+  .pb-row .pp{margin-right:3px;font-size:8.5px;padding:1px 5px}
+  .pb-empty{font-size:11.5px;color:var(--muted);padding:7px 0 5px;line-height:1.5}
+  .pb-more{width:100%;margin-top:4px;border:1px dashed var(--line);border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-size:11px;padding:8px 0;cursor:pointer}
+  .pb-more:active{color:var(--text)}
+  details.pb-known{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+  details.pb-known > summary{list-style:none;cursor:pointer;font-size:11px;color:var(--muted);padding:5px 0}
+  details.pb-known > summary::-webkit-details-marker{display:none}
+  details.pb-known > summary::before{content:'＋ ';color:var(--gold)}
+  details.pb-known[open] > summary::before{content:'－ '}
+  details.routines{margin-top:10px;border-top:1px dashed var(--line);padding-top:6px}
+  details.routines > summary{list-style:none;cursor:pointer;font-size:11.5px;font-weight:700;color:var(--muted);padding:5px 0}
+  details.routines > summary::-webkit-details-marker{display:none}
+  details.routines > summary::before{content:'🤖 '}
+  .rt{font-size:10.5px;color:var(--muted);line-height:1.55;padding:2px 0}
+  .rt b{font-family:var(--f-mono);font-size:10px;color:var(--text);font-weight:700;margin-right:5px}
   .ev.contest{--c:var(--c-contest)}
   .ev.review{--c:var(--c-review)}
   .ev.biz{--c:var(--c-biz)}
   .ev.debt{--c:var(--c-debt)}
 
+  @media (min-width:860px){
+    .pb-tiles{grid-template-columns:repeat(6,1fr)}
+    .pb-row{grid-template-columns:60px minmax(0,1fr)}
+  }
   /* timeline */
   .tl-day{display:grid;grid-template-columns:56px 1fr;gap:10px;margin-bottom:16px}
   .tl-date{text-align:center}
@@ -299,7 +372,6 @@
     .grab{display:none}
     .tl-day{grid-template-columns:64px 1fr;gap:16px}
   }
-
   /* ===== PIN gate (cal-9 단독 비공개) ===== */
   body.locked{overflow:hidden}
   body.locked > :not(#gate):not(script):not(noscript):not(style):not(link){display:none !important}
@@ -361,6 +433,7 @@
     <div class="gate-foot">Brunch Nine · Magok</div>
   </div>
 </div>
+
 <div class="wrap">
 
   <header class="mast">
@@ -372,6 +445,8 @@
   </header>
 
   <section class="stamps" id="stamps" aria-label="이번 달 요약"></section>
+
+  <section class="planboard" id="planBoard" aria-label="플랜·할일 현황"></section>
 
   <nav class="chips" id="chips" aria-label="카테고리 필터"></nav>
 
@@ -763,7 +838,7 @@
 
   <div class="foot">
     <b>체험단 예약 안내</b> · 방문 하루 전까지 <b>010-7441-1968 문자만</b> (매장 전화·네이버 예약·당일·임의 방문 불가) · 월·수·목·금·토·일 11:00~17:00, 화요일 제외<br>
-    자료 기준 2026-12-11 19:20 · 브런치나인(마곡) 통합 캘린더
+    자료 기준 2026-12-12 09:00 · 브런치나인(마곡) 통합 캘린더
   </div>
 </div>
 
@@ -785,6 +860,11 @@
         <a href="https://aimusicstudio.store/contest.html" target="_blank" rel="noopener" data-u="https://aimusicstudio.store/contest.html">대회 페이지 ↗</a>
         <a href="https://www.instagram.com/p/DgzMD8cEkX6/" target="_blank" rel="noopener" data-u="https://www.instagram.com/p/DgzMD8cEkX6/">인스타 게시물 ↗</a>
         <a href="https://drive.google.com/drive/folders/106zAaim1kt5wSBgw7nfG6ZMx5wg7i58h" target="_blank" rel="noopener" data-u="https://drive.google.com/drive/folders/106zAaim1kt5wSBgw7nfG6ZMx5wg7i58h">드라이브 원본·증빙 ↗</a>
+        <a href="https://www.instagram.com/reel/DgznyN8PxqJ/" target="_blank" rel="noopener" data-u="https://www.instagram.com/reel/DgznyN8PxqJ/">개화 크림떡 인스타 릴스 ↗</a>
+        <a href="https://app.zillinks.com/information-agreement/TMnJD3DDgZ?e=a7sfwNT6997uSKHqZSL2Y2" target="_blank" rel="noopener" data-u="https://app.zillinks.com/information-agreement/TMnJD3DDgZ?e=a7sfwNT6997uSKHqZSL2Y2">소진공 성과조사 ↗</a>
+        <a href="https://m.place.naver.com/restaurant/1603750363/booking" target="_blank" rel="noopener" data-u="https://m.place.naver.com/restaurant/1603750363/booking">네이버 예약 상품 ↗</a>
+        <a href="https://www.daangn.com/kr/buy-sell/삼성-갤럭시탭-a7-lite-그라파이트-9만원-y1fxhnkxkbcy/" target="_blank" rel="noopener" data-u="https://www.daangn.com/kr/buy-sell/삼성-갤럭시탭-a7-lite-그라파이트-9만원-y1fxhnkxkbcy/">당근 A7 Lite 매물 ↗</a>
+        <a href="https://www.k-startup.go.kr" target="_blank" rel="noopener" data-u="https://www.k-startup.go.kr">K-Startup 공고 ↗</a>
         <a href="https://youtube.com/shorts/uUR-O63NR3I" target="_blank" rel="noopener" data-u="https://youtube.com/shorts/uUR-O63NR3I">유튜브 쇼츠 (v2) ↗</a>
         <a href="https://www.instagram.com/reel/DgzY-QIvUhm/" target="_blank" rel="noopener" data-u="https://www.instagram.com/reel/DgzY-QIvUhm/">인스타 릴스 (v2) ↗</a>
         <a href="https://www.ybmbooksam.com/s/i7l" target="_blank" rel="noopener" data-u="https://www.ybmbooksam.com/s/i7l">YBM북샘 접수 ↗</a>
@@ -817,6 +897,17 @@
   };
   var DOW = ['일','월','화','수','목','금','토'];
   var MONTHS = ['2026-12','2027-01'];
+
+  /* ---------- 플랜 구분 (대표님 요청 6종) ---------- */
+  var PSTAT = {
+    todo:     {n:'하기로한일', i:'🤝'},
+    today:    {n:'오늘할일',   i:'🔥'},
+    known:    {n:'알아본일',   i:'🔎'},
+    missed:   {n:'못한일',     i:'⏰'},
+    hold:     {n:'보류일',     i:'⏸'},
+    research: {n:'알아볼일',   i:'🧭'}
+  };
+  var PORDER = ['today','missed','todo','research','hold','known'];
 
   /* ---------- 공모전 출품 장부 ---------- */
   var WORKS = {
@@ -920,6 +1011,7 @@
       ],
       links:[
         {t:'인스타 게시물',u:'https://www.instagram.com/p/DgzMD8cEkX6/'},
+        {t:'인스타 릴스',u:'https://www.instagram.com/reel/DgznyN8PxqJ/'},
         {t:'드라이브 원본·증빙',u:'https://drive.google.com/drive/folders/106zAaim1kt5wSBgw7nfG6ZMx5wg7i58h'}
       ]
     },
@@ -996,8 +1088,49 @@
     }},
     {id:'v1211', date:'2026-12-11', time:'17:00', cat:'review', visit:true, st:'next', title:'체험단 방문 예정 · 010-****-9753', sub:'포블로그 1차 (12/12 토 → 12/11 금 17:00 변경)', d:{fields:[['연락처','010-****-9753'],['플랫폼','포블로그 1차 #417702'],['시간','2026-12-11(금) 17:00'],['제공','2인 30,900원 상당 (3택1 + 음료 L 2잔)']], body:['포블로그 1차 선정자입니다. 후기 마감은 12/24입니다.']}},
 
-    /* 12월 12일 */
-    {id:'r1212', date:'2026-12-12', time:'10:00', cat:'review', st:'next', deadline:true, title:'리뷰노트 #1579946 진행 확정', sub:'모집 마감 4일 전 · 12/12부터 진행 가능', d:{
+    /* 12월 11일 — 플랜 장부 (못한 일·알아본 일) */
+    {id:'m1211', date:'2026-12-11', cat:'biz', p:'missed', st:'wait', title:'적립·POS 단가표 확정 — 못 넘김', sub:'12/11 약속 → 12/12 오늘로 이동', d:{
+      body:['12/11 저녁에 “오늘 바로 홍보 페이지와 크몽 4호 등록까지 밀어붙이겠다”고 했지만 단가표 확정을 받지 못해 넘어갔습니다. 12/12 오늘 할 일로 옮겨 두었습니다.'],
+      fields:[['원래','2026-12-11 마감 약속'],['이동','2026-12-12 오늘할일'],['남은 일','단가표 확정 → 홍보 페이지 · 크몽 4호 · 규제 문구 수정']]
+    }},
+    {id:'k1211a', date:'2026-12-11', cat:'biz', p:'known', st:'done', title:'대체 태블릿 후보 4선 조사 (강서구 당근)', sub:'A7 Lite 8.7인치 9만 원 등 · 12/12 00:30 기준', d:{
+      body:['카솔 기기 반납에 대비해 강서구 당근 매물 중 brunch9.kr/points/가 돌아가는 8인치대 안드로이드를 추렸습니다.'],
+      fields:[['후보','갤럭시탭 A7 Lite 8.7인치 90,000원(화곡1동)'],['후보2','레노버 P12 100,000원(등촌동) · 샤오신패드 2024 120,000원(가양동) · 레노버 TB-X606F 36,000원(방화1동)'],['기준','국내 정품 · 한글 설정 그대로 · 크롬으로 포인트 화면 표시']]
+    }},
+    {id:'k1211b', date:'2026-12-11', cat:'biz', p:'known', st:'done', title:'소진공 크라우드펀딩 성과조사 조건 확인', sub:'데스크탑 크롬 + 홈택스 공동인증서 · ~12/18 18:00', d:{
+      body:['우리동네 크라우드 펀딩 지원사업 사후 성과조사는 공동인증서가 필요해 PC(노트북 크롬)에서 해야 합니다. 12/18 18:00 마감입니다.'],
+      links:[{t:'성과조사 링크',u:'https://app.zillinks.com/information-agreement/TMnJD3DDgZ?e=a7sfwNT6997uSKHqZSL2Y2'}]
+    }},
+    {id:'k1211c', date:'2026-12-11', cat:'review', p:'known', st:'done', title:'포포몬 2차(361069) 검수 통과 · 모집 열림 확인', sub:'~12/17 모집 · 지원자 풀이 약해 수시 선정', d:{
+      body:['포포몬 2차가 검수 통과돼 모집이 열렸지만 초반이라 지원자 풀이 약합니다. 모집 마감 전까지 좋은 블로거가 들어오는 대로 바로 선정합니다.']
+    }},
+
+    /* 12월 12일 — 오늘 할 일 */
+    {id:'t1212a', date:'2026-12-12', cat:'biz', p:'today', st:'next', title:'적립·POS 단가표 확정 → 홍보 페이지 + 크몽 4호', sub:'12/11 못 넘김 · 단가표 초안은 전달, 확정만 남음', d:{
+      body:['12/11 저녁에 올린 써브웨이식 옵션 단가표 초안을 확정하고, 홍보 페이지 제작과 크몽 4호 등록, docs/points-saas-summary.md 규제 문구 수정까지 한 번에 마무리합니다.','대표님 지시(12/11 23:56)대로 카솔은 신사업 구성에서 완전히 빼고, 경쟁사 비교나 홍보 문구에도 넣지 않습니다.'],
+      fields:[['기본','월 14,900원 · 적립·POS 코어(태블릿 미포함)'],['옵션','태블릿+거치대 +15,000 · 게임 +9,900 · 홈페이지+QR 메뉴판 +14,900'],['묶음','풀 패키지 월 49,000원 (5,700원 할인)'],['초기','세팅·기존 회원 CSV 이관 49,000원 (초기 10곳 0원)'],['규제','포인트 충전 없음(적립만) · 문자는 사장님 본인 계정(타스온·알리고) 연동 발송'],['남은 일','홍보 페이지 · 크몽 4호 등록 · points-saas-summary.md 문구 수정']],
+      links:[{t:'포인트 시스템',u:'https://brunch9.kr/points/'},{t:'크몽 2호',u:'https://kmong.com/gig/906108'}]
+    }},
+    {id:'t1212b', date:'2026-12-12', cat:'biz', p:'todo', st:'wait', title:'유튜브 롱폼 일본어 자막(.srt) 업로드 · 전화번호 통일', sub:'대표님 확인 필요 · downloads/brunch9-longform-20261211-ja.srt', d:{
+      body:['12/11 공개한 8분 45초 롱폼에 일본어 자막(.srt)을 올리고, 설명란 전화번호를 한 가지로 통일합니다.','브라우저 파일창 제약 때문에 자막 파일 업로드는 유튜브 스튜디오에서 대표님이 한 번 올려 주셔야 합니다. 전화번호는 매장 02-6373-4123과 안심번호 0507-1492-4123 중 하나로 정해야 합니다.'],
+      fields:[['자막','downloads/brunch9-longform-20261211-ja.srt (일본어)'],['전화','02-6373-4123 (매장) / 0507-1492-4123 (안심번호) — 택1'],['영상','https://youtu.be/uY9NrOb__p0']],
+      links:[{t:'유튜브 롱폼',u:'https://youtu.be/uY9NrOb__p0'}]
+    }},
+    {id:'t1212c', date:'2026-12-12', cat:'review', p:'research', st:'next', title:'네이버 예약 상품 평점 2.75(리뷰 6건) 확인 · 개선안', sub:'플레이스 별점 4.82와 별개 · 예약 전환에 영향', d:{
+      body:['네이버 예약 상품에 붙은 평점이 2.75(리뷰 6건)로 낮게 떠 있습니다. 플레이스 별점 4.82와는 별도로 예약 전환에 영향을 주니 상품 구성·금액 표기·리뷰 응대를 어떻게 손볼지 정리합니다.'],
+      fields:[['현재','네이버 예약 상품 평점 2.75 · 리뷰 6건'],['대조','플레이스 별점 4.82'],['할 일','상품 구성·금액 표기·리뷰 응대 개선안 정리']],
+      links:[{t:'네이버 예약 상품',u:'https://m.place.naver.com/restaurant/1603750363/booking'}]
+    }},
+    {id:'t1212d', date:'2026-12-12', cat:'biz', p:'todo', st:'next', title:'카솔 해지 준비 — 약정·위약금 확인 + 회원 CSV 이관', sub:'기기는 반납 · 대체 8인치 태블릿 마련', d:{
+      body:['카솔(월 11만 원)을 해지하기 전에 약정 잔여·위약금을 확인하고, 기존 적립 회원을 자체 포인트(brunch9.kr/points/)로 옮길 CSV를 받아 둡니다.','카솔이 준 태블릿은 해지 시 반납해야 해서 같은 크기(8인치대) 안드로이드 태블릿을 따로 마련합니다. 12/12 00:30 기준 강서구 당근 매물로 갤럭시탭 A7 Lite 8.7인치 90,000원(화곡1동), 레노버 P12 100,000원(등촌동), 샤오신패드 2024 120,000원(가양동)을 확인해 뒀습니다.'],
+      fields:[['해지 전','약정 잔여·위약금 확인 · 12월 안 미납 정리'],['이관','기존 회원 CSV → 자체 포인트 시스템'],['기기','8인치대 안드로이드 태블릿 · A7 Lite 8.7인치 90,000원 후보(실물·충전기 확인)']],
+      links:[{t:'포인트 시스템',u:'https://brunch9.kr/points/'},{t:'당근 A7 Lite 매물',u:'https://www.daangn.com/kr/buy-sell/삼성-갤럭시탭-a7-lite-그라파이트-9만원-y1fxhnkxkbcy/'}]
+    }},
+    {id:'t1212e', date:'2026-12-12', cat:'review', p:'research', st:'wait', title:'포블로그 1차 카톡 CS 정정 전송 확인', sub:'네이버 예약·매장 전화 → 010-7441-1968 문자만', d:{
+      body:['포블로그 1차(#417702)는 모집 시작 후 본문 수정과 개별 메시지가 막혀 있어 공식 카톡 CS로만 이용 안내 문구 정정을 요청할 수 있습니다. 보내신 뒤 정정 반영 여부만 확인하면 됩니다.'],
+      fields:[['캠페인','포블로그 1차 #417702 「[서울/마곡동] 브런치나인 1차」'],['요청','하루 전까지 010-7441-1968 문자 예약만 가능 (매장 전화·네이버 예약 불가)']]
+    }},
+    {id:'r1212', date:'2026-12-12', time:'10:00', cat:'review', p:'todo', st:'next', deadline:true, title:'리뷰노트 #1579946 진행 확정', sub:'모집 마감 4일 전 · 12/12부터 진행 가능', d:{
       body:['리뷰노트는 모집 마감(12/16) 4일 전부터만 [진행하기]가 열립니다. 진행하면 선정자 20명의 연락처가 공개되고 자동 당첨 알림톡이 나갑니다.','진행 직후 20명 전원에게 “네이버 예약·매장 전화 불가, 010-7441-1968 문자만” 안내 문자를 보낼 예정입니다.'],
       fields:[['캠페인','리뷰노트 #1579946 「[서울/강서구] 브런치나인」'],['선정','20 / 20 (12/11 홍민제 보충)'],['체험','12/17~12/30 · 후기 마감 12/30']]
     }},
@@ -1012,32 +1145,54 @@
     {id:'b1213', date:'2026-12-13', time:'21:30', cat:'biz', st:'next', title:'주간 SNS 영상 성과 리포트', sub:'매주 일요일 21:30 · 첫 실행', d:{body:['유튜브·인스타·틱톡·스레드·X 조회·댓글과 유입을 묶어 주간 성과를 정리하는 루틴입니다.']}},
 
     /* 12월 15일 */
-    {id:'r1215', date:'2026-12-15', cat:'review', st:'wait', deadline:true, title:'세이뷰 1차 김해남 참여 확정 마감', sub:'미확정 시 자동 취소 → 남은 11명에서 재선정', d:{
+    {id:'r1215', date:'2026-12-15', cat:'review', p:'todo', st:'wait', deadline:true, title:'세이뷰 1차 김해남 참여 확정 마감', sub:'미확정 시 자동 취소 → 남은 11명에서 재선정', d:{
       body:['세이뷰 1차 #340e9850의 마지막 자리입니다. 김해남(봉봉랜드)이 12/15까지 [참여할게요]를 눌러야 확정되고, 응답이 없으면 자동 취소되어 남은 신청자 11명 중에서 다시 선정합니다.'],
       fields:[['캠페인','세이뷰 340e9850 「브런치·파스타 2인 식사 체험」'],['확정','별나·제니제이·supremas0330·이민희 (4명)'],['대기','김해남 12/15까지 · 후기 마감 12/23']]
     }},
-    {id:'b1215', date:'2026-12-15', time:'15:00', cat:'biz', st:'next', title:'네이버 복구 · 클립 · 애즈 세팅', sub:'네이버 로그인 재개 후 일괄 작업', d:{body:['네이버 로그인 제한이 풀리는 대로 클립 업로드와 플레이스·블로그·검색광고 세팅을 한 번에 처리하는 예약 작업입니다.']}},
+    {id:'b1215', date:'2026-12-15', time:'15:00', cat:'biz', p:'todo', st:'next', title:'네이버 로그인 복구 · 클립 · 애즈 · 쿠폰제목 · 2번사진 정비', sub:'로그인 재개 후 하루 1건 분산 발행 · 대표님 인증 필요', d:{
+      body:['네이버 로그인 제한이 풀리는 대로 클립·블로그·스마트플레이스·검색광고를 한 번에 점검합니다.','같은 날 클립·블로그를 몰아 올리면 검색 품질 필터에 걸릴 수 있어 12/15에는 클립 1편만 올리고 나머지는 12/16~18에 하루 1건씩 나눠 올립니다.','ChatGPT 비즈니스 허브 인증은 플레이스 대표번호가 안심번호라 전화 인증이 막혀 있어, 매장 실제 번호로 잠깐 바꿔 인증한 뒤 다시 안심번호로 되돌립니다(번호 변경 전 대표님 확인 필요).'],
+      fields:[['로그인','brunch009 네이버 · vault 비밀번호 사용'],['클립','12/15 클립 1편만 업로드 → 나머지 12/16~18 하루 1건'],['플레이스','혜택 카드 쿠폰 제목이 잘리지 않게 정리 · 1번 대표사진 블루리본 유지, 2번 자리에 먹음직한 대표 메뉴'],['대표키워드','지역어 반복 없이 브런치·샐러드·프렌치토스트·뇨끼·데이트 + 연말·송년 키워드 1칸'],['네이버애즈','998210 · 보상쿠폰 11,691원(28110756, ~2027-03-03) 적용·잔액 확인'],['인증','ChatGPT 비즈니스 허브 프로필 — 번호 바꿔 인증 후 안심번호 복구'],['미루기','유료 충전·광고 집행 변경은 대표님 승인 없이 하지 않음']],
+      links:[{t:'포인트 시스템',u:'https://brunch9.kr/points/'}]
+    }},
 
     /* 12월 16일 */
-    {id:'r1216a', date:'2026-12-16', cat:'review', st:'wait', deadline:true, title:'베스트·모두의체험단 모집 마감', sub:'베스트 신청 0/5 · 모두의 10/10 정원 충족', d:{
+    {id:'r1216a', date:'2026-12-16', cat:'review', p:'todo', st:'wait', deadline:true, title:'베스트·모두의체험단 모집 마감', sub:'베스트 신청 0/5 · 모두의 10/10 정원 충족', d:{
       body:['베스트 체험단(a002a280)은 12/16까지 모집인데 신청자가 0명입니다. 모두의체험단(#3343)은 10/10으로 이미 정원을 채웠습니다.'],
       fields:[['베스트','모집 12/2~12/16 · 신청 0/5 · 게시물 마감 2027-01-03'],['모두의','#3343 모집 12/16 마감 · 발표 12/17 · 후기 12/31']]
     }},
-    {id:'b1216', date:'2026-12-16', time:'14:00', cat:'biz', st:'next', title:'함박 신규브랜드 창업지원금 사전준비', sub:'모두의 창업 · AI바우처 · 제조업 지원사업', d:{
-      body:['2027년 지원금을 미리 준비하는 자리입니다. 홈택스 업종 추가와 별도 사업자 중 무엇이 창업감면·자격에 유리한지, 비조리 함박·밀키트 BM으로 어떤 지원사업에 붙을 수 있는지, 공장 없이 OEM·위탁생산으로 제조업 지원사업 요건을 맞출 수 있는지 비교합니다.'],
-      fields:[['사업자','브런치나인(개업 2022-09-16) · 업태 일반음식점(브런치)·정보통신업'],['확인','2027-01-11 모두의 창업 공고']]
+    {id:'b1216', date:'2026-12-16', time:'14:00', cat:'biz', p:'todo', st:'next', title:'함박 신규브랜드 창업지원금 사전준비', sub:'모두의 창업 로컬트랙 · AI 바우처 · 제조업 OEM 요건 · 신복위 예외', d:{
+      body:['2027년 지원금을 미리 준비하는 자리입니다. 홈택스 업종 추가와 별도 사업자 중 무엇이 창업감면·자격에 유리한지, 비조리 함박·밀키트 BM으로 어떤 지원사업에 붙을 수 있는지, 공장 없이 OEM·위탁생산으로 제조업 지원사업 요건을 맞출 수 있는지 비교합니다.','신복위 신속채무조정을 진행 중이므로 각 사업의 채무불이행·신용 제한 예외 조항도 함께 확인합니다.','같은 보고에서 소진공 크라우드펀딩 성과조사(12/18 18:00 마감, 노트북 크롬 + 홈택스 공동인증서)도 같이 챙겨 드립니다.'],
+      fields:[['일시','2026-12-16(수) 14:00'],['사업자','브런치9 · 697-02-02785 · 개업 2022-09-16 (업력 7년 이내)'],['업태','일반음식점(브런치) · 정보통신업(미디어콘텐츠창작업)'],['비교1','홈택스 업종 추가 vs 신규 별도 사업자 — 창업감면·지원사업 자격'],['비교2','모두의 창업 로컬트랙 · AI 바우처(수요/공급기업) 기출 요강'],['비교3','공장 없이 OEM·위탁생산으로 제조업 지원사업 요건 맞추기'],['함께','소진공 성과조사 ~12/18 18:00 (노트북 + 공동인증서)'],['다음','2027-01-11 모두의 창업 공고 확인']],
+      links:[{t:'성과조사 링크',u:'https://app.zillinks.com/information-agreement/TMnJD3DDgZ?e=a7sfwNT6997uSKHqZSL2Y2'}]
+    }},
+    {id:'t1216b', date:'2026-12-16', cat:'biz', p:'todo', st:'next', title:'네이버 클립·새소식·블로그 분산 발행 (12/16~18 하루 1건)', sub:'12/15 클립 1편 이후 몰아 올리기 방지', d:{
+      body:['12/15 클립 1편에 이어, 남은 클립·새소식·블로그 글을 12/16~18에 하루 1건씩 자연스럽게 나눠 올립니다.'],
+      fields:[['12/16','클립 1편'],['12/17','새소식 1건'],['12/18','블로그 글 1건']]
     }},
     {id:'v1216', date:'2026-12-16', time:'15:00', cat:'review', visit:true, st:'next', title:'체험단 방문 예정 · 010-****-9852', sub:'플랫폼 미확인'},
 
     /* 12월 17일 */
+    {id:'t1217', date:'2026-12-17', time:'09:00', cat:'review', p:'todo', st:'next', title:'무료 체험단 4곳 선정·마감 관리', sub:'모두의체험단 #3343 10명 · 포포몬 2차 361069 · 세이뷰 2차 마감', d:{
+      body:['무료 플랜 4곳의 모집 마감 확인 → 선정 → 후기 마감 관리를 이어갑니다. 유료 옵션은 절대 쓰지 않고 0원 한도 안에서만 합니다.','방문 안내는 매장 전화·네이버 예약을 받지 않고 010-7441-1968 문자로만 나가도록 합니다.'],
+      fields:[['모두의체험단','#3343 모집 12/16 마감 · 발표 12/17 · 지수 순 10명 선정 · 후기 12/31'],['포포몬','2차 361069 · ~12/17 모집 · 좋은 블로거 들어오는 대로 수시 선정'],['세이뷰','2차 #517a8580 마감 12/17 · 발표 12/18 · 후기 12/31'],['포블로그','1차 #417702 후기 마감 12/24 · 2차 등록 가능 시점 확인']]
+    }},
     {id:'v1217a', date:'2026-12-17', time:'11:00', cat:'review', visit:true, st:'next', title:'체험단 방문 예정 · 010-****-8522', sub:'포블로그 1차'},
     {id:'v1217b', date:'2026-12-17', time:'12:00', cat:'review', visit:true, st:'next', title:'체험단 방문 예정 · 010-****-7530', sub:'가보자 선정 (12/11 추가)'},
-    {id:'r1217', date:'2026-12-17', cat:'review', st:'wait', title:'세이뷰 2차 모집 마감', sub:'#517a8580 · 지원 5/5 · 발표 12/18', d:{fields:[['캠페인','세이뷰 517a8580 「브런치·파스타 2인 식사 체험」'],['일정','모집 12/10~12/17 · 발표 12/18 · 후기 12/31'],['지원','이규성·방승진·체리사이드·dltpdud1112·jkyoung0']]}},
+    {id:'r1217', date:'2026-12-17', cat:'review', p:'todo', st:'wait', title:'세이뷰 2차 모집 마감', sub:'#517a8580 · 지원 5/5 · 발표 12/18', d:{fields:[['캠페인','세이뷰 517a8580 「브런치·파스타 2인 식사 체험」'],['일정','모집 12/10~12/17 · 발표 12/18 · 후기 12/31'],['지원','이규성·방승진·체리사이드·dltpdud1112·jkyoung0']]}},
+
+    {id:'t1217b', date:'2026-12-17', cat:'review', p:'todo', st:'next', title:'포포몬 2차(361069) 추가 선정', sub:'~12/17 모집 · 좋은 블로거 들어오는 대로 5/5 채움', d:{
+      body:['포포몬 2차가 검수 통과돼 모집 중입니다. 초반이라 지원자 풀이 약해서 모집 마감(12/17) 전까지 좋은 블로거가 들어오는 대로 바로 선정합니다.','선정 기준은 실제 상위 노출 확인 우선, 블랙리스트 제외, 무료 한도(0원) 안에서만. 선정자에게는 010-7441-1968 문자 예약 전용을 안내합니다.'],
+      fields:[['캠페인','포포몬 2차 361069'],['모집','~2026-12-17'],['정원','무료 5명 · 결제 없이']]
+    }},
 
     /* 12월 18일 */
     {id:'c1218', date:'2026-12-18', cat:'contest', work:'miryang', st:'wait', title:'밀양아리랑 포스터 발표', sub:'최우수 50만 · 우수 20만×2'},
     {id:'r1218', date:'2026-12-18', cat:'review', st:'wait', title:'세이뷰 2차 선정 발표', sub:'발표일부터 선정 가능 · 3일 뒤까지 미선정 시 자동 취소'},
-    {id:'b1218', date:'2026-12-18', time:'18:00', cat:'biz', st:'next', deadline:true, title:'소진공 크라우드펀딩 성과조사 마감', sub:'노트북 크롬 + 공동인증서 필요', d:{body:['소상공인시장진흥공단 크라우드펀딩 성과조사를 마감해야 합니다. 인증서가 필요한 작업이라 PC(노트북 크롬)에서 진행합니다.']}},
+    {id:'b1218', date:'2026-12-18', time:'18:00', cat:'biz', p:'todo', st:'next', deadline:true, title:'소진공 크라우드펀딩 성과조사 마감', sub:'노트북 크롬 + 공동인증서 필요 · 18:00 마감', d:{
+      body:['소상공인시장진흥공단 크라우드펀딩 성과조사를 마감해야 합니다. 인증서가 필요한 작업이라 PC(노트북 크롬)에서 진행합니다.'],
+      fields:[['마감','2026-12-18(금) 18:00'],['준비','노트북 크롬 + 홈택스 공동인증서'],['사업','우리동네 크라우드 펀딩 지원사업 사후 성과조사']],
+      links:[{t:'성과조사 링크',u:'https://app.zillinks.com/information-agreement/TMnJD3DDgZ?e=a7sfwNT6997uSKHqZSL2Y2'}]
+    }},
 
     /* 12월 19일 */
     {id:'v1219a', date:'2026-12-19', time:'12:00', cat:'review', visit:true, st:'next', title:'체험단 방문 예정 · 010-****-6574', sub:'가보자 선정'},
@@ -1050,10 +1205,10 @@
 
     /* 12월 23일 */
     {id:'d1223', date:'2026-12-23', cat:'debt', st:'next', title:'KB국민카드 한도 축소 적용', sub:'총한도 880만→440만 · 현금서비스 290만→40만', d:{body:['KB국민카드가 12/23부터 총한도를 880만→440만 원, 현금서비스 한도를 290만→40만 원으로 줄인다고 예고했습니다.']}},
-    {id:'r1223', date:'2026-12-23', cat:'review', st:'wait', title:'세이뷰 1차 후기 마감', sub:'#340e9850 · 4명 확정 + 김해남'},
+    {id:'r1223', date:'2026-12-23', cat:'review', p:'todo', st:'wait', title:'세이뷰 1차 후기 마감', sub:'#340e9850 · 4명 확정 + 김해남'},
 
     /* 12월 24일 */
-    {id:'r1224', date:'2026-12-24', cat:'review', st:'wait', title:'포블로그 1차 후기 마감', sub:'#417702 · 5명 · 필수 키워드 확인'},
+    {id:'r1224', date:'2026-12-24', cat:'review', p:'todo', st:'wait', title:'포블로그 1차 후기 마감', sub:'#417702 · 5명 · 필수 키워드 확인'},
 
     /* 12월 25일 */
     {id:'v1225', date:'2026-12-25', time:'17:00', cat:'review', visit:true, st:'next', title:'체험단 방문 예정 · 010-****-0321', sub:'플랫폼 미확인'},
@@ -1062,32 +1217,49 @@
     {id:'v1226', date:'2026-12-26', time:'14:00', cat:'review', visit:true, st:'next', title:'체험단 방문 예정 · 010-****-1278', sub:'플랫폼 미확인'},
 
     /* 12월 27일 */
-    {id:'b1227', date:'2026-12-27', time:'00:06', cat:'biz', st:'next', deadline:true, title:'어머님 1월 아쿠아로빅 수강신청', sub:'올림픽수영장 · 매월 27일 00:06', d:{body:['어머님(김영숙님) 올림픽수영장 아쿠아로빅 1월 자리 신청입니다. 매월 27일 00:06에 열리는 자리를 그 시각에 잡습니다.']}},
+    {id:'b1227', date:'2026-12-27', time:'00:06', cat:'biz', p:'todo', st:'next', deadline:true, title:'어머님 1월 아쿠아로빅 수강신청', sub:'올림픽수영장 · 매월 27일 00:06', d:{body:['어머님(김영숙님) 올림픽수영장 아쿠아로빅 1월 자리 신청입니다. 매월 27일 00:06에 열리는 자리를 그 시각에 잡습니다.']}},
 
     /* 12월 29일 */
     {id:'c1229a', date:'2026-12-29', cat:'contest', work:'kvic', st:'next', deadline:true, title:'한국벤처투자 AI 영상 마감', sub:'「마을의 온도」 접수 완료'},
     {id:'c1229b', date:'2026-12-29', cat:'contest', work:'camko', st:'next', deadline:true, title:'캠코 명칭 공모 마감', sub:'「다시, 봄」 18:00 마감'},
 
     /* 12월 30일 */
-    {id:'r1230', date:'2026-12-30', cat:'review', st:'wait', title:'리뷰노트 후기 마감', sub:'#1579946 · 20명 · 포포몬 1차 리뷰 마감(12/30)'},
+    {id:'r1230', date:'2026-12-30', cat:'review', p:'todo', st:'wait', title:'리뷰노트 후기 마감', sub:'#1579946 · 20명 · 포포몬 1차 리뷰 마감(12/30)'},
 
     /* 12월 31일 */
     {id:'c1231a', date:'2026-12-31', cat:'contest', work:'jeju', st:'wait', title:'제주어 AI 음악 발표', sub:'대상 300만 · 우수 200만 · 장려 100만'},
     {id:'c1231b', date:'2026-12-31', cat:'contest', work:'gaehwa', st:'next', deadline:true, title:'봄날엔 AI 디저트 마감', sub:'인기투표 1/5~7 · 발표 1/12'},
-    {id:'r1231', date:'2026-12-31', cat:'review', st:'wait', title:'12월 체험단 후기 마감', sub:'모두의 #3343 · 세이뷰 2차 · 포포몬 2차'},
-    {id:'d1231a', date:'2026-12-31', time:'10:00', cat:'debt', st:'next', deadline:true, title:'윤보희님 분할지급', sub:'매월 말일 10:00 · 2027-12-31까지', d:{body:['퇴사 직원 윤보희님과 합의서 2종으로 정리한 분할지급입니다. 매월 말일 10:00에 지급하고 2027-12-31까지 이어집니다.']}},
-    {id:'d1231b', date:'2026-12-31', cat:'debt', st:'wait', title:'카솔 미납 정리 · 해지', sub:'월 11만 원 · 12월 안에 정리', d:{body:['카솔(월 11만 원) 구독을 이달 안에 미납 정리 후 해지합니다. 이미 자체 포인트 시스템으로 대체했습니다.']}},
+    {id:'r1231', date:'2026-12-31', cat:'review', p:'todo', st:'wait', title:'12월 체험단 후기 마감', sub:'모두의 #3343 · 세이뷰 2차 · 포포몬 2차'},
+    {id:'d1231a', date:'2026-12-31', time:'10:00', cat:'debt', p:'todo', st:'next', deadline:true, title:'윤보희님 분할지급', sub:'매월 말일 10:00 · 2027-12-31까지', d:{body:['퇴사 직원 윤보희님과 합의서 2종으로 정리한 분할지급입니다. 매월 말일 10:00에 지급하고 2027-12-31까지 이어집니다.']}},
+    {id:'d1231b', date:'2026-12-31', cat:'debt', p:'todo', st:'wait', title:'카솔 미납 정리 · 해지', sub:'월 11만 원 · 12월 안에 정리 · 기기 반납', d:{
+      body:['카솔(월 11만 원) 구독을 이달 안에 미납 정리 후 해지합니다. 이미 자체 포인트 시스템으로 대체했습니다.','해지 전 약정 잔여·위약금을 확인하고, 기존 회원 CSV를 받아 자체 시스템으로 옮깁니다. 카솔이 준 태블릿은 반납하고 8인치대 대체 기기를 씁니다.','카솔은 신사업(적립·POS 구독 상품) 구성에서는 빼기로 했습니다(12/11 지시).'],
+      fields:[['금액','월 110,000원 · 12월 안 미납 정리 후 해지'],['해지 전','약정 잔여·위약금 확인'],['이관','기존 회원 CSV → brunch9.kr/points/'],['기기','카솔 태블릿 반납 → 8인치대 안드로이드로 교체']]
+    }},
 
     /* 2027년 1월 */
     {id:'c0104', date:'2027-01-04', cat:'contest', work:'ybm', st:'wait', title:'YBM 부스터 AI영상 본선 9작품 발표', sub:'@ybmjunior 공개 · 온라인 투표 01-04~01-10 시작'},
     {id:'c0105', date:'2027-01-05', cat:'contest', work:'gaehwa', st:'wait', title:'개화 크림떡 인기투표 시작', sub:'1/5~1/7'},
     {id:'c0110', date:'2027-01-10', cat:'contest', work:'flower', st:'next', deadline:true, title:'착한전국꽃배달 CM송 마감', sub:'23:59 · 6채널 유지 조건'},
     {id:'c0110b', date:'2027-01-10', cat:'contest', work:'ybm', st:'next', deadline:true, title:'YBM 온라인 투표 마감', sub:'01-04~01-10 · 최종 발표 01-14'},
-    {id:'b0111', date:'2027-01-11', cat:'biz', st:'next', title:'모두의 창업 공고 확인', sub:'2027 로컬트랙 · 이종창업', d:{body:['2027년 모두의 창업 공고가 뜨면 요건·일정을 확인해 함박 신규브랜드 신청 준비로 넘깁니다.']}},
+    {id:'b0111', date:'2027-01-11', cat:'biz', p:'todo', st:'next', title:'모두의 창업 공고 확인', sub:'2027 로컬트랙 · 이종창업 · 함박 신규브랜드', d:{
+      body:['2027년 모두의 창업 공고가 뜨면 요건·일정을 확인해 함박 신규브랜드 신청 준비로 넘깁니다.','12/16 사전준비에서 정리한 업종코드·사업계획서 초안을 그대로 이어 씁니다.'],
+      fields:[['일시','2027-01-11(월) 10:00'],['확인','기창업자(업력 7년 이내)·이종창업 가능 여부'],['확인2','로컬트랙/일반트랙 자격 · 음식점·식품제조 제한'],['확인3','접수 기간 · 연체·체납·체불사업주 결격 요건'],['다음','함박 1호점 + 밀키트 사업계획서(PSST) 제출']],
+      links:[{t:'K-Startup 공고',u:'https://www.k-startup.go.kr'}]
+    }},
     {id:'c0112', date:'2027-01-12', cat:'contest', work:'gaehwa', st:'wait', title:'봄날엔 AI 디저트 발표', sub:'시상식 2027-01-17'},
     {id:'c0114', date:'2027-01-14', cat:'contest', work:'ybm', st:'wait', title:'YBM 부스터 AI영상 최종 발표', sub:'본선 9작품 → 최종 수상작'},
     {id:'c0117', date:'2027-01-17', cat:'contest', work:'gaehwa', st:'wait', title:'봄날엔 시상식', sub:'대상 200만 · 총상금 400만'},
-    {id:'c0120', date:'2027-01-20', cat:'contest', work:'flower', st:'wait', title:'착한전국꽃배달 발표', sub:'수상 시 2027-07-20까지 6채널 유지'}
+    {id:'c0120', date:'2027-01-20', cat:'contest', work:'flower', st:'wait', title:'착한전국꽃배달 발표', sub:'수상 시 2027-07-20까지 6채널 유지'},
+
+    /* 날짜 없이 계속 챙기는 플랜 */
+    {id:'u_aeo', date:'', cat:'biz', p:'hold', st:'wait', title:'에이오랩(AEO Lab) B2B 스튜디오', sub:'수주 후 민·형사 책임·표준계약서 정비 전까지 보류', d:{
+      body:['AEO(생성형 AI 검색 평판) B2B 스튜디오는 제작과 페이지는 끝났지만, 자금을 받고부터는 민·형사 책임이 따라오기 때문에 표준 계약서·책임 범위를 정비하기 전까지 수주를 보류합니다.'],
+      fields:[['상태','제작 완료 · 보류'],['재개 조건','표준 계약서·책임 범위 정비 후'],['주의','자금 수령 전 책임 범위 확정']]
+    }},
+    {id:'u_online', date:'', cat:'biz', p:'research', st:'wait', title:'자체 온라인 파일 소분·택배 아이템', sub:'알아볼일 · 품목·원가·포장 단가부터', d:{
+      body:['매장 재료를 소분해온라인으로 택배 판매하는 아이템을 검토합니다. 어떤 품목이 유통기한·온도·포장 단가에서 남는지부터 확인합니다.'],
+      fields:[['볼 것','소분 품목·원가·포장 단가·유통기한'],['이후','판매처(스마트스토어·크몽 등)와 배송 방식']]
+    }}
   ];
 
   var DETAILS = {};
@@ -1105,12 +1277,19 @@
   var TODAY = todayKey();
 
   /* ---------- 상태 ---------- */
-  var filter='all', view='cal';
+  var filter='all', view='cal', pf='all', pbAll=false;
   var sel = (TODAY>='2026-12-01' && TODAY<='2027-01-31') ? TODAY : (TODAY<'2026-12-01'?'2026-12-01':'2027-01-01');
   var month = sel.slice(0,7);
   if(MONTHS.indexOf(month)<0) month = MONTHS[0];
 
-  function evMatch(e){ return filter==='all' || e.cat===filter; }
+  function planOf(e){ return (e.p && PSTAT[e.p]) ? e.p : ''; }
+  function isOpenPlan(e){ return !!planOf(e) && e.p!=='known' && e.st!=='done'; }
+  function planPill(e){
+    var p = planOf(e);
+    if(!p) return '';
+    return '<span class="pill pp '+p+'">'+PSTAT[p].i+' '+PSTAT[p].n+'</span>';
+  }
+  function evMatch(e){ return (filter==='all' || e.cat===filter) && (pf==='all' || planOf(e)===pf); }
   function eventsOn(dateStr){ return EV.filter(function(e){ return e.date===dateStr && evMatch(e); }).sort(function(a,b){ return (a.time||'99:99').localeCompare(b.time||'99:99'); }); }
   function allOn(dateStr){ return EV.filter(function(e){ return e.date===dateStr; }); }
 
@@ -1127,6 +1306,96 @@
       '<div class="stamp"><div class="stamp-k">'+(+monthKey.slice(5,7))+'월 공모전 출품</div><div class="stamp-v">'+submissions+'<span>건</span></div></div>'+
       '<div class="stamp"><div class="stamp-k">예정 체험단 방문</div><div class="stamp-v">'+visits+'<span>건</span></div></div>'+
       '<div class="stamp dday"><div class="stamp-k">다가오는 마감</div><div class="stamp-v">'+ddVal+'</div><small>'+(dd? md(dd.date)+' · '+esc(dd.title):'예정된 마감 없음')+'</small></div>';
+  }
+
+  /* ---------- 📌 플랜·할일 현황 ---------- */
+  var ROUTINES = [
+    ['매일 09:20','아침 브리핑 · 밀린 약속·미완료 플랜 점검'],
+    ['매일 10:00','스레드 게시물 · 플레이스 순위 · 리뷰노트 검수'],
+    ['매일 13:30','지원사업·공모전 탐색'],
+    ['매일 15:00·20:30','플레이스 5개 키워드 순위 확인'],
+    ['매일 21:00','전 채널·홈페이지 유입 브리핑'],
+    ['매일 21:30','구글 신규 리뷰 답글 · SNS 댓글 점검'],
+    ['수·금·일 17:00','유튜브·틱톡 롱폼 수익화 발행'],
+    ['월·목 10:30','지도 3종 새소식 발행'],
+    ['화·목·토 11:30','인스타그램 피드·릴스 발행'],
+    ['일 09·13·17시','신복위 주말 취소표 감시'],
+    ['일 20:00','카카오 채팅 사진·영상 백업'],
+    ['일 21:30','주간 SNS 영상 성과 리포트'],
+    ['매월 27일 00:06','어머님 아쿠아로빅 수강신청'],
+    ['매월 말일 10:00','윤보희님 분할지급']
+  ];
+  var TILE_ORDER = ['todo','today','known','missed','hold','research'];
+
+  function planSort(a,b){
+    if(!a.date && !b.date) return 0;
+    if(!a.date) return 1;
+    if(!b.date) return -1;
+    return a.date.localeCompare(b.date);
+  }
+
+  function planRows(list){
+    if(!list.length) return '<div class="pb-empty">해당하는 플랜이 없습니다.</div>';
+    return list.map(function(e){
+      var p = planOf(e);
+      var dtag = '날짜 없음';
+      if(e.date){ var dl = diff(e.date); dtag = (dl===0?'오늘':(dl>0?'D-'+dl:'D+'+(-dl))); }
+      return '<button type="button" class="pb-row" data-open="'+e.id+'">'
+        + '<span class="dt"><b>'+(e.date?md(e.date):'미정')+'</b>'+dtag+'</span>'
+        + '<span class="ti"><span class="pill pp '+p+'">'+PSTAT[p].i+' '+PSTAT[p].n+'</span>'+esc(e.title)
+        + (e.sub?'<span class="sub">'+esc(e.sub)+'</span>':'')+'</span>'
+        + '</button>';
+    }).join('');
+  }
+
+  function renderPlanBoard(){
+    var el = document.getElementById('planBoard');
+    if(!el) return;
+    var tasks = EV.filter(function(e){ return planOf(e); });
+    var open = tasks.filter(isOpenPlan).sort(planSort);
+    var known = tasks.filter(function(e){ return e.p==='known'; }).sort(planSort);
+    var cnt = {};
+    TILE_ORDER.forEach(function(k){ cnt[k] = 0; });
+    open.forEach(function(e){ cnt[e.p] = (cnt[e.p]||0)+1; });
+    cnt.known = known.length;
+
+    var head = '<div class="pb-head"><span class="pb-title">📌 플랜·할일 현황</span>'
+      + '<span class="pb-sub">챙길 것 '+open.length+' · 보류 '+cnt.hold+' · 알아볼 '+cnt.research+'</span></div>';
+
+    var tiles = '<div class="pb-tiles">' + TILE_ORDER.map(function(k){
+      return '<button type="button" class="pb-tile'+(pf===k?' on':'')+'" data-p="'+k+'" aria-pressed="'+(pf===k?'true':'false')+'">'
+        + '<span class="k">'+PSTAT[k].i+' '+PSTAT[k].n+'</span>'
+        + '<span class="v">'+cnt[k]+'<small>건</small></span></button>';
+    }).join('') + '</div>';
+
+    var list = open;
+    if(pf==='known') list = known;
+    else if(pf!=='all') list = open.filter(function(e){ return e.p===pf; });
+
+    var truncated = false;
+    if(pf==='all' && !pbAll && list.length>6){ list = list.slice(0,6); truncated = true; }
+    var moreBtn = '';
+    if(pf==='all' && open.length>6){
+      moreBtn = truncated
+        ? '<button type="button" class="pb-more" data-pmore="1">＋ 나머지 '+(open.length-6)+'건 펼치기</button>'
+        : '<button type="button" class="pb-more" data-pmore="0">접기</button>';
+    }
+
+    var listhead = '<div class="pb-listhead">'
+      + (pf==='all' ? '지금 챙길 것' : (PSTAT[pf].i+' '+PSTAT[pf].n))
+      + (pf!=='all' ? '<button type="button" class="pb-reset" data-pf="all">전체 보기</button>' : '')
+      + '</div>';
+
+    var knownBox = '';
+    if(pf==='all' && known.length){
+      knownBox = '<details class="pb-known"><summary>🔎 알아본일 '+known.length+'건 펼쳐 보기</summary>'+planRows(known)+'</details>';
+    }
+
+    var routines = '<details class="routines"><summary>자동 루틴 — 노바가 알아서 도는 일</summary>'
+      + ROUTINES.map(function(r){ return '<div class="rt"><b>'+r[0]+'</b>'+esc(r[1])+'</div>'; }).join('')
+      + '</details>';
+
+    el.innerHTML = head + tiles + listhead + planRows(list) + moreBtn + knownBox + routines;
   }
 
   /* ---------- 필터 ---------- */
@@ -1156,7 +1425,13 @@
       var dow = new Date(y, m-1, d).getDay();
       var cats = [];
       evs.forEach(function(e){ if(cats.indexOf(e.cat)<0) cats.push(e.cat); });
-      var cls = 'cell'+(dow===0?' sun':'')+(dow===6?' sat':'')+(ds===TODAY?' today':'')+(ds===sel?' sel':'')+(!evs.length?' none':'');
+      var pmark = '';
+      ['missed','today','hold','research','todo'].some(function(k){
+        var hit = evs.some(function(e){ return e.p===k && e.st!=='done'; });
+        if(hit){ pmark = ' pm'+(k==='todo'?'':' pm-'+k); return true; }
+        return false;
+      });
+      var cls = 'cell'+(dow===0?' sun':'')+(dow===6?' sat':'')+(ds===TODAY?' today':'')+(ds===sel?' sel':'')+(!evs.length?' none':'')+pmark;
       html += '<button type="button" class="'+cls+'" data-date="'+ds+'" aria-label="'+longDate(ds)+(all.length?' 일정 '+all.length+'건':'')+'">'
             + '<span class="d">'+d+'</span>'
             + '<span class="dots">'+cats.slice(0,4).map(function(c){ return '<i class="dot '+c+'"></i>'; }).join('')+'</span>'
@@ -1179,6 +1454,7 @@
     return '<div class="ev '+e.cat+'" role="button" tabindex="0" data-open="'+e.id+'">'
       + '<div class="ev-top"><span class="tag">'+c.i+' '+c.n+'</span>'
       + (e.time?'<span class="tm">'+e.time+'</span>':'')
+      + planPill(e)
       + pillOf(e.st)
       + (e.deadline?'<span class="pill">마감</span>':'')
       + '<span class="more">자세히 ›</span></div>'
@@ -1203,7 +1479,7 @@
   function renderTimeline(){
     var el = document.getElementById('viewTime');
     var byDate = {};
-    EV.forEach(function(e){ if(!evMatch(e)) return; (byDate[e.date] = byDate[e.date]||[]).push(e); });
+    EV.forEach(function(e){ if(!e.date) return; if(!evMatch(e)) return; (byDate[e.date] = byDate[e.date]||[]).push(e); });
     var dates = Object.keys(byDate).sort();
     var upcoming = dates.filter(function(d){ return d>=TODAY; });
     var past = dates.filter(function(d){ return d<TODAY; }).reverse();
@@ -1233,7 +1509,7 @@
     var d = DETAILS[e.id] || {};
     var cat = CATS[e.cat];
     var html = '<div class="sh-kicker"><span class="tag" style="color:var(--c-'+e.cat+')">'+cat.i+' '+cat.n+'</span>'
-      + '<span>'+longDate(e.date)+(e.time?' · '+e.time:'')+'</span>'+pillOf(e.st)+'</div>'
+      + '<span>'+longDate(e.date)+(e.time?' · '+e.time:'')+'</span>'+planPill(e)+pillOf(e.st)+'</div>'
       + '<div class="sh-title" id="shTitle">'+esc(e.title)+'</div>'
       + (e.sub?'<div class="sh-sub">'+esc(e.sub)+'</div>':'');
 
@@ -1246,6 +1522,11 @@
     }
 
     var rows = [];
+    if(planOf(e)){
+      var pname = PSTAT[planOf(e)].n;
+      var sname = e.st==='done' ? '완료' : (e.st==='next' ? '예정' : (e.st==='wait' ? '대기' : '진행중'));
+      rows.push(['플랜', pname + ' · ' + sname]);
+    }
     if(w){
       rows.push(['작품명', w.name], ['공모전', w.prog], ['접수일', w.submitted], ['접수번호', w.no], ['마감', w.deadline], ['발표', w.announce], ['상금', w.prize]);
     }
@@ -1347,11 +1628,12 @@
 
   /* ---------- 렌더 ---------- */
   function renderAll(){
-    renderStamps(); renderChips(); renderCalendar(); renderDay(); renderTimeline(); renderUpnext();
+    renderStamps(); renderPlanBoard(); renderChips(); renderCalendar(); renderDay(); renderTimeline(); renderUpnext();
     document.getElementById('viewCal').hidden = (view!=='cal');
     document.getElementById('viewTime').hidden = (view!=='time');
     document.getElementById('viewPort').hidden = (view!=='port');
     document.getElementById('stamps').hidden = (view==='port');
+    document.getElementById('planBoard').hidden = (view==='port');
     document.getElementById('chips').hidden = (view==='port');
     document.getElementById('viewHint').hidden = (view==='port');
   }
@@ -1371,6 +1653,22 @@
     var t = ev.target;
     var chip = t.closest ? t.closest('.chip') : null;
     if(chip){ filter = chip.getAttribute('data-f'); renderAll(); return; }
+
+    var ptile = t.closest ? t.closest('[data-p]') : null;
+    if(ptile){
+      var pv = ptile.getAttribute('data-p');
+      pf = (pf===pv ? 'all' : pv);
+      renderAll();
+      var pb = document.getElementById('planBoard');
+      if(pb && pb.scrollIntoView) pb.scrollIntoView({behavior:'smooth', block:'start'});
+      return;
+    }
+
+    var preset = t.closest ? t.closest('[data-pf]') : null;
+    if(preset){ pf = preset.getAttribute('data-pf'); renderAll(); return; }
+
+    var pm2 = t.closest ? t.closest('[data-pmore]') : null;
+    if(pm2){ pbAll = (pm2.getAttribute('data-pmore')==='1'); renderPlanBoard(); return; }
 
     var seg = t.closest ? t.closest('[data-view]') : null;
     if(seg){ setView(seg.getAttribute('data-view')); return; }
@@ -1414,13 +1712,13 @@
   /* 오늘 표시 */
   (function(){
     var d = new Date();
-    document.getElementById('todayLine').textContent = '오늘 ' + d.getFullYear() + '.' + pad(d.getMonth()+1) + '.' + pad(d.getDate()) + ' ' + DOW[d.getDay()] + '요일 · 공모전 7 · 체험단 · 지원사업 · 채무';
+    var openN = EV.filter(isOpenPlan).length;
+    document.getElementById('todayLine').textContent = '오늘 ' + d.getFullYear() + '.' + pad(d.getMonth()+1) + '.' + pad(d.getDate()) + ' ' + DOW[d.getDay()] + '요일 · 챙길 플랜 ' + openN + '건 · 공모전 7 · 체험단 · 지원사업 · 채무';
   })();
 
   renderAll();
 })();
 </script>
-
 <script>
 /* ===== cal-9 PIN gate · SHA-256 ===== */
 (function(){
